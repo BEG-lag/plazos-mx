@@ -1,0 +1,291 @@
+{
+  "$schema": "../../schema/calendario.schema.json",
+  "autoridad": "scjn",
+  "anio": 2026,
+  "descripcion": "Suprema Corte de Justicia de la Nación. Materia de amparo.",
+  "completo": true,
+  "revisado": "2026-12-14",
+  "sabados_domingos": "Ley de Amparo, art. 19; LOPJF, art. 229",
+  "fuentes": {
+    "lamp-19": {
+      "titulo": "Ley de Amparo, artículo 19 (reforma DOF 19-01-2018)",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf"
+    },
+    "lopjf-229": {
+      "titulo": "Ley de Amparo, artículo 19, y Ley Orgánica del Poder Judicial de la Federación, artículo 229 (DOF 20-12-2024): ambos lo fijan por fecha",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPJF.pdf"
+    },
+    "lopjf-3-225": {
+      "titulo": "LOPJF, artículos 3 (periodos de sesiones: el primero termina el último día hábil de la primera quincena de julio; el segundo, el último día hábil de la primera quincena de diciembre) y 225 (vacaciones entre periodos de sesiones)",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPJF.pdf"
+    },
+    "scjn-aviso-dic-2026": {
+      "titulo": "Aviso de la SCJN: el Tribunal concluirá el martes 15 de diciembre de 2026 su segundo periodo de sesiones",
+      "url": "https://www.scjn.gob.mx/sites/default/files/avisos/documento/2026-11/D-AVISO-Conclusion-2026-1.pdf"
+    },
+    "scjn-sin-fuente": {
+      "titulo": "Sin fuente oficial de la SCJN localizada para 2026. El día aparece en la Circular 3/2026 del OAJ o es lunes de descanso del art. 74 LFT; la SCJN emite su propio acuerdo de días inhábiles.",
+      "url": "https://www.oaj.gob.mx/transparencia/paginas/diasinhabiles.htm"
+    }
+  },
+  "dias": [
+    {
+      "fecha": "2026-01-01",
+      "motivo": "Año Nuevo",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-02-02",
+      "motivo": "Primer lunes de febrero (art. 74 LFT)",
+      "tipo": "declarado",
+      "fuente": "scjn-sin-fuente",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-02-05",
+      "motivo": "Aniversario de la Constitución",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-03-16",
+      "motivo": "Tercer lunes de marzo (art. 74 LFT)",
+      "tipo": "declarado",
+      "fuente": "scjn-sin-fuente",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-04-01",
+      "motivo": "Semana Santa",
+      "tipo": "declarado",
+      "fuente": "scjn-sin-fuente",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-04-02",
+      "motivo": "Semana Santa",
+      "tipo": "declarado",
+      "fuente": "scjn-sin-fuente",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-04-03",
+      "motivo": "Semana Santa",
+      "tipo": "declarado",
+      "fuente": "scjn-sin-fuente",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-05-01",
+      "motivo": "Día del Trabajo",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-05-04",
+      "motivo": "Día inhábil en el OAJ",
+      "tipo": "declarado",
+      "fuente": "scjn-sin-fuente",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-05-05",
+      "motivo": "Batalla de Puebla",
+      "tipo": "ley",
+      "fuente": "lamp-19"
+    },
+    {
+      "fecha": "2026-07-16",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-17",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-20",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-21",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-22",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-23",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-24",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-27",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-28",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-29",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-30",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-07-31",
+      "motivo": "Receso entre el primer y el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3-225"
+    },
+    {
+      "fecha": "2026-09-14",
+      "motivo": "14 de septiembre",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-09-15",
+      "motivo": "Día inhábil en el OAJ",
+      "tipo": "declarado",
+      "fuente": "scjn-sin-fuente",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-09-16",
+      "motivo": "Día de la Independencia",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-10-12",
+      "motivo": "12 de octubre",
+      "tipo": "ley",
+      "fuente": "lamp-19"
+    },
+    {
+      "fecha": "2026-11-02",
+      "motivo": "Día de Muertos",
+      "tipo": "declarado",
+      "fuente": "scjn-sin-fuente",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-11-16",
+      "motivo": "Tercer lunes de noviembre (art. 74 LFT)",
+      "tipo": "declarado",
+      "fuente": "scjn-sin-fuente",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-11-20",
+      "motivo": "Aniversario de la Revolución",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-12-16",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-17",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-18",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-21",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-22",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-23",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-24",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-25",
+      "motivo": "Navidad",
+      "tipo": "ley",
+      "fuente": "lamp-19"
+    },
+    {
+      "fecha": "2026-12-28",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-29",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-30",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    },
+    {
+      "fecha": "2026-12-31",
+      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "scjn-aviso-dic-2026"
+    }
+  ],
+  "pendientes": [
+    "[BRECHA DE DATO] No se localizó el acuerdo del Pleno de la SCJN con sus días inhábiles de 2026 (antes, Acuerdo General 18/2013). Los días marcados \"por verificar\" no se descuentan en el vencimiento seguro."
+  ]
+}

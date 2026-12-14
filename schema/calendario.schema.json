@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BEG-lag/plazos-mx/schema/calendario.schema.json",
+  "title": "Calendario de días inhábiles de una autoridad en un año",
+  "description": "Un archivo data/<autoridad>/<año>.json. Sábados y domingos no se registran: los da la regla de `sabados_domingos`. Cada día lleva la clave de su fuente.",
+  "type": "object",
+  "required": ["autoridad", "anio", "descripcion", "completo", "revisado", "sabados_domingos", "fuentes", "dias", "pendientes"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "autoridad": { "enum": ["pjf", "scjn", "tfja", "sat", "impi"] },
+    "anio": { "type": "integer", "minimum": 2026 },
+    "descripcion": { "type": "string" },
+    "completo": { "type": "boolean", "description": "true si la autoridad ya publicó todo el año; si es false, la app agrega los días que fija la ley y muestra los pendientes." },
+    "revisado": { "type": "string", "format": "date", "description": "Última revisión humana del archivo." },
+    "sabados_domingos": { "type": "string", "description": "Fundamento de que sábados y domingos son inhábiles." },
+    "fuentes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["titulo", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "titulo": { "type": "string" },
+          "publicacion": { "type": "string", "pattern": "^DOF \\d{2}/\\d{2}/\\d{4}$" },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
+    "dias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fecha", "motivo", "tipo", "fuente"],
+        "additionalProperties": false,
+        "properties": {
+          "fecha": { "type": "string", "format": "date" },
+          "motivo": { "type": "string" },
+          "tipo": { "enum": ["ley", "declarado", "vacaciones", "fuerza_mayor"] },
+          "fuente": { "type": "string" },
+          "ambito": { "type": "string", "description": "Sin ámbito aplica a toda la autoridad; con ámbito, solo a esa sede, sala, circuito, sistema o periodo vacacional de un órgano." },
+          "estatus": { "enum": ["confirmado", "por_verificar"], "default": "confirmado" }
+        }
+      }
+    },
+    "pendientes": { "type": "array", "items": { "type": "string" } }
+  }
+}

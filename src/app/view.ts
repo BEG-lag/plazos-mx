@@ -1,0 +1,333 @@
+import { AUTORIDADES, ORDEN, autoridad } from '../core/autoridades.ts';
+import type { Fila, Resultado } from '../core/calcular.ts';
+import type { Motivo } from '../core/calendario.ts';
+import { formatoCorto, formatoLargo } from '../core/fechas.ts';
+import { AVISO, UNIDADES, estadoFila, plazoTexto } from '../core/resumen.ts';
+import type { Fuente, Unidad } from '../core/tipos.ts';
+import { h, replaceChildren } from './dom.ts';
+import { PLAZO_TIPICO, type Estado } from './estado.ts';
+
+export const REPO_URL = 'https://github.com/BEG-lag/plazos-mx';
+
+export interface Handlers {
+  onChange: (cambio: Partial<Estado>) => void;
+  onAmbito: (ambito: string, marcado: boolean) => void;
+  onCopiar: () => void;
+  onEnlace: () => void;
+  onImprimir: () => void;
+}
+
+const BASE = import.meta.env.BASE_URL;
+
+function ext(url: string, texto: string, cls = 'link'): HTMLAnchorElement {
+  return h('a', { class: cls, href: url, target: '_blank', rel: 'noopener noreferrer' }, texto);
+}
+
+/** Resalta las etiquetas de dato sin fuente para que se vean en la app. */
+function conEtiquetas(texto: string): (string | HTMLElement)[] {
+  const out: (string | HTMLElement)[] = [];
+  const re = /\[(BRECHA DE DATO|SUPUESTO|ESTIMADO)\]/g;
+  let i = 0;
+  for (const m of texto.matchAll(re)) {
+    if (m.index > i) out.push(texto.slice(i, m.index));
+    const tipo = m[1] ?? '';
+    out.push(h('span', { class: `tag tag-${tipo === 'BRECHA DE DATO' ? 'brecha' : 'supuesto'}` }, `[${tipo}]`));
+    i = m.index + m[0].length;
+  }
+  if (i < texto.length) out.push(texto.slice(i));
+  return out;
+}
+
+// ------------------------------------------------------------------ header / footer
+
+export function renderHeader(root: HTMLElement): void {
+  replaceChildren(
+    root,
+    h('a', { class: 'skip', href: '#main' }, 'Saltar al contenido'),
+    h(
+      'div',
+      { class: 'wrap top' },
+      h('a', { class: 'brand', href: './', 'aria-label': 'plazos·mx, inicio' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, '§'), h('span', { class: 'brand-word' }, h('em', {}, 'plazos'), '·mx')),
+      h(
+        'a',
+        { class: 'pvk', href: 'https://pivotek.mx', title: 'PIVOTEK' },
+        h('img', { class: 'pvk-logo', src: `${BASE}pivotek-logotipo-naranja.svg`, alt: 'PIVOTEK', width: 90, height: 34 }),
+        h('img', { class: 'pvk-iso', src: `${BASE}pivotek-isotipo-naranja.svg`, alt: 'PIVOTEK', width: 21, height: 24 }),
+      ),
+      ext(REPO_URL, 'Código', 'btn btn-ghost btn-sm'),
+    ),
+  );
+}
+
+export function renderHero(root: HTMLElement): void {
+  replaceChildren(
+    root,
+    h('h1', {}, '¿Cuándo vence tu plazo?'),
+    h(
+      'p',
+      { class: 'lede' },
+      'Calcula plazos procesales y administrativos ante el Poder Judicial de la Federación, la SCJN, el TFJA, el SAT y el IMPI, con sus días inhábiles oficiales. Cada día que se descuenta muestra su fundamento y la publicación de donde sale.',
+    ),
+    h('p', { class: 'aviso', role: 'note' }, h('strong', {}, 'No constituye opinión legal. '), 'El resultado debe verificarse contra el acuerdo de la autoridad y las constancias del expediente.'),
+  );
+}
+
+export function renderFooter(root: HTMLElement, revisado: string): void {
+  replaceChildren(
+    root,
+    h(
+      'div',
+      { class: 'wrap foot' },
+      h('p', { class: 'disclaimer' }, AVISO),
+      h('p', { class: 'small' }, `Calendarios revisados por última vez el ${formatoLargo(revisado)}. Los acuerdos nuevos del DOF entran por revisión humana, nunca solos.`),
+      h(
+        'p',
+        { class: 'small foot-links' },
+        ext(`${REPO_URL}/tree/main/data`, 'Calendarios y fuentes'),
+        ext(REPO_URL, 'Código (MIT)'),
+        h('span', {}, 'Hecho por Benjamín Esponda García: ', ext('https://pivotek.mx', 'pivotek.mx'), ' · ', ext('https://github.com/BEG-lag', 'GitHub')),
+      ),
+      h('p', { class: 'small' }, '¿Eres abogado? Con Criterio trae herramientas de IA para tu práctica: ', ext('https://concriterio.mx', 'concriterio.mx')),
+    ),
+  );
+}
+
+// ------------------------------------------------------------------ form
+
+function campo(id: string, etiqueta: string, control: HTMLElement, ayuda?: (string | HTMLElement)[]): HTMLDivElement {
+  return h(
+    'div',
+    { class: 'field' },
+    h('label', { for: id }, etiqueta),
+    control,
+    ayuda ? h('p', { class: 'help', id: `${id}-ayuda` }, ...ayuda) : null,
+  );
+}
+
+export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: Handlers): void {
+  const aut = autoridad(e.autoridad);
+  const sur = aut.surtimientos.find((s) => s.id === e.notificacion) ?? aut.surtimientos[0];
+  const autSel = h(
+    'select',
+    { id: 'f-autoridad', 'aria-describedby': 'f-autoridad-ayuda', onchange: (ev: Event) => hd.onChange({ autoridad: (ev.target as HTMLSelectElement).value as Estado['autoridad'] }) },
+    ...ORDEN.map((id) => h('option', { value: id, selected: id === e.autoridad }, AUTORIDADES[id].opcion)),
+  );
+  const notSel = h(
+    'select',
+    { id: 'f-notificacion', 'aria-describedby': 'f-notificacion-ayuda', onchange: (ev: Event) => hd.onChange({ notificacion: (ev.target as HTMLSelectElement).value }) },
+    ...aut.surtimientos.map((s) => h('option', { value: s.id, selected: s.id === e.notificacion }, s.nombre)),
+  );
+  const fecha = h('input', {
+    id: 'f-fecha',
+    type: 'date',
+    value: e.fecha,
+    min: '2026-01-01',
+    max: '2027-12-31',
+    required: true,
+    onchange: (ev: Event) => hd.onChange({ fecha: (ev.target as HTMLInputElement).value }),
+  });
+  const cantidad = h('input', {
+    id: 'f-cantidad',
+    type: 'number',
+    inputmode: 'numeric',
+    min: 1,
+    max: 1000,
+    step: 1,
+    value: e.cantidad,
+    'aria-label': 'Plazo',
+    oninput: (ev: Event) => hd.onChange({ cantidad: (ev.target as HTMLInputElement).value }),
+  });
+  const unidad = h(
+    'select',
+    { id: 'f-unidad', 'aria-label': 'Unidad del plazo', onchange: (ev: Event) => hd.onChange({ unidad: (ev.target as HTMLSelectElement).value as Unidad }) },
+    ...(Object.keys(UNIDADES) as Unidad[]).map((u) => h('option', { value: u, selected: u === e.unidad }, UNIDADES[u].varios)),
+  );
+  const sat = aut.declaracionPago
+    ? h(
+        'fieldset',
+        { class: 'checks' },
+        h('legend', {}, 'Solo SAT'),
+        h(
+          'label',
+          { class: 'check' },
+          h('input', { type: 'checkbox', checked: e.declaracionPago, onchange: (ev: Event) => hd.onChange({ declaracionPago: (ev.target as HTMLInputElement).checked }) }),
+          h('span', {}, 'Es un plazo para presentar declaraciones o pagar contribuciones (las vacaciones del SAT cuentan como hábiles, CFF art. 12)'),
+        ),
+        h(
+          'label',
+          { class: 'check' },
+          h('input', { type: 'checkbox', checked: e.pagoBancos, onchange: (ev: Event) => hd.onChange({ pagoBancos: (ev.target as HTMLInputElement).checked }) }),
+          h('span', {}, 'El pago se hace en banco autorizado (si vence en viernes, se prorroga al hábil siguiente)'),
+        ),
+      )
+    : null;
+  const amb =
+    ambitos.length > 0
+      ? h(
+          'fieldset',
+          { class: 'checks ambitos' },
+          h('legend', {}, e.autoridad === 'pjf' ? 'Días propios de tu órgano' : 'Días propios de tu sede o sala'),
+          h(
+            'p',
+            { class: 'help' },
+            e.autoridad === 'pjf'
+              ? 'Las vacaciones de cada juzgado son escalonadas y algunas suspensiones son solo para un circuito. Marca solo lo que aplica a tu órgano; si no lo sabes, consúltalo en el calendario de vacaciones del OAJ.'
+              : 'Algunas suspensiones son solo para ciertas salas, oficinas o sistemas. Marca solo las que aplican a tu asunto.',
+          ),
+          ...ambitos.map((a) =>
+            h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: e.ambitos.includes(a), onchange: (ev: Event) => hd.onAmbito(a, (ev.target as HTMLInputElement).checked) }), h('span', {}, a)),
+          ),
+        )
+      : null;
+  replaceChildren(
+    root,
+    h(
+      'form',
+      { class: 'card form', novalidate: true, onsubmit: (ev: Event) => ev.preventDefault(), 'aria-label': 'Datos del plazo' },
+      h('h2', {}, 'Datos'),
+      campo('f-autoridad', 'Autoridad', autSel, [aut.materia]),
+      campo('f-notificacion', 'Tipo de notificación', notSel, sur ? [sur.fundamento, ...(sur.nota ? [' ', ...conEtiquetas(sur.nota)] : [])] : undefined),
+      campo('f-fecha', sur?.fecha ?? 'Fecha', fecha),
+      h(
+        'div',
+        { class: 'field' },
+        h('label', { for: 'f-cantidad' }, 'Plazo'),
+        h('div', { class: 'row' }, cantidad, unidad),
+        h('p', { class: 'help' }, 'Ejemplo: ', PLAZO_TIPICO[e.autoridad].ejemplo, '.'),
+      ),
+      sat,
+      amb,
+    ),
+  );
+}
+
+// ------------------------------------------------------------------ result
+
+function fuenteLink(f: Fuente): HTMLElement {
+  return ext(f.url, f.publicacion ?? 'fuente');
+}
+
+function motivoNodo(m: Motivo): HTMLElement {
+  if (m.tipo === 'fin_de_semana') return h('span', { class: 'muted' }, m.motivo);
+  return h(
+    'span',
+    {},
+    m.motivo,
+    m.ambito !== undefined ? h('span', { class: 'chip' }, m.ambito) : null,
+    m.estatus === 'por_verificar' ? h('span', { class: 'chip chip-warn' }, 'por verificar') : null,
+    h('span', { class: 'fuente' }, ' · ', m.fuente.titulo, m.fuente.publicacion ? ' · ' : ' ', fuenteLink(m.fuente)),
+  );
+}
+
+function filaClase(f: Fila): string {
+  if (f.roles.includes('vencimiento')) return 'r-vence';
+  if (f.roles.includes('surte') || f.roles.includes('notificacion') || f.roles.includes('hecha')) return 'r-hito';
+  if (!f.habil) return 'r-inhabil';
+  return 'r-cuenta';
+}
+
+function desglose(r: Resultado): HTMLElement {
+  const filas = r.filas.map((f) =>
+    h(
+      'tr',
+      { class: filaClase(f) },
+      h('td', { class: 'mono nowrap' }, formatoCorto(f.fecha)),
+      h('td', { class: 'estado' }, estadoFila(f)),
+      h(
+        'td',
+        { class: 'motivo' },
+        f.habil ? (f.roles.includes('computado') || f.roles.includes('natural') ? h('span', { class: 'muted' }, f.roles.includes('natural') ? 'Corre (natural)' : 'Hábil') : h('span', { class: 'muted' }, 'Hábil')) : null,
+        ...f.motivos.map((m) => h('div', {}, motivoNodo(m))),
+        ...f.avisos.map((a) => h('div', { class: 'aviso-fila' }, a)),
+      ),
+    ),
+  );
+  return h(
+    'details',
+    { class: 'card', open: r.filas.length <= 60 },
+    h('summary', {}, h('h2', { class: 'inline' }, `Desglose día por día (${r.filas.length} días)`)),
+    h(
+      'div',
+      { class: 'table-wrap', tabindex: 0, role: 'region', 'aria-label': 'Desglose día por día' },
+      h('table', { class: 'tabla' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Fecha'), h('th', { scope: 'col' }, 'Cómputo'), h('th', { scope: 'col' }, 'Por qué'))), h('tbody', {}, ...filas)),
+    ),
+  );
+}
+
+/** Barra fija en celular: el resultado queda abajo del formulario. */
+export function renderBarra(root: HTMLElement, r: Resultado | { error: string }): void {
+  if ('error' in r) {
+    replaceChildren(root);
+    root.hidden = true;
+    return;
+  }
+  root.hidden = false;
+  replaceChildren(root, h('a', { href: '#res-titulo', class: 'barra-link' }, h('span', { class: 'muted' }, 'Vence '), h('strong', {}, formatoCorto(r.vencimiento)), h('span', { 'aria-hidden': 'true' }, ' ↓')));
+}
+
+export function renderResult(root: HTMLElement, r: Resultado | { error: string }, hd: Handlers): void {
+  if ('error' in r) {
+    replaceChildren(root, h('div', { class: 'card error', role: 'alert' }, r.error));
+    return;
+  }
+  const aut = autoridad(r.entrada.autoridad);
+  const inhabilesNoFin = r.filas.filter((f) => f.roles.includes('descontado') && f.motivos.some((m) => m.tipo !== 'fin_de_semana')).length;
+  replaceChildren(
+    root,
+    h(
+      'section',
+      { class: 'card result', 'aria-labelledby': 'res-titulo' },
+      h('h2', { id: 'res-titulo' }, 'Vencimiento'),
+      h('p', { class: 'vence' }, formatoLargo(r.vencimiento)),
+      h(
+        'p',
+        { class: 'sub' },
+        `${plazoTexto(r.entrada.cantidad, r.entrada.unidad)} ante ${aut.corto}. `,
+        r.entrada.unidad === 'habiles' ? `No contaron ${r.descontados} días: ${r.descontados - inhabilesNoFin} sábados y domingos, y ${inhabilesNoFin} inhábiles por ley o acuerdo.` : '',
+      ),
+      r.ampliado
+        ? h(
+            'div',
+            { class: 'callout warn' },
+            h('strong', {}, `Si además se confirman ${r.ampliado.dias.length === 1 ? 'el día por verificar' : `los ${r.ampliado.dias.length} días por verificar`}, vencería el ${formatoLargo(r.ampliado.vencimiento)}.`),
+            h('p', {}, 'Mientras no se confirmen con la fuente oficial, usa la fecha de arriba, que es la más temprana.'),
+            h('ul', {}, ...r.ampliado.dias.map((d) => h('li', {}, `${formatoCorto(d.fecha)}: `, ...conEtiquetas(d.motivo)))),
+          )
+        : null,
+      r.brechas.length > 0 ? h('div', { class: 'callout brecha' }, h('strong', {}, 'Datos que faltan'), h('ul', {}, ...r.brechas.map((b) => h('li', {}, ...conEtiquetas(b))))) : null,
+      r.otrosAmbitos.length > 0
+        ? h(
+            'div',
+            { class: 'callout info' },
+            h('strong', {}, 'En el periodo hay días inhábiles solo para ciertas sedes u órganos'),
+            h('p', {}, 'No se descontaron. Si alguno es el tuyo, márcalo en "Días propios" y el cálculo se actualiza.'),
+            h('ul', {}, ...r.otrosAmbitos.slice(0, 12).map((o) => h('li', {}, `${formatoCorto(o.fecha)}: ${o.ambito}`)), r.otrosAmbitos.length > 12 ? h('li', {}, `y ${r.otrosAmbitos.length - 12} más`) : null),
+          )
+        : null,
+      h(
+        'div',
+        { class: 'actions' },
+        h('button', { type: 'button', class: 'btn btn-primary', onclick: hd.onCopiar }, 'Copiar resumen'),
+        h('button', { type: 'button', class: 'btn', onclick: hd.onEnlace }, 'Copiar enlace'),
+        h('button', { type: 'button', class: 'btn', onclick: hd.onImprimir }, 'Imprimir'),
+      ),
+    ),
+    h(
+      'section',
+      { class: 'card', 'aria-labelledby': 'pasos-titulo' },
+      h('h2', { id: 'pasos-titulo' }, 'Cómo se calculó'),
+      h('ol', { class: 'pasos' }, ...r.pasos.map((p) => h('li', {}, h('span', { class: 'paso-t' }, p.titulo), h('span', { class: 'paso-f mono' }, formatoLargo(p.fecha)), h('span', { class: 'paso-x' }, ...conEtiquetas(p.fundamento))))),
+      r.supuestos.length > 0 ? h('div', { class: 'callout supuesto' }, h('strong', {}, 'Reglas por validar'), h('ul', {}, ...r.supuestos.map((s) => h('li', {}, ...conEtiquetas(s))))) : null,
+    ),
+    desglose(r),
+    h(
+      'section',
+      { class: 'card', 'aria-labelledby': 'fuentes-titulo' },
+      h('h2', { id: 'fuentes-titulo' }, 'Fuentes de los días descontados'),
+      r.fuentes.length === 0
+        ? h('p', { class: 'muted' }, 'Solo se descontaron sábados y domingos.')
+        : h('ul', { class: 'fuentes' }, ...r.fuentes.map((f) => h('li', {}, f.titulo, f.publicacion ? `, ${f.publicacion}` : '', '. ', ext(f.url, f.url.replace(/^https:\/\//, ''))))),
+      h('p', { class: 'small muted' }, 'Verifica también en: ', ext(aut.verificarEn.url, aut.verificarEn.titulo), '.'),
+    ),
+  );
+}

@@ -1,0 +1,534 @@
+{
+  "$schema": "../../schema/calendario.schema.json",
+  "autoridad": "pjf",
+  "anio": 2026,
+  "descripcion": "Juzgados de Distrito y Tribunales de Circuito del Poder Judicial de la Federación (órganos que administra el Órgano de Administración Judicial, antes Consejo de la Judicatura Federal). Materia de amparo.",
+  "completo": true,
+  "revisado": "2026-12-14",
+  "sabados_domingos": "Ley de Amparo, art. 19; LOPJF, art. 229",
+  "fuentes": {
+    "lamp-19": {
+      "titulo": "Ley de Amparo, artículo 19 (reforma DOF 19-01-2018)",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf"
+    },
+    "lopjf-229": {
+      "titulo": "Ley de Amparo, artículo 19, y Ley Orgánica del Poder Judicial de la Federación, artículo 229 (DOF 20-12-2024): ambos lo fijan por fecha",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPJF.pdf"
+    },
+    "cjf-ag-6": {
+      "titulo": "Acuerdo General del Pleno del CJF que reglamenta la organización y funcionamiento del propio Consejo, artículo 6, fracción III (vigente por el art. décimo noveno transitorio de la LOPJF): lunes de descanso del art. 74 LFT",
+      "url": "https://www.oaj.gob.mx/transparencia/paginas/diasinhabiles.htm"
+    },
+    "oaj-c3-2026": {
+      "titulo": "Circular 3/2026 de la Secretaría Ejecutiva del Pleno del OAJ, de 28 de enero de 2026, según la página oficial de días inhábiles del OAJ",
+      "url": "https://www.oaj.gob.mx/transparencia/paginas/diasinhabiles.htm"
+    },
+    "oaj-c7-8-2026": {
+      "titulo": "Circulares 7/2026 (3 de junio de 2026) y 8/2026 (9 de junio de 2026) de la Secretaría Ejecutiva del Pleno del OAJ: días inhábiles, laborables a distancia, por la Copa Mundial de la FIFA 2026, según la página oficial de días inhábiles del OAJ",
+      "url": "https://www.oaj.gob.mx/transparencia/paginas/diasinhabiles.htm"
+    },
+    "oaj-vac-2026": {
+      "titulo": "Aviso del OAJ: Calendario de Vacaciones de los Juzgados de Distrito, periodos de verano e invierno de 2026 (Comisión de Carrera Judicial y Especialización, sesión de 21 de abril de 2026). Cada juzgado tiene su quincena.",
+      "url": "https://www.oaj.gob.mx/resources/avisos/avisoCalendarioVacaciones_2026.pdf"
+    }
+  },
+  "dias": [
+    {
+      "fecha": "2026-01-01",
+      "motivo": "Año Nuevo",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-02-02",
+      "motivo": "Primer lunes de febrero, en conmemoración del 5 de febrero (descanso, art. 74 LFT)",
+      "tipo": "declarado",
+      "fuente": "cjf-ag-6"
+    },
+    {
+      "fecha": "2026-02-05",
+      "motivo": "Aniversario de la Constitución (inhábil, laborable)",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-03-16",
+      "motivo": "Tercer lunes de marzo, en conmemoración del 21 de marzo (descanso, art. 74 LFT)",
+      "tipo": "declarado",
+      "fuente": "cjf-ag-6"
+    },
+    {
+      "fecha": "2026-04-01",
+      "motivo": "Semana Santa",
+      "tipo": "declarado",
+      "fuente": "oaj-c3-2026"
+    },
+    {
+      "fecha": "2026-04-02",
+      "motivo": "Semana Santa",
+      "tipo": "declarado",
+      "fuente": "oaj-c3-2026"
+    },
+    {
+      "fecha": "2026-04-03",
+      "motivo": "Semana Santa",
+      "tipo": "declarado",
+      "fuente": "oaj-c3-2026"
+    },
+    {
+      "fecha": "2026-05-01",
+      "motivo": "Día del Trabajo",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-05-04",
+      "motivo": "Día declarado inhábil",
+      "tipo": "declarado",
+      "fuente": "oaj-c3-2026"
+    },
+    {
+      "fecha": "2026-05-05",
+      "motivo": "Batalla de Puebla",
+      "tipo": "ley",
+      "fuente": "lamp-19"
+    },
+    {
+      "fecha": "2026-06-11",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Primer Circuito (Ciudad de México)"
+    },
+    {
+      "fecha": "2026-06-11",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Tercer Circuito (Jalisco)"
+    },
+    {
+      "fecha": "2026-06-17",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Primer Circuito (Ciudad de México)"
+    },
+    {
+      "fecha": "2026-06-18",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Tercer Circuito (Jalisco)"
+    },
+    {
+      "fecha": "2026-06-23",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Tercer Circuito (Jalisco)"
+    },
+    {
+      "fecha": "2026-06-24",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Cuarto Circuito (Nuevo León)"
+    },
+    {
+      "fecha": "2026-06-24",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Primer Circuito (Ciudad de México)"
+    },
+    {
+      "fecha": "2026-06-26",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Tercer Circuito (Jalisco)"
+    },
+    {
+      "fecha": "2026-06-29",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Cuarto Circuito (Nuevo León)"
+    },
+    {
+      "fecha": "2026-06-30",
+      "motivo": "Partido de la Copa Mundial de la FIFA 2026 (inhábil, laborable a distancia)",
+      "tipo": "declarado",
+      "fuente": "oaj-c7-8-2026",
+      "ambito": "Primer Circuito (Ciudad de México)"
+    },
+    {
+      "fecha": "2026-07-16",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-17",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-20",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-21",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-22",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-23",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-24",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-27",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-28",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-29",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-30",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-07-31",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de julio de 2026"
+    },
+    {
+      "fecha": "2026-08-03",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-04",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-05",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-06",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-07",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-10",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-11",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-12",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-13",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-14",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-17",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-18",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-19",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-20",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-21",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-24",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-25",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-26",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-27",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-28",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-08-31",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de agosto de 2026"
+    },
+    {
+      "fecha": "2026-09-14",
+      "motivo": "14 de septiembre",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-09-15",
+      "motivo": "Día declarado inhábil",
+      "tipo": "declarado",
+      "fuente": "oaj-c3-2026"
+    },
+    {
+      "fecha": "2026-09-16",
+      "motivo": "Día de la Independencia",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-10-12",
+      "motivo": "12 de octubre",
+      "tipo": "ley",
+      "fuente": "lamp-19"
+    },
+    {
+      "fecha": "2026-11-02",
+      "motivo": "Día de Muertos",
+      "tipo": "declarado",
+      "fuente": "oaj-c3-2026"
+    },
+    {
+      "fecha": "2026-11-16",
+      "motivo": "Tercer lunes de noviembre, en conmemoración del 20 de noviembre (descanso, art. 74 LFT)",
+      "tipo": "declarado",
+      "fuente": "cjf-ag-6"
+    },
+    {
+      "fecha": "2026-11-20",
+      "motivo": "Aniversario de la Revolución (inhábil, laborable)",
+      "tipo": "ley",
+      "fuente": "lopjf-229"
+    },
+    {
+      "fecha": "2026-12-16",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-17",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-18",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-21",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-22",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-23",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-24",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-25",
+      "motivo": "Navidad",
+      "tipo": "ley",
+      "fuente": "lamp-19"
+    },
+    {
+      "fecha": "2026-12-25",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-28",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-29",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-30",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    },
+    {
+      "fecha": "2026-12-31",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de diciembre de 2026"
+    }
+  ],
+  "pendientes": [
+    "[BRECHA DE DATO] Las circulares 3/2026, 7/2026 y 8/2026 del OAJ no se publican en el DOF; los días se tomaron de la página oficial de días inhábiles del OAJ. Falta cotejar contra el texto íntegro de cada circular.",
+    "[BRECHA DE DATO] Los Tribunales Colegiados de Circuito y de Apelación no aparecen en el calendario de vacaciones de juzgados del OAJ; si tu tribunal tuvo receso, márcalo como ámbito y verifica la quincena en el aviso de tu órgano."
+  ]
+}

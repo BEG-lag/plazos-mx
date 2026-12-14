@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/calendario.schema.json",
+  "autoridad": "impi",
+  "anio": 2027,
+  "descripcion": "Instituto Mexicano de la Propiedad Industrial.",
+  "completo": false,
+  "revisado": "2026-12-14",
+  "sabados_domingos": "Acuerdo IMPI DOF 05/11/2026, art. 1, fracción II; LFPA, art. 28",
+  "fuentes": {
+    "impi-2027": {
+      "titulo": "Acuerdo por el que se dan a conocer los días de diciembre de 2026 y del año 2027 que se consideran inhábiles para el Instituto Mexicano de la Propiedad Industrial",
+      "publicacion": "DOF 05/11/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803028&fecha=05/11/2026"
+    },
+    "lfpa-28": {
+      "titulo": "Ley Federal de Procedimiento Administrativo, artículo 28, segundo párrafo (supletoria de la LFPPI, art. 2): fija el 5 de febrero, 21 de marzo y 20 de noviembre por fecha",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPA.pdf"
+    }
+  },
+  "dias": [
+    {
+      "fecha": "2027-01-01",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-01-04",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-01-05",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-02-01",
+      "motivo": "Primer lunes de febrero",
+      "tipo": "declarado",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-02-05",
+      "motivo": "Aniversario de la Constitución: inhábil por fecha según el art. 28 LFPA, pero el acuerdo del IMPI lo trasladó al lunes 1",
+      "tipo": "ley",
+      "fuente": "lfpa-28",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2027-03-15",
+      "motivo": "Tercer lunes de marzo",
+      "tipo": "declarado",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-03-25",
+      "motivo": "Jueves Santo",
+      "tipo": "declarado",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-03-26",
+      "motivo": "Viernes Santo",
+      "tipo": "declarado",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-05-05",
+      "motivo": "Batalla de Puebla",
+      "tipo": "declarado",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-09-01",
+      "motivo": "Informe presidencial (inhábil, sin atención al público ni recepción de documentos; el personal labora)",
+      "tipo": "declarado",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-09-16",
+      "motivo": "Día de la Independencia",
+      "tipo": "declarado",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-11-02",
+      "motivo": "Día de Muertos",
+      "tipo": "declarado",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2027-11-15",
+      "motivo": "Tercer lunes de noviembre",
+      "tipo": "declarado",
+      "fuente": "impi-2027"
+    }
+  ],
+  "pendientes": [
+    "[BRECHA DE DATO] Periodo inhábil de diciembre de 2027: lo dará a conocer el acuerdo del IMPI para 2028."
+  ]
+}

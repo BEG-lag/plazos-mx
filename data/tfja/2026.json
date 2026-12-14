@@ -1,0 +1,740 @@
+{
+  "$schema": "../../schema/calendario.schema.json",
+  "autoridad": "tfja",
+  "anio": 2026,
+  "descripcion": "Tribunal Federal de Justicia Administrativa: Sala Superior, Salas Regionales y Especializadas.",
+  "completo": true,
+  "revisado": "2026-12-14",
+  "sabados_domingos": "Acuerdo SS/2/2026, punto primero; LFPCA, art. 74, fracción II",
+  "fuentes": {
+    "ss-2-2026": {
+      "titulo": "Acuerdo SS/2/2026 por el que se determina el calendario oficial de suspensión de labores para el año 2026",
+      "publicacion": "DOF 12/01/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778118&fecha=12/01/2026"
+    },
+    "ss-22-2025": {
+      "titulo": "Acuerdo SS/22/2025 por el que se declara día inhábil para el Tribunal Federal de Justicia Administrativa (2 de enero de 2026)",
+      "publicacion": "DOF 03/12/2025",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5775054&fecha=03/12/2025"
+    },
+    "lft-74": {
+      "titulo": "Ley Federal del Trabajo, artículo 74, fracción I (descanso obligatorio); LFPCA, artículo 74, fracción II (solo son hábiles los días en que abren las Salas)",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"
+    },
+    "n5780082": {
+      "titulo": "Acuerdo SRM/01/2026",
+      "publicacion": "DOF 13/02/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5780082&fecha=13/02/2026"
+    },
+    "n5781331": {
+      "titulo": "Acuerdo SRJ/01/2026",
+      "publicacion": "DOF 03/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781331&fecha=03/03/2026"
+    },
+    "n5781332": {
+      "titulo": "Acuerdo SRM/01/2026 (Michoacán)",
+      "publicacion": "DOF 03/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781332&fecha=03/03/2026"
+    },
+    "n5781333": {
+      "titulo": "Acuerdo SRT/01/2026 (Tabasco)",
+      "publicacion": "DOF 03/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781333&fecha=03/03/2026"
+    },
+    "n5781334": {
+      "titulo": "Acuerdo SRT/01/2026 (Tamaulipas)",
+      "publicacion": "DOF 03/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781334&fecha=03/03/2026"
+    },
+    "n5781444": {
+      "titulo": "Acuerdo SRG/01/2026",
+      "publicacion": "DOF 04/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781444&fecha=04/03/2026"
+    },
+    "n5781445": {
+      "titulo": "Acuerdo MCRM/01/2026",
+      "publicacion": "DOF 04/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781445&fecha=04/03/2026"
+    },
+    "n5781446": {
+      "titulo": "Acuerdo SREMI/1/2026",
+      "publicacion": "DOF 04/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781446&fecha=04/03/2026"
+    },
+    "n5781447": {
+      "titulo": "Acuerdo SRG I/01/2026",
+      "publicacion": "DOF 04/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781447&fecha=04/03/2026"
+    },
+    "n5781541": {
+      "titulo": "Acuerdo SRGII/01/2026",
+      "publicacion": "DOF 05/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781541&fecha=05/03/2026"
+    },
+    "n5781542": {
+      "titulo": "Acuerdo SRHGO/01/2026",
+      "publicacion": "DOF 05/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781542&fecha=05/03/2026"
+    },
+    "n5781543": {
+      "titulo": "Acuerdo SRQ/01/2026",
+      "publicacion": "DOF 05/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781543&fecha=05/03/2026"
+    },
+    "n5781544": {
+      "titulo": "Acuerdo SRQA/01/2026",
+      "publicacion": "DOF 05/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781544&fecha=05/03/2026"
+    },
+    "n5781335": {
+      "titulo": "Acuerdo por el que se suspenden las actividades para las Salas Regionales en Baja California el día 23 de febrero de 2026",
+      "publicacion": "DOF 03/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781335&fecha=03/03/2026"
+    },
+    "n5783693": {
+      "titulo": "Acuerdo RBC-002/2026",
+      "publicacion": "DOF 31/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5783693&fecha=31/03/2026"
+    },
+    "n5783694": {
+      "titulo": "Acuerdo SRT/02/2026",
+      "publicacion": "DOF 31/03/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5783694&fecha=31/03/2026"
+    },
+    "n5785200": {
+      "titulo": "Acuerdo SROAX/01/2026",
+      "publicacion": "DOF 17/04/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5785200&fecha=17/04/2026"
+    },
+    "n5788763": {
+      "titulo": "Acuerdo SRYUC/01/2026",
+      "publicacion": "DOF 27/05/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5788763&fecha=27/05/2026"
+    },
+    "n5790039": {
+      "titulo": "Acuerdo SROAX/02/2026",
+      "publicacion": "DOF 09/06/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5790039&fecha=09/06/2026"
+    },
+    "n5790214": {
+      "titulo": "Acuerdo SRYUC/02/2026",
+      "publicacion": "DOF 10/06/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5790214&fecha=10/06/2026"
+    },
+    "n5791405": {
+      "titulo": "Suspensión de actividades jurisdiccionales en la Sala Regional en Tabasco y Auxiliar (15 de junio)",
+      "publicacion": "DOF 23/06/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5791405&fecha=23/06/2026"
+    },
+    "n5793134": {
+      "titulo": "Acuerdo SRT/05/2026",
+      "publicacion": "DOF 09/07/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5793134&fecha=09/07/2026"
+    },
+    "n5800417": {
+      "titulo": "Acuerdo SRS/01/2026",
+      "publicacion": "DOF 06/10/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5800417&fecha=06/10/2026"
+    },
+    "n5800953": {
+      "titulo": "Acuerdo SRNL/1/2026",
+      "publicacion": "DOF 12/10/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5800953&fecha=12/10/2026"
+    },
+    "n5801401": {
+      "titulo": "Acuerdo SRG/03/2026",
+      "publicacion": "DOF 16/10/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5801401&fecha=16/10/2026"
+    },
+    "n5807561": {
+      "titulo": "Acuerdo RBC-003/2026",
+      "publicacion": "DOF 14/12/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5807561&fecha=14/12/2026"
+    },
+    "n5785865": {
+      "titulo": "Acuerdo de suspensión en la Sala Regional en Guanajuato I (15 de abril, de 13:00 a 16:00 horas)",
+      "publicacion": "DOF 24/04/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5785865&fecha=24/04/2026"
+    },
+    "n5799982": {
+      "titulo": "Acuerdo SRG/02/2026 (turno vespertino de la oficialía de partes)",
+      "publicacion": "DOF 30/09/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5799982&fecha=30/09/2026"
+    },
+    "n5788544": {
+      "titulo": "Extracto del Acuerdo G/JGA/58/2026 (Justicia en Línea 2.0, 18 al 20 de mayo de 2026)",
+      "publicacion": "DOF 26/05/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5788544&fecha=26/05/2026"
+    },
+    "n5788765": {
+      "titulo": "Extracto del Acuerdo G/JGA/59/2026 (prórroga, 21 al 25 de mayo de 2026 hasta las 08:29 horas)",
+      "publicacion": "DOF 27/05/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5788765&fecha=27/05/2026"
+    },
+    "n5791401": {
+      "titulo": "Extracto del Acuerdo G/JGA/66/2026 (11 de junio de 2026, eventos masivos)",
+      "publicacion": "DOF 23/06/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5791401&fecha=23/06/2026"
+    }
+  },
+  "dias": [
+    {
+      "fecha": "2026-01-01",
+      "motivo": "Año Nuevo",
+      "tipo": "ley",
+      "fuente": "lft-74"
+    },
+    {
+      "fecha": "2026-01-02",
+      "motivo": "Día declarado inhábil",
+      "tipo": "declarado",
+      "fuente": "ss-22-2025"
+    },
+    {
+      "fecha": "2026-02-02",
+      "motivo": "En conmemoración del 5 de febrero",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-02-10",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5780082",
+      "ambito": "Sala Regional en Morelos y Auxiliar"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781447",
+      "ambito": "Sala Regional en Guanajuato I"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781541",
+      "ambito": "Sala Regional en Guanajuato II"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781444",
+      "ambito": "Sala Regional en Guerrero"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781542",
+      "ambito": "Sala Regional en Hidalgo"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781332",
+      "ambito": "Sala Regional en Michoacán"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781543",
+      "ambito": "Sala Regional en Querétaro"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781544",
+      "ambito": "Sala Regional en Quintana Roo y Auxiliar"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781333",
+      "ambito": "Sala Regional en Tabasco y Auxiliar"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781334",
+      "ambito": "Sala Regional en Tamaulipas"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781335",
+      "ambito": "Salas Regionales en Baja California"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781331",
+      "ambito": "Salas Regionales en Jalisco"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781445",
+      "ambito": "Salas Regionales en Veracruz"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5781446",
+      "ambito": "Salas Regionales en el Estado de México I"
+    },
+    {
+      "fecha": "2026-03-16",
+      "motivo": "En conmemoración del 21 de marzo",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-03-19",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5783693",
+      "ambito": "Salas Regionales en Baja California"
+    },
+    {
+      "fecha": "2026-03-20",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5783694",
+      "ambito": "Sala Regional en Tabasco y Auxiliar"
+    },
+    {
+      "fecha": "2026-04-01",
+      "motivo": "Semana Santa",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-04-02",
+      "motivo": "Semana Santa",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-04-03",
+      "motivo": "Semana Santa",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-04-10",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5785200",
+      "ambito": "Sala Regional en Oaxaca"
+    },
+    {
+      "fecha": "2026-04-15",
+      "motivo": "Suspensión por horas (de 13:00 a 16:00 horas); el acuerdo no declara inhábil el día completo",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5785865",
+      "ambito": "Sala Regional en Guanajuato I",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-05-01",
+      "motivo": "Día del Trabajo",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-05-04",
+      "motivo": "Día de suspensión de labores",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-05-05",
+      "motivo": "Batalla de Puebla",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-05-18",
+      "motivo": "Suspensión de plazos en Justicia en Línea 2.0",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5788544",
+      "ambito": "Expedientes del Sistema de Justicia en Línea Versión 2.0"
+    },
+    {
+      "fecha": "2026-05-19",
+      "motivo": "Suspensión de plazos en Justicia en Línea 2.0",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5788544",
+      "ambito": "Expedientes del Sistema de Justicia en Línea Versión 2.0"
+    },
+    {
+      "fecha": "2026-05-20",
+      "motivo": "Suspensión de plazos en Justicia en Línea 2.0",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5788544",
+      "ambito": "Expedientes del Sistema de Justicia en Línea Versión 2.0"
+    },
+    {
+      "fecha": "2026-05-20",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5788763",
+      "ambito": "Sala Regional en Yucatán"
+    },
+    {
+      "fecha": "2026-05-21",
+      "motivo": "Prórroga de la suspensión de plazos en Justicia en Línea 2.0",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5788765",
+      "ambito": "Expedientes del Sistema de Justicia en Línea Versión 2.0"
+    },
+    {
+      "fecha": "2026-05-22",
+      "motivo": "Prórroga de la suspensión de plazos en Justicia en Línea 2.0",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5788765",
+      "ambito": "Expedientes del Sistema de Justicia en Línea Versión 2.0"
+    },
+    {
+      "fecha": "2026-05-25",
+      "motivo": "Suspensión hasta las 08:29 horas; el resto del día corre",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5788765",
+      "ambito": "Expedientes del Sistema de Justicia en Línea Versión 2.0",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-05-27",
+      "motivo": "Suspensión por horas (desde las 18:21 horas); el acuerdo no declara inhábil el día completo",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5790039",
+      "ambito": "Sala Regional en Oaxaca",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-05-28",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5790039",
+      "ambito": "Sala Regional en Oaxaca"
+    },
+    {
+      "fecha": "2026-06-02",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5790214",
+      "ambito": "Sala Regional en Yucatán"
+    },
+    {
+      "fecha": "2026-06-11",
+      "motivo": "Suspensión de plazos por eventos masivos (Copa Mundial de la FIFA 2026)",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5791401",
+      "ambito": "Salas Regionales en Jalisco"
+    },
+    {
+      "fecha": "2026-06-11",
+      "motivo": "Suspensión de plazos por eventos masivos (Copa Mundial de la FIFA 2026)",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5791401",
+      "ambito": "Salas Regionales en Nuevo León"
+    },
+    {
+      "fecha": "2026-06-11",
+      "motivo": "Suspensión de plazos por eventos masivos (Copa Mundial de la FIFA 2026)",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5791401",
+      "ambito": "Salas con sede en la Ciudad de México"
+    },
+    {
+      "fecha": "2026-06-15",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5791405",
+      "ambito": "Sala Regional en Tabasco y Auxiliar"
+    },
+    {
+      "fecha": "2026-06-29",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5793134",
+      "ambito": "Sala Regional en Tabasco y Auxiliar"
+    },
+    {
+      "fecha": "2026-07-13",
+      "motivo": "Día de suspensión de labores",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-14",
+      "motivo": "Día de suspensión de labores",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-15",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-16",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-17",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-20",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-21",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-22",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-23",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-24",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-27",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-28",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-29",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-30",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-07-31",
+      "motivo": "Primer periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-08-28",
+      "motivo": "En conmemoración del 27 de agosto, día del empleado del TFJA",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-09-14",
+      "motivo": "Día de suspensión de labores",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-09-15",
+      "motivo": "Día de suspensión de labores",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-09-16",
+      "motivo": "Día de la Independencia",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-09-23",
+      "motivo": "Suspensión por horas (turno vespertino de la oficialía de partes, de 16:30 a 24:00 horas); el acuerdo no declara inhábil el día completo",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5799982",
+      "ambito": "Sala Regional en Guerrero",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-09-28",
+      "motivo": "Suspensión por horas (turno vespertino de la oficialía de partes, de 18:00 a 24:00 horas); el acuerdo no declara inhábil el día completo",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5800417",
+      "ambito": "Sala Regional en Sonora",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-09-29",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5800417",
+      "ambito": "Sala Regional en Sonora"
+    },
+    {
+      "fecha": "2026-10-02",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5800953",
+      "ambito": "Salas Regionales en Nuevo León"
+    },
+    {
+      "fecha": "2026-10-09",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5801401",
+      "ambito": "Sala Regional en Guerrero"
+    },
+    {
+      "fecha": "2026-10-12",
+      "motivo": "12 de octubre",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-11-02",
+      "motivo": "Día de Muertos",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-11-16",
+      "motivo": "En conmemoración del 20 de noviembre",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-02",
+      "motivo": "Suspensión de actividades jurisdiccionales por causa de fuerza mayor; no corren plazos",
+      "tipo": "fuerza_mayor",
+      "fuente": "n5807561",
+      "ambito": "Salas Regionales en Baja California"
+    },
+    {
+      "fecha": "2026-12-14",
+      "motivo": "Día de suspensión de labores",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-15",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-16",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-17",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-18",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-21",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-22",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-23",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-24",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-25",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-28",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-29",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-30",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    },
+    {
+      "fecha": "2026-12-31",
+      "motivo": "Segundo periodo vacacional",
+      "tipo": "vacaciones",
+      "fuente": "ss-2-2026"
+    }
+  ],
+  "pendientes": [
+    "El Acuerdo SS/11/2026 (DOF 26/06/2026) suspendió solo actividades presenciales en junio y dice que los plazos siguen corriendo; por eso no se registra como inhábil.",
+    "[BRECHA DE DATO] El calendario SS/2/2026 no menciona el 1 de enero de 2026; se registra con base en el art. 74, fracción I, de la LFT. Falta cotejar el Acuerdo SS/1/2025."
+  ]
+}

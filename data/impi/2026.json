@@ -1,0 +1,270 @@
+{
+  "$schema": "../../schema/calendario.schema.json",
+  "autoridad": "impi",
+  "anio": 2026,
+  "descripcion": "Instituto Mexicano de la Propiedad Industrial.",
+  "completo": true,
+  "revisado": "2026-12-14",
+  "sabados_domingos": "Acuerdo IMPI DOF 14/10/2025, art. 1, fracción II; LFPA, art. 28",
+  "fuentes": {
+    "impi-2026": {
+      "titulo": "Acuerdo por el que se dan a conocer los días de diciembre de 2025 y del año 2026 que se consideran inhábiles para el Instituto Mexicano de la Propiedad Industrial",
+      "publicacion": "DOF 14/10/2025",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5769863&fecha=14/10/2025"
+    },
+    "impi-2027": {
+      "titulo": "Acuerdo por el que se dan a conocer los días de diciembre de 2026 y del año 2027 que se consideran inhábiles para el Instituto Mexicano de la Propiedad Industrial",
+      "publicacion": "DOF 05/11/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803028&fecha=05/11/2026"
+    },
+    "impi-jun-2026": {
+      "titulo": "Acuerdo por el que se declaran días inhábiles en el Instituto Mexicano de la Propiedad Industrial (18 y 24 de junio de 2026)",
+      "publicacion": "DOF 23/06/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5791381&fecha=23/06/2026"
+    },
+    "lfpa-28": {
+      "titulo": "Ley Federal de Procedimiento Administrativo, artículo 28, segundo párrafo (supletoria de la LFPPI, art. 2): fija el 5 de febrero, 21 de marzo y 20 de noviembre por fecha",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPA.pdf"
+    },
+    "impi-feb-2026": {
+      "titulo": "Acuerdo por el que se suspenden las labores y los plazos, por causa de fuerza mayor, en las sedes que se indican del IMPI (23 a 25 de febrero de 2026, Oficinas Regionales 2 y 3)",
+      "publicacion": "DOF 27/02/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781136&fecha=27/02/2026"
+    },
+    "impi-11jun-2026": {
+      "titulo": "Acuerdo por el que se suspenden las labores y los plazos en el IMPI (11 de junio de 2026)",
+      "publicacion": "DOF 10/06/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5790195&fecha=10/06/2026"
+    },
+    "impi-30jun-2026": {
+      "titulo": "Acuerdo por el que se suspenden las labores y no corren plazos ni términos en el IMPI (30 de junio de 2026: inhábil en todas las oficinas)",
+      "publicacion": "DOF 07/07/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5792804&fecha=07/07/2026"
+    }
+  },
+  "dias": [
+    {
+      "fecha": "2026-01-01",
+      "motivo": "Periodo inhábil del 22 de diciembre de 2025 al 6 de enero de 2026",
+      "tipo": "vacaciones",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-01-02",
+      "motivo": "Periodo inhábil del 22 de diciembre de 2025 al 6 de enero de 2026",
+      "tipo": "vacaciones",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-01-05",
+      "motivo": "Periodo inhábil del 22 de diciembre de 2025 al 6 de enero de 2026",
+      "tipo": "vacaciones",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-01-06",
+      "motivo": "Periodo inhábil del 22 de diciembre de 2025 al 6 de enero de 2026",
+      "tipo": "vacaciones",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-02-02",
+      "motivo": "Primer lunes de febrero",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-02-05",
+      "motivo": "Aniversario de la Constitución: inhábil por fecha según el art. 28 LFPA, pero el acuerdo del IMPI lo trasladó al lunes 2",
+      "tipo": "ley",
+      "fuente": "lfpa-28",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de labores y plazos por causa de fuerza mayor",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-feb-2026",
+      "ambito": "Oficina Regional 2 (Zapopan, Jalisco)"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de labores y plazos por causa de fuerza mayor",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-feb-2026",
+      "ambito": "Oficina Regional 3 (León, Guanajuato)"
+    },
+    {
+      "fecha": "2026-02-24",
+      "motivo": "Suspensión de labores y plazos por causa de fuerza mayor",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-feb-2026",
+      "ambito": "Oficina Regional 2 (Zapopan, Jalisco)"
+    },
+    {
+      "fecha": "2026-02-24",
+      "motivo": "Suspensión de labores y plazos por causa de fuerza mayor",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-feb-2026",
+      "ambito": "Oficina Regional 3 (León, Guanajuato)"
+    },
+    {
+      "fecha": "2026-02-25",
+      "motivo": "Suspensión de labores y plazos por causa de fuerza mayor",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-feb-2026",
+      "ambito": "Oficina Regional 2 (Zapopan, Jalisco)"
+    },
+    {
+      "fecha": "2026-02-25",
+      "motivo": "Suspensión de labores y plazos por causa de fuerza mayor",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-feb-2026",
+      "ambito": "Oficina Regional 3 (León, Guanajuato)"
+    },
+    {
+      "fecha": "2026-03-16",
+      "motivo": "Tercer lunes de marzo",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-04-02",
+      "motivo": "Jueves Santo",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-04-03",
+      "motivo": "Viernes Santo",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-05-01",
+      "motivo": "Día del Trabajo",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-05-05",
+      "motivo": "Batalla de Puebla",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-06-11",
+      "motivo": "Suspensión de labores y plazos por afectaciones extraordinarias",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-11jun-2026"
+    },
+    {
+      "fecha": "2026-06-18",
+      "motivo": "Copa Mundial de la FIFA 2026",
+      "tipo": "declarado",
+      "fuente": "impi-jun-2026",
+      "ambito": "Oficina Regional 2 (Zapopan, Jalisco)"
+    },
+    {
+      "fecha": "2026-06-24",
+      "motivo": "Copa Mundial de la FIFA 2026",
+      "tipo": "declarado",
+      "fuente": "impi-jun-2026",
+      "ambito": "Oficinas centrales (Ciudad de México)"
+    },
+    {
+      "fecha": "2026-06-30",
+      "motivo": "Suspensión de labores en oficinas centrales; no corren plazos en ninguna oficina",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-30jun-2026"
+    },
+    {
+      "fecha": "2026-09-01",
+      "motivo": "Informe presidencial (inhábil; el personal sí labora, según el transitorio tercero)",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-09-16",
+      "motivo": "Día de la Independencia",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-11-02",
+      "motivo": "Día de Muertos",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-11-16",
+      "motivo": "Tercer lunes de noviembre",
+      "tipo": "declarado",
+      "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-11-20",
+      "motivo": "Aniversario de la Revolución: inhábil por fecha según el art. 28 LFPA, pero el acuerdo del IMPI lo trasladó al lunes 16",
+      "tipo": "ley",
+      "fuente": "lfpa-28",
+      "estatus": "por_verificar"
+    },
+    {
+      "fecha": "2026-12-21",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2026-12-22",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2026-12-23",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2026-12-24",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2026-12-25",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2026-12-28",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2026-12-29",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2026-12-30",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    },
+    {
+      "fecha": "2026-12-31",
+      "motivo": "Periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027",
+      "tipo": "vacaciones",
+      "fuente": "impi-2027"
+    }
+  ],
+  "pendientes": [
+    "El acuerdo del IMPI de 2026 no declara inhábiles el 5 de febrero ni el 20 de noviembre, que el art. 28 de la LFPA fija por fecha. Se registran \"por verificar\"."
+  ]
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
+  <title id="t">plazos·mx</title>
+  <desc id="d">¿Cuándo vence tu plazo? Calendario de abril de 2026 con días inhábiles marcados y su fuente.</desc>
+  <defs>
+    <radialGradient id="g" cx="85%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#cfff45" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0a0c10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="360" rx="20" fill="#0a0c10"/>
+  <rect width="1200" height="360" rx="20" fill="url(#g)"/>
+  <g font-family="JetBrains Mono, ui-monospace, Menlo, monospace">
+    <text x="60" y="118" fill="#eceee6" font-size="64" font-weight="700"><tspan fill="#cfff45">plazos</tspan>·mx</text>
+    <text x="62" y="170" fill="#969dab" font-size="24">¿Cuándo vence tu plazo?</text>
+    <text x="62" y="232" fill="#eceee6" font-size="19">PJF · SCJN · TFJA · SAT · IMPI</text>
+    <text x="62" y="268" fill="#969dab" font-size="17">cada día inhábil con su fundamento y su fuente</text>
+    <text x="62" y="318" fill="#ffb648" font-size="15">No constituye opinión legal</text>
+  </g>
+  <g transform="translate(700 52)" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="15">
+    <rect width="440" height="256" rx="14" fill="#11141b" stroke="rgb(236 238 230 / 0.15)"/>
+    <text x="22" y="34" fill="#969dab" font-size="13" letter-spacing="2">ABRIL 2026 · TFJA</text>
+    <g fill="#969dab" font-size="12">
+      <text x="30" y="64">L</text><text x="90" y="64">M</text><text x="150" y="64">M</text><text x="210" y="64">J</text><text x="270" y="64">V</text><text x="330" y="64">S</text><text x="390" y="64">D</text>
+    </g>
+    <g fill="#eceee6">
+      <text x="148" y="96" fill="#ff5d47">1</text><text x="208" y="96" fill="#ff5d47">2</text><text x="268" y="96" fill="#ff5d47">3</text><text x="328" y="96" fill="#969dab">4</text><text x="388" y="96" fill="#969dab">5</text>
+      <text x="28" y="132">6</text><text x="88" y="132">7</text><text x="148" y="132">8</text><text x="208" y="132">9</text><text x="264" y="132">10</text><text x="324" y="132" fill="#969dab">11</text><text x="384" y="132" fill="#969dab">12</text>
+      <text x="24" y="168">13</text><text x="84" y="168">14</text><text x="144" y="168">15</text><text x="204" y="168">16</text><text x="264" y="168">17</text><text x="324" y="168" fill="#969dab">18</text><text x="384" y="168" fill="#969dab">19</text>
+    </g>
+    <rect x="18" y="186" width="404" height="52" rx="10" fill="rgb(255 93 71 / 0.1)" stroke="rgb(255 93 71 / 0.5)"/>
+    <text x="32" y="208" fill="#ff5d47" font-size="13">1, 2 y 3 de abril: no cuentan</text>
+    <text x="32" y="228" fill="#969dab" font-size="12">Acuerdo SS/2/2026 · DOF 12/01/2026</text>
+  </g>
+</svg>

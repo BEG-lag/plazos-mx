@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schema/calendario.schema.json",
+  "autoridad": "pjf",
+  "anio": 2027,
+  "descripcion": "Juzgados de Distrito y Tribunales de Circuito del Poder Judicial de la Federación. Solo lo publicado al 14-12-2026.",
+  "completo": false,
+  "revisado": "2026-12-14",
+  "sabados_domingos": "Ley de Amparo, art. 19; LOPJF, art. 229",
+  "fuentes": {
+    "lamp-19": {
+      "titulo": "Ley de Amparo, artículo 19 (reforma DOF 19-01-2018)",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf"
+    },
+    "oaj-vac-2026": {
+      "titulo": "Aviso del OAJ: Calendario de Vacaciones de los Juzgados de Distrito, periodos de verano e invierno de 2026 (Comisión de Carrera Judicial y Especialización, sesión de 21 de abril de 2026). Cada juzgado tiene su quincena.",
+      "url": "https://www.oaj.gob.mx/resources/avisos/avisoCalendarioVacaciones_2026.pdf"
+    }
+  },
+  "dias": [
+    {
+      "fecha": "2027-01-01",
+      "motivo": "Año Nuevo",
+      "tipo": "ley",
+      "fuente": "lamp-19"
+    },
+    {
+      "fecha": "2027-01-01",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-04",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-05",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-06",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-07",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-08",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-11",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-12",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-13",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-14",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-15",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 1ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-18",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-19",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-20",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-21",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-22",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-25",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-26",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-27",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-28",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    },
+    {
+      "fecha": "2027-01-29",
+      "motivo": "Periodo vacacional del órgano jurisdiccional (art. 226 LOPJF)",
+      "tipo": "vacaciones",
+      "fuente": "oaj-vac-2026",
+      "ambito": "Vacaciones del órgano: 2ª quincena de enero de 2027"
+    }
+  ],
+  "pendientes": [
+    "[BRECHA DE DATO] El OAJ aún no da a conocer los días inhábiles adicionales de 2027 (en 2026 lo hizo por circular el 28 de enero). Hasta entonces solo se descuentan sábados, domingos y los días del art. 19 de la Ley de Amparo."
+  ]
+}

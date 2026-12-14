@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/calendario.schema.json",
+  "autoridad": "sat",
+  "anio": 2026,
+  "descripcion": "Servicio de Administración Tributaria y autoridades fiscales federales (art. 12 del CFF).",
+  "completo": false,
+  "revisado": "2026-12-14",
+  "sabados_domingos": "CFF, art. 12, primer párrafo",
+  "fuentes": {
+    "cff-12": {
+      "titulo": "Código Fiscal de la Federación, artículo 12, primer párrafo",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+    },
+    "rmf-2026": {
+      "titulo": "Resolución Miscelánea Fiscal para 2026, regla 2.1.6., fracciones I (segundo periodo general de vacaciones de 2025: del 18 de diciembre de 2025 al 2 de enero de 2026) y II (2 y 3 de abril de 2026)",
+      "publicacion": "DOF 28/12/2025",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5777217&fecha=28/12/2025"
+    },
+    "1rm-2026": {
+      "titulo": "Primera Resolución de Modificaciones a la RMF 2026, regla 2.1.6., fracción III: primer periodo general de vacaciones de 2026, del 20 al 31 de julio",
+      "publicacion": "DOF 09/07/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5793101&fecha=09/07/2026"
+    },
+    "4rm-2026": {
+      "titulo": "Cuarta Resolución de Modificaciones a la RMF 2026, regla 2.1.6., fracción II: son inhábiles el 2 y 3 de abril y el 2 de noviembre de 2026",
+      "publicacion": "DOF 30/10/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5802597&fecha=30/10/2026"
+    }
+  },
+  "dias": [
+    {
+      "fecha": "2026-01-01",
+      "motivo": "Año Nuevo",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2026-01-02",
+      "motivo": "Segundo periodo general de vacaciones de 2025 (18 de diciembre de 2025 al 2 de enero de 2026)",
+      "tipo": "vacaciones",
+      "fuente": "rmf-2026"
+    },
+    {
+      "fecha": "2026-02-02",
+      "motivo": "Primer lunes de febrero, en conmemoración del 5 de febrero",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2026-03-16",
+      "motivo": "Tercer lunes de marzo, en conmemoración del 21 de marzo",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2026-04-02",
+      "motivo": "Jueves Santo",
+      "tipo": "declarado",
+      "fuente": "rmf-2026"
+    },
+    {
+      "fecha": "2026-04-03",
+      "motivo": "Viernes Santo",
+      "tipo": "declarado",
+      "fuente": "rmf-2026"
+    },
+    {
+      "fecha": "2026-05-01",
+      "motivo": "Día del Trabajo",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2026-05-05",
+      "motivo": "Batalla de Puebla",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2026-07-20",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-07-21",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-07-22",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-07-23",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-07-24",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-07-27",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-07-28",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-07-29",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-07-30",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-07-31",
+      "motivo": "Primer periodo general de vacaciones de 2026",
+      "tipo": "vacaciones",
+      "fuente": "1rm-2026"
+    },
+    {
+      "fecha": "2026-09-16",
+      "motivo": "Día de la Independencia",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2026-11-02",
+      "motivo": "Día de Muertos",
+      "tipo": "declarado",
+      "fuente": "4rm-2026"
+    },
+    {
+      "fecha": "2026-11-16",
+      "motivo": "Tercer lunes de noviembre, en conmemoración del 20 de noviembre",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2026-12-25",
+      "motivo": "Navidad",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    }
+  ],
+  "pendientes": [
+    "[BRECHA DE DATO] Segundo periodo general de vacaciones de 2026 del SAT: al 14-12-2026 no se ha publicado (la RMF 2026 dio a conocer el de 2025 en el DOF del 28/12/2025). Revisa la RMF 2027 o una quinta resolución de modificaciones."
+  ]
+}

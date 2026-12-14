@@ -1,0 +1,66 @@
+name: Propose new non-working days
+
+# Every Monday at 9:30 in Mexico City, reads the last 21 days of the DOF index
+# archived by BEG-lag/dof-diario, looks for agreements that may declare
+# non-working days or suspend deadlines, and opens a pull request that only
+# changes propuestas/pendientes.md. It never writes to data/: a person reads
+# each agreement and transcribes it, or dismisses it in propuestas/descartadas.json.
+
+on:
+  schedule:
+    - cron: '30 15 * * 1'
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: Days back to scan
+        default: '21'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: propuestas
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Scan dof-diario (with SIDOF excerpts)
+        run: node scripts/proponer-altas.ts --dias "${DIAS}" --texto
+        env:
+          DIAS: ${{ inputs.dias || '21' }}
+      - name: Open or update the review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n="$(cat .cache/propuestas.txt)"
+          if [ "$n" = "0" ]; then
+            echo "No new agreements."
+            exit 0
+          fi
+          if git diff --quiet -- propuestas/pendientes.md; then
+            echo "Same proposals as on main."
+            exit 0
+          fi
+          branch="propuestas/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add propuestas/pendientes.md
+          git commit -m "chore(propuestas): ${n} acuerdos del DOF por revisar"
+          git push --force origin "$branch"
+          if ! gh pr view "$branch" >/dev/null 2>&1; then
+            gh pr create --base main --head "$branch" \
+              --title "Revisar ${n} acuerdos del DOF sobre días inhábiles" \
+              --body-file propuestas/pendientes.md
+          fi

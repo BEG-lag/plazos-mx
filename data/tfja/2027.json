@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/calendario.schema.json",
+  "autoridad": "tfja",
+  "anio": 2027,
+  "descripcion": "Tribunal Federal de Justicia Administrativa. Solo lo publicado al 14-12-2026.",
+  "completo": false,
+  "revisado": "2026-12-14",
+  "sabados_domingos": "LFPCA, art. 74, fracción II",
+  "fuentes": {
+    "ss-2-2026": {
+      "titulo": "Acuerdo SS/2/2026 por el que se determina el calendario oficial de suspensión de labores para el año 2026",
+      "publicacion": "DOF 12/01/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778118&fecha=12/01/2026"
+    }
+  },
+  "dias": [
+    {
+      "fecha": "2027-01-01",
+      "motivo": "Año Nuevo",
+      "tipo": "declarado",
+      "fuente": "ss-2-2026"
+    }
+  ],
+  "pendientes": [
+    "[BRECHA DE DATO] El Pleno General de la Sala Superior aún no publica el calendario de suspensión de labores de 2027 (el de 2026 salió en el DOF del 12/01/2026)."
+  ]
+}
