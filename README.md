@@ -103,7 +103,7 @@ One file per authority and year in [`data/`](data), checked against [`schema/cal
 }
 ```
 
-Each `fuente` in the file has a title, its DOF publication date and a link to the note. Validation requires a complete calendar to include every day the law fixes by date, no date on a weekend or in another year, and every source to be used.
+Each `fuente` in the file has a title and a link to where it was published: the DOF note with its date or, when the authority does not publish there (OAJ circulars, the Supreme Court's calendar), its official page. Validation requires a complete calendar to include every day the law fixes by date, no date on a weekend or in another year, and every source to be used.
 
 ## New entries: from the DOF to a pull request, with human review
 

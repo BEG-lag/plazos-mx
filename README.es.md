@@ -103,7 +103,7 @@ Un archivo por autoridad y año en [`data/`](data), validado contra [`schema/cal
 }
 ```
 
-Cada `fuente` del archivo trae título, fecha de publicación en el DOF y liga a la nota. La validación exige que un calendario completo traiga todos los días que la ley fija por fecha, que ninguna fecha caiga en fin de semana o en otro año y que cada fuente se use.
+Cada `fuente` del archivo trae título y liga a dónde se publicó: la nota del DOF con su fecha o, si la autoridad no lo publica ahí (circulares del OAJ, calendario de la SCJN), su página oficial. La validación exige que un calendario completo traiga todos los días que la ley fija por fecha, que ninguna fecha caiga en fin de semana o en otro año y que cada fuente se use.
 
 ## Altas nuevas: del DOF a un PR, con revisión humana
 
