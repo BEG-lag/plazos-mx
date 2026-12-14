@@ -49,6 +49,7 @@ export function resumen(r: Resultado, enlace?: string): string {
       `Si además se confirman los días por verificar (${r.ampliado.dias.map((d) => formatoCorto(d.fecha)).join(', ')}), vencería el ${formatoLargo(r.ampliado.vencimiento)}. Usa la fecha anterior mientras no se confirmen.`,
     );
   }
+  for (const x of r.estrictas) l.push(`Lectura más estricta: vencería el ${formatoLargo(x.vencimiento)}. ${x.regla}`);
   const descontados = r.filas.filter((f) => f.roles.includes('descontado') && f.motivos.some((m) => m.tipo !== 'fin_de_semana'));
   if (descontados.length > 0) {
     l.push('');

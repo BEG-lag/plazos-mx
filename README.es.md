@@ -28,8 +28,8 @@
 
 | Autoridad | Regla base | Surtimiento de efectos | Calendario 2026 | Estatus |
 |---|---|---|---|---|
-| **PJF**: Juzgados de Distrito y Tribunales de Circuito (amparo) | Ley de Amparo arts. 19 y 22; LOPJF arts. 226 y 229 | LA art. 31: lista o personal, electrónica, autoridad | Página oficial del OAJ (circulares 3, 7 y 8 de 2026) y calendario de vacaciones de juzgados | 🟡 AMARILLO: las circulares del OAJ no van al DOF |
-| **SCJN** | Ley de Amparo arts. 19 y 22; LOPJF arts. 3, 225 y 229 | LA art. 31 | Días de ley y recesos | 🟡 AMARILLO: falta el acuerdo de días inhábiles de la Corte |
+| **PJF**: Juzgados de Distrito y Tribunales de Circuito (amparo) | Ley de Amparo arts. 19 y 22; LOPJF arts. 226 y 229 | LA art. 31 y, para la demanda, la ley del acto (art. 18) | Página oficial del OAJ (circulares 3, 7 y 8 de 2026); vacaciones de juzgados por el art. 16 Decies del AG del CJF de 2023 | 🟡 AMARILLO: el texto de las circulares del OAJ no está publicado |
+| **SCJN** | Ley de Amparo arts. 19 y 22; LOPJF arts. 3 y 229; AG 18/2013 | LA art. 31 | Calendario de días inhábiles 2026 de la SCJN (AG 18/2013, punto primero) | 🟢 VERDE |
 | **TFJA** | LFPCA arts. 70 y 74 | Día hábil siguiente | Acuerdo SS/2/2026 (DOF 12/01/2026), SS/22/2025, 28 acuerdos de Salas Regionales y 3 de la Junta de Gobierno | 🟢 VERDE |
 | **SAT** y autoridades fiscales | CFF arts. 12, 134 y 135 | Personal, buzón abierto, buzón sin abrir | RMF 2026 regla 2.1.6 y sus modificaciones 1a y 4a | 🟡 AMARILLO: falta el segundo periodo vacacional de 2026 |
 | **IMPI** | LFPPI arts. 18 y 21; LFPA arts. 28, 29 y 38 | Gaceta, personal | Acuerdos del IMPI en el DOF (14/10/2025, 27/02, 10/06, 23/06, 07/07 y 05/11/2026) | 🟢 VERDE |
@@ -41,9 +41,10 @@ Los plazos pueden ser en días hábiles, días naturales, meses o años. Para el
 - **Vencimiento seguro.** Un día cuyo carácter inhábil no está confirmado con fuente oficial se marca "por verificar" y **no** se descuenta. La app muestra aparte la fecha a la que se movería el vencimiento si se confirma. Así la fecha principal es siempre la más temprana.
 - **Días de una sola sede.** Las suspensiones de una Sala Regional, un circuito, una oficina del IMPI, el sistema de Justicia en Línea o las vacaciones escalonadas de un juzgado solo cuentan si las marcas. Si hay alguna dentro de tu plazo, la app te avisa.
 - **Años sin calendario.** Si el plazo entra a un año cuyo calendario la autoridad aún no publica, se descuentan los días que fija la ley y aparece **[BRECHA DE DATO]**.
+- **Lectura más estricta.** Donde la ley admite una lectura que adelantaría el vencimiento (el "día siguiente" de la Ley de Amparo, los días del buzón tributario, el arranque de los plazos por meses), la app la calcula y la muestra junto al resultado.
 - **Desglose completo.** Cada día, de la notificación al vencimiento, con su papel (surte efectos, día 7, no cuenta, vence) y su fuente.
 
-La lista de decisiones que un abogado debe validar está en **[docs/reglas-a-validar.md](docs/reglas-a-validar.md)**.
+La validación jurídica de cada regla, con semáforo y fundamento, está en **[docs/reglas-a-validar.md](docs/reglas-a-validar.md)**.
 
 ## Ejemplo resuelto
 

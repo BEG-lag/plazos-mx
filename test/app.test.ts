@@ -45,11 +45,11 @@ describe('estado y enlace', () => {
 
 describe('resumen', () => {
   it('texto para copiar con pasos, días descontados, brechas y aviso', () => {
-    const r = calcular({ autoridad: 'scjn', notificacion: 'amparo-personal-lista', fecha: '2026-03-27', cantidad: 15, unidad: 'habiles', ambitos: ['a'] }, CALENDARIOS);
+    const r = calcular({ autoridad: 'impi', notificacion: 'impi-personal', fecha: '2026-02-03', cantidad: 3, unidad: 'habiles', ambitos: ['a'] }, CALENDARIOS);
     const t = resumen(r, 'https://ejemplo/#x');
-    expect(t).toMatch(/VENCIMIENTO: lunes 20 de abril de 2026/);
-    expect(t).toMatch(/vencería el jueves 23 de abril de 2026/);
-    expect(t).toMatch(/\[BRECHA DE DATO\]/);
+    expect(t).toMatch(/VENCIMIENTO: viernes 6 de febrero de 2026/);
+    expect(t).toMatch(/vencería el lunes 9 de febrero de 2026/);
+    expect(resumen(calcular({ autoridad: 'pjf', notificacion: 'amparo-personal-lista', fecha: '2026-03-27', cantidad: 3, unidad: 'habiles' }, CALENDARIOS))).toMatch(/\[BRECHA DE DATO\]/);
     expect(t).toMatch(/Ámbitos marcados: a/);
     expect(t).toContain(AVISO);
     expect(t.endsWith('https://ejemplo/#x')).toBe(true);
@@ -61,6 +61,7 @@ describe('resumen', () => {
     expect(t).toMatch(/solo para ciertas sedes/);
     const r2 = calcular({ autoridad: 'tfja', notificacion: 'tfja-general', fecha: '2026-03-30', cantidad: 5, unidad: 'habiles' }, CALENDARIOS);
     expect(resumen(r2)).toMatch(/mié 01\/04\/2026: Semana Santa \(DOF 12\/01\/2026/);
+    expect(resumen(calcular({ autoridad: 'tfja', notificacion: 'tfja-general', fecha: '2026-06-08', cantidad: 1, unidad: 'meses' }, CALENDARIOS))).toMatch(/Lectura más estricta: vencería el jueves 9 de julio de 2026/);
     const r3 = calcular({ autoridad: 'sat', notificacion: 'sat-personal', fecha: '2026-07-17', cantidad: 5, unidad: 'habiles', declaracionPago: true }, CALENDARIOS);
     expect(resumen(r3)).toMatch(/declaraciones o pago/);
   });

@@ -52,6 +52,8 @@ export interface Resultado {
   otrosAmbitos: { fecha: ISO; ambito: string; motivo: string }[];
   brechas: string[];
   supuestos: string[];
+  /** Lecturas más estrictas de una regla dudosa que darían un vencimiento anterior. */
+  estrictas: { regla: string; vencimiento: ISO }[];
   fuentes: Fuente[];
   descontados: number;
 }
@@ -89,7 +91,17 @@ function habilODespues(fecha: ISO, es: (f: ISO) => boolean): ISO {
   return es(fecha) ? fecha : siguienteHabil(fecha, es);
 }
 
-function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean): Computo {
+/** Lecturas más estrictas que una autoridad podría sostener; cada una adelanta el vencimiento. */
+interface Estricta {
+  /** "Día siguiente" del surtimiento como día natural aunque sea inhábil. */
+  surteNatural?: boolean;
+  /** Plazos por meses o años contados de fecha a fecha desde el día en que surte efectos. */
+  mesesDesdeSurte?: boolean;
+  /** Los días del buzón tributario como días naturales. */
+  buzonNatural?: boolean;
+}
+
+function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean, x: Estricta = {}): Computo {
   const aut = autoridad(e.autoridad);
   let hecha = e.fecha;
   if (s.regla === 'buzon-no-abierto') {
@@ -98,12 +110,15 @@ function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean): Computo 
     let f = e.fecha;
     while (n < 4) {
       f = sumarDias(f, 1);
-      if (es(f)) n++;
+      if (x.buzonNatural === true || es(f)) n++;
     }
     hecha = f;
   }
   let surte: ISO;
-  switch (s.regla) {
+  switch (x.surteNatural === true ? 'natural' : s.regla) {
+    case 'natural':
+      surte = sumarDias(hecha, 1);
+      break;
     case 'mismo-dia':
       surte = hecha;
       break;
@@ -129,7 +144,7 @@ function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean): Computo 
   } else if (e.unidad === 'naturales') {
     vencimiento = sumarDias(inicio, e.cantidad - 1);
   } else {
-    const r = sumarMeses(inicio, e.unidad === 'meses' ? e.cantidad : e.cantidad * 12);
+    const r = sumarMeses(x.mesesDesdeSurte === true ? surte : inicio, e.unidad === 'meses' ? e.cantidad : e.cantidad * 12);
     if (r.fecha === null) {
       mesInexistente = true;
       vencimiento = habilODespues(r.siguienteMes, es);
@@ -163,6 +178,21 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   const esAmpliado = (f: ISO): boolean => agenda.clasificar(f, { ...base, incluirPorVerificar: true }).habil;
   const c = computar(e, s, esSeguro);
   const a = computar(e, s, esAmpliado);
+  const estrictas: Resultado['estrictas'] = [];
+  const probar = (regla: string, x: Estricta): void => {
+    const v = computar(e, s, esSeguro, x).vencimiento;
+    if (v < c.vencimiento) estrictas.push({ regla, vencimiento: v });
+  };
+  if (s.id === 'amparo-personal-lista') probar('Si el "día siguiente" del art. 31, fr. II de la Ley de Amparo se toma como día natural, la notificación surtiría efectos aunque ese día sea inhábil.', { surteNatural: true });
+  if (s.regla === 'buzon-no-abierto') probar('Si los tres días para abrir el buzón tributario y el "cuarto día" (CFF art. 134, fr. I) se cuentan como días naturales.', { buzonNatural: true });
+  if (e.unidad === 'meses' || e.unidad === 'anios') {
+    probar(
+      e.autoridad === 'impi'
+        ? 'Si el plazo en meses se cuenta desde la fecha en que surte efectos la notificación, como dice la LFPPI en algunos plazos (art. 221, oposición), y no desde el día hábil siguiente (art. 21).'
+        : 'Si el plazo por meses o años se cuenta de fecha a fecha desde el día en que surte efectos la notificación, y no desde el día siguiente.',
+      { mesesDesdeSurte: true },
+    );
+  }
 
   // Desglose día por día, de la fecha capturada al vencimiento.
   const filas: Fila[] = [];
@@ -232,7 +262,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   }
 
   const supuestos = [s.nota, aut.inicio, aut.computo[e.unidad], c.sinProrroga !== undefined ? aut.prorroga : undefined].filter(
-    (x): x is string => x?.includes('[SUPUESTO]') === true,
+    (x): x is string => x !== undefined && /\[(SUPUESTO|BRECHA DE DATO)\]/.test(x),
   );
   if (c.mesInexistente) supuestos.push('El día de inicio no existe en el mes de vencimiento: se toma el primer día hábil del mes siguiente.');
   if (base.declaracionPago) supuestos.push('CFF, art. 12, segundo párrafo: para declaraciones y pago de contribuciones, los días de vacaciones generales del SAT se consideran hábiles.');
@@ -253,6 +283,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
     otrosAmbitos,
     brechas: [...new Set(brechas)],
     supuestos: [...new Set(supuestos)],
+    estrictas,
     fuentes: [...fuentes.values()],
     descontados,
   };

@@ -23,6 +23,20 @@ describe('amparo ante juzgados y tribunales del PJF', () => {
     expect(r.brechas.every((b) => b.startsWith('[BRECHA DE DATO]'))).toBe(true);
   });
 
+  it('lectura estricta del "día siguiente" cuando la lista se publica en viernes', () => {
+    const r = c({ autoridad: 'pjf', notificacion: 'amparo-personal-lista', fecha: '2026-03-20', cantidad: 15 });
+    expect(r.surte).toBe('2026-03-23');
+    expect(r.vencimiento).toBe('2026-04-16');
+    expect(r.estrictas).toHaveLength(1);
+    expect(r.estrictas[0]?.vencimiento).toBe('2026-04-15');
+    expect(c({ autoridad: 'pjf', notificacion: 'amparo-personal-lista', fecha: '2026-03-24', cantidad: 2 }).estrictas).toEqual([]);
+  });
+
+  it('demanda conforme a la ley del acto (art. 18)', () => {
+    expect(c({ autoridad: 'pjf', notificacion: 'amparo-ley-acto-habil', fecha: '2026-03-20', cantidad: 1 }).vencimiento).toBe('2026-03-24');
+    expect(c({ autoridad: 'pjf', notificacion: 'amparo-ley-acto-mismo', fecha: '2026-03-20', cantidad: 1 }).vencimiento).toBe('2026-03-23');
+  });
+
   it('notificación electrónica en sábado surte efectos el lunes', () => {
     const r = c({ autoridad: 'pjf', notificacion: 'amparo-electronica', fecha: '2026-03-28', cantidad: 1 });
     expect(r.surte).toBe('2026-03-30');
@@ -61,13 +75,21 @@ describe('amparo ante juzgados y tribunales del PJF', () => {
 });
 
 describe('SCJN', () => {
-  it('Semana Santa queda por verificar y da un vencimiento ampliado', () => {
+  it('Semana Santa y días del Mundial, según el calendario 2026 de la Corte', () => {
     const r = c({ autoridad: 'scjn', notificacion: 'amparo-personal-lista', fecha: '2026-03-27', cantidad: 15 });
-    expect(r.vencimiento).toBe('2026-04-20');
-    expect(r.ampliado?.vencimiento).toBe('2026-04-23');
-    expect(r.ampliado?.dias.map((d) => d.fecha)).toEqual(['2026-04-01', '2026-04-02', '2026-04-03']);
+    expect(r.vencimiento).toBe('2026-04-23');
+    expect(r.ampliado).toBeUndefined();
     const abr1 = r.filas.find((f) => f.fecha === '2026-04-01');
-    expect(abr1?.avisos[0]).toMatch(/Por verificar/);
+    expect(abr1?.motivos[0]?.fuente.titulo).toMatch(/18\/2013.*inciso n\)/);
+    const jun = c({ autoridad: 'scjn', notificacion: 'amparo-personal-lista', fecha: '2026-06-09', cantidad: 3 });
+    expect(jun.inicio).toBe('2026-06-12');
+    expect(jun.vencimiento).toBe('2026-06-16');
+  });
+
+  it('2027 sin calendario: lunes de descanso por el AG 18/2013', () => {
+    const r = c({ autoridad: 'scjn', notificacion: 'amparo-personal-lista', fecha: '2027-01-28', cantidad: 2 });
+    expect(r.surte).toBe('2027-01-29');
+    expect(r.vencimiento).toBe('2027-02-03');
   });
 
   it('receso de diciembre (LOPJF arts. 3 y 225)', () => {
@@ -115,6 +137,10 @@ describe('TFJA', () => {
     expect(r.inicio).toBe('2026-01-31');
     expect(r.vencimiento).toBe('2026-03-02');
     expect(r.supuestos.some((s) => s.includes('no existe'))).toBe(true);
+    expect(r.estrictas).toEqual([]);
+    const j = c({ autoridad: 'tfja', notificacion: 'tfja-general', fecha: '2026-06-08', cantidad: 1, unidad: 'meses' });
+    expect(j.vencimiento).toBe('2026-07-10');
+    expect(j.estrictas[0]?.vencimiento).toBe('2026-07-09');
   });
 
   it('por años', () => {
@@ -132,6 +158,8 @@ describe('SAT (CFF, art. 12)', () => {
     expect(r.inicio).toBe('2026-08-07');
     expect(r.vencimiento).toBe('2026-09-18');
     expect(r.filas.find((f) => f.fecha === '2026-08-05')?.roles).toContain('hecha');
+    expect(r.estrictas[0]?.regla).toMatch(/naturales/);
+    expect(r.estrictas[0]?.vencimiento).toBe('2026-09-14');
   });
 
   it('para declaraciones y pagos, las vacaciones son hábiles', () => {
@@ -171,6 +199,11 @@ describe('IMPI', () => {
     expect(r.inicio).toBe('2026-02-04');
     expect(r.vencimiento).toBe('2026-04-06');
     expect(r.pasos.map((p) => p.titulo)).toContain('Se prorroga al día hábil siguiente');
+    expect(r.estrictas).toEqual([]);
+    const op = c({ autoridad: 'impi', notificacion: 'impi-gaceta', fecha: '2026-03-09', cantidad: 1, unidad: 'meses' });
+    expect(op.vencimiento).toBe('2026-04-13');
+    expect(op.estrictas[0]?.regla).toMatch(/art\. 221/);
+    expect(op.estrictas[0]?.vencimiento).toBe('2026-04-10');
   });
 
   it('el 5 de febrero queda por verificar (LFPA contra el acuerdo del IMPI)', () => {

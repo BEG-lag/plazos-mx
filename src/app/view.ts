@@ -294,6 +294,15 @@ export function renderResult(root: HTMLElement, r: Resultado | { error: string }
             h('ul', {}, ...r.ampliado.dias.map((d) => h('li', {}, `${formatoCorto(d.fecha)}: `, ...conEtiquetas(d.motivo)))),
           )
         : null,
+      r.estrictas.length > 0
+        ? h(
+            'div',
+            { class: 'callout warn' },
+            h('strong', {}, 'Lectura más estricta de la ley'),
+            h('p', {}, 'La regla usada es la que se considera correcta, pero hay una lectura posible que adelantaría el vencimiento. Si no quieres correr el riesgo, presenta a más tardar en esta fecha:'),
+            h('ul', {}, ...r.estrictas.map((x) => h('li', {}, h('strong', {}, formatoLargo(x.vencimiento)), '. ', x.regla))),
+          )
+        : null,
       r.brechas.length > 0 ? h('div', { class: 'callout brecha' }, h('strong', {}, 'Datos que faltan'), h('ul', {}, ...r.brechas.map((b) => h('li', {}, ...conEtiquetas(b))))) : null,
       r.otrosAmbitos.length > 0
         ? h(

@@ -7,25 +7,25 @@
   "revisado": "2026-12-14",
   "sabados_domingos": "Ley de Amparo, art. 19; LOPJF, art. 229",
   "fuentes": {
-    "lamp-19": {
-      "titulo": "Ley de Amparo, artículo 19 (reforma DOF 19-01-2018)",
-      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf"
-    },
     "lopjf-229": {
       "titulo": "Ley de Amparo, artículo 19, y Ley Orgánica del Poder Judicial de la Federación, artículo 229 (DOF 20-12-2024): ambos lo fijan por fecha",
       "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPJF.pdf"
     },
-    "lopjf-3-225": {
-      "titulo": "LOPJF, artículos 3 (periodos de sesiones: el primero termina el último día hábil de la primera quincena de julio; el segundo, el último día hábil de la primera quincena de diciembre) y 225 (vacaciones entre periodos de sesiones)",
-      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LOPJF.pdf"
+    "lamp-19": {
+      "titulo": "Ley de Amparo, artículo 19 (reforma DOF 19-01-2018)",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf"
     },
-    "scjn-aviso-dic-2026": {
-      "titulo": "Aviso de la SCJN: el Tribunal concluirá el martes 15 de diciembre de 2026 su segundo periodo de sesiones",
-      "url": "https://www.scjn.gob.mx/sites/default/files/avisos/documento/2026-11/D-AVISO-Conclusion-2026-1.pdf"
+    "scjn-ag-18-2013-c": {
+      "titulo": "Acuerdo General 18/2013 del Pleno de la SCJN, punto primero, inciso c): son inhábiles los lunes en que deje de laborarse por disposición de la LFT; aplicado en el Calendario de días inhábiles 2026 de la SCJN",
+      "url": "https://transparencia-ciudadana.scjn.gob.mx/procedimientos-de-transparencia/calendario-dias-inhabiles-2026"
     },
-    "scjn-sin-fuente": {
-      "titulo": "Sin fuente oficial de la SCJN localizada para 2026. El día aparece en la Circular 3/2026 del OAJ o es lunes de descanso del art. 74 LFT; la SCJN emite su propio acuerdo de días inhábiles.",
-      "url": "https://www.oaj.gob.mx/transparencia/paginas/diasinhabiles.htm"
+    "scjn-ag-18-2013-n": {
+      "titulo": "Acuerdo General 18/2013 del Pleno de la SCJN, punto primero, inciso n): los demás que el Tribunal Pleno determine como inhábiles; día declarado en el Calendario de días inhábiles 2026 de la SCJN",
+      "url": "https://transparencia-ciudadana.scjn.gob.mx/procedimientos-de-transparencia/calendario-dias-inhabiles-2026"
+    },
+    "lopjf-3": {
+      "titulo": "LOPJF, artículo 3 (receso entre periodos de sesiones), según el Calendario de días inhábiles 2026 de la SCJN, que declara inhábiles del 16 al 31 de julio y del 16 al 31 de diciembre",
+      "url": "https://transparencia-ciudadana.scjn.gob.mx/procedimientos-de-transparencia/calendario-dias-inhabiles-2026"
     }
   },
   "dias": [
@@ -39,8 +39,7 @@
       "fecha": "2026-02-02",
       "motivo": "Primer lunes de febrero (art. 74 LFT)",
       "tipo": "declarado",
-      "fuente": "scjn-sin-fuente",
-      "estatus": "por_verificar"
+      "fuente": "scjn-ag-18-2013-c"
     },
     {
       "fecha": "2026-02-05",
@@ -52,29 +51,25 @@
       "fecha": "2026-03-16",
       "motivo": "Tercer lunes de marzo (art. 74 LFT)",
       "tipo": "declarado",
-      "fuente": "scjn-sin-fuente",
-      "estatus": "por_verificar"
+      "fuente": "scjn-ag-18-2013-c"
     },
     {
       "fecha": "2026-04-01",
       "motivo": "Semana Santa",
       "tipo": "declarado",
-      "fuente": "scjn-sin-fuente",
-      "estatus": "por_verificar"
+      "fuente": "scjn-ag-18-2013-n"
     },
     {
       "fecha": "2026-04-02",
       "motivo": "Semana Santa",
       "tipo": "declarado",
-      "fuente": "scjn-sin-fuente",
-      "estatus": "por_verificar"
+      "fuente": "scjn-ag-18-2013-n"
     },
     {
       "fecha": "2026-04-03",
       "motivo": "Semana Santa",
       "tipo": "declarado",
-      "fuente": "scjn-sin-fuente",
-      "estatus": "por_verificar"
+      "fuente": "scjn-ag-18-2013-n"
     },
     {
       "fecha": "2026-05-01",
@@ -84,10 +79,9 @@
     },
     {
       "fecha": "2026-05-04",
-      "motivo": "Día inhábil en el OAJ",
+      "motivo": "Día declarado inhábil por el Pleno",
       "tipo": "declarado",
-      "fuente": "scjn-sin-fuente",
-      "estatus": "por_verificar"
+      "fuente": "scjn-ag-18-2013-n"
     },
     {
       "fecha": "2026-05-05",
@@ -96,76 +90,94 @@
       "fuente": "lamp-19"
     },
     {
+      "fecha": "2026-06-11",
+      "motivo": "Día declarado inhábil por el Pleno (Copa Mundial de la FIFA 2026)",
+      "tipo": "declarado",
+      "fuente": "scjn-ag-18-2013-n"
+    },
+    {
+      "fecha": "2026-06-24",
+      "motivo": "Día declarado inhábil por el Pleno (Copa Mundial de la FIFA 2026)",
+      "tipo": "declarado",
+      "fuente": "scjn-ag-18-2013-n"
+    },
+    {
+      "fecha": "2026-06-30",
+      "motivo": "Día declarado inhábil por el Pleno (Copa Mundial de la FIFA 2026)",
+      "tipo": "declarado",
+      "fuente": "scjn-ag-18-2013-n"
+    },
+    {
       "fecha": "2026-07-16",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-17",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-20",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-21",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-22",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-23",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-24",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-27",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-28",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-29",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-30",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-07-31",
       "motivo": "Receso entre el primer y el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "lopjf-3-225"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-09-14",
@@ -175,10 +187,9 @@
     },
     {
       "fecha": "2026-09-15",
-      "motivo": "Día inhábil en el OAJ",
+      "motivo": "Día declarado inhábil por el Pleno",
       "tipo": "declarado",
-      "fuente": "scjn-sin-fuente",
-      "estatus": "por_verificar"
+      "fuente": "scjn-ag-18-2013-n"
     },
     {
       "fecha": "2026-09-16",
@@ -196,15 +207,13 @@
       "fecha": "2026-11-02",
       "motivo": "Día de Muertos",
       "tipo": "declarado",
-      "fuente": "scjn-sin-fuente",
-      "estatus": "por_verificar"
+      "fuente": "scjn-ag-18-2013-n"
     },
     {
       "fecha": "2026-11-16",
       "motivo": "Tercer lunes de noviembre (art. 74 LFT)",
       "tipo": "declarado",
-      "fuente": "scjn-sin-fuente",
-      "estatus": "por_verificar"
+      "fuente": "scjn-ag-18-2013-c"
     },
     {
       "fecha": "2026-11-20",
@@ -214,78 +223,78 @@
     },
     {
       "fecha": "2026-12-16",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-17",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-18",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-21",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-22",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-23",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-24",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-25",
-      "motivo": "Navidad",
-      "tipo": "ley",
-      "fuente": "lamp-19"
+      "motivo": "Receso tras el segundo periodo de sesiones",
+      "tipo": "vacaciones",
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-28",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-29",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-30",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     },
     {
       "fecha": "2026-12-31",
-      "motivo": "Receso tras el segundo periodo de sesiones (concluye el 15 de diciembre de 2026)",
+      "motivo": "Receso tras el segundo periodo de sesiones",
       "tipo": "vacaciones",
-      "fuente": "scjn-aviso-dic-2026"
+      "fuente": "lopjf-3"
     }
   ],
   "pendientes": [
-    "[BRECHA DE DATO] No se localizó el acuerdo del Pleno de la SCJN con sus días inhábiles de 2026 (antes, Acuerdo General 18/2013). Los días marcados \"por verificar\" no se descuentan en el vencimiento seguro."
+    "[SUPUESTO] La SCJN publica este calendario en su portal de transparencia, para solicitudes de información y derechos ARCO; sus fundamentos son el punto primero del Acuerdo General 18/2013, que rige el cómputo de los plazos procesales ante la Corte, por eso se usa para plazos procesales. El 14 de septiembre y el 25 de diciembre no aparecen aparte en el calendario: el primero lo fija el art. 19 de la Ley de Amparo y el segundo cae en el receso."
   ]
 }
