@@ -46,7 +46,7 @@ ley"), para que el usuario decida si presenta antes.
 | S6 | SAT: segundo periodo vacacional 2026 | 🔴 ROJO (no publicado) |
 | I1 | IMPI: Gaceta surte el día hábil siguiente | 🟢 VERDE |
 | I2 | IMPI: el plazo empieza el día hábil siguiente | 🟢 VERDE |
-| I3 | IMPI: oposición de marcas (art. 221) | 🟡 AMARILLO |
+| I3 | IMPI: oposición de marcas (art. 221) | 🟢 VERDE (ajustada) |
 | I4 | IMPI: 5 de febrero y 20 de noviembre | 🟡 AMARILLO |
 | I5 | IMPI: 1 de septiembre | 🟢 VERDE |
 | I6 | IMPI: notificación personal surte el mismo día | 🟢 VERDE |
@@ -182,10 +182,11 @@ se reforma el CFF o la LFT. **S6. 🔴** Sin publicar al 14 de diciembre de 2026
 **I1. 🟢** LFPPI art. 18. **I2. 🟢** LFPPI art. 21, segundo párrafo, aplica a todos los plazos,
 incluidos los de meses.
 
-**I3. Oposición. 🟡 Ajustada.** El art. 221 LFPPI es norma especial: el mes se cuenta "a partir de
-la fecha en que surta efectos" la publicación, no desde el día hábil siguiente. **Ajuste aplicado:**
-en plazos por meses del IMPI la app muestra la fecha contada desde el surtimiento cuando es anterior;
-para una oposición, esa es la fecha prudente.
+**I3. Oposición. 🟢 Ajustada.** El art. 221 LFPPI es norma especial: el mes se cuenta "a partir de
+la fecha en que surta efectos" la publicación, no desde el día hábil siguiente (art. 21). **Ajuste
+aplicado:** al elegir "Oposición a una solicitud de marca" en el catálogo, el vencimiento principal se
+cuenta desde el surtimiento. En los demás plazos por meses del IMPI la app muestra esa fecha como
+lectura más estricta cuando es anterior.
 
 **I4. 5 de febrero y 20 de noviembre. 🟡 Se confirma la solución conservadora.** El art. 28 LFPA
 (supletorio) los fija por fecha y un acuerdo administrativo no puede quitarles ese carácter; pero el
@@ -196,3 +197,13 @@ vencimiento cae justo después, la app muestra la fecha alternativa.
 
 **I6. 🟢 Confirmada.** Los arts. 367 a 371 LFPPI regulan cómo notificar en las declaraciones
 administrativas, no cuándo surte efectos; aplica el art. 38 LFPA (surte el día en que se realiza).
+
+## Catálogo de actos
+
+Las 23 entradas del catálogo (`src/core/actos.ts`) se cotejaron el 14 de diciembre de 2026 con el texto
+vigente: Ley de Amparo, CFF y LFPPI en leyes-mx; la LFPCA con el texto de la Cámara de Diputados que
+incluye la reforma del DOF 09-06-2026. Esa reforma dejó en **10 días** la ampliación de la demanda
+(art. 17) y el recurso de reclamación (art. 59), y en 15 la contestación en vía sumaria (art. 58-4).
+La demanda en vía sumaria es de **30 días** (art. 58-2, penúltimo párrafo). No se incluyen plazos que
+corren desde un hecho distinto de una notificación (norma autoaplicativa, EFOS del art. 69-B CFF,
+restablecimiento de derechos del IMPI), porque el motor cuenta desde una notificación.

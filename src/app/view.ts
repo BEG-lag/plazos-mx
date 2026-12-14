@@ -1,3 +1,4 @@
+import { acto, actosDe } from '../core/actos.ts';
 import { AUTORIDADES, ORDEN, autoridad } from '../core/autoridades.ts';
 import type { Fila, Resultado } from '../core/calcular.ts';
 import type { Motivo } from '../core/calendario.ts';
@@ -5,7 +6,7 @@ import { formatoCorto, formatoLargo } from '../core/fechas.ts';
 import { AVISO, UNIDADES, estadoFila, plazoTexto } from '../core/resumen.ts';
 import type { Fuente, Unidad } from '../core/tipos.ts';
 import { h, replaceChildren } from './dom.ts';
-import { PLAZO_TIPICO, type Estado } from './estado.ts';
+import type { Estado } from './estado.ts';
 
 export const REPO_URL = 'https://github.com/BEG-lag/plazos-mx';
 
@@ -13,6 +14,7 @@ export interface Handlers {
   onChange: (cambio: Partial<Estado>) => void;
   onAmbito: (ambito: string, marcado: boolean) => void;
   onCopiar: () => void;
+  onIcs: (asunto: string) => void;
   onEnlace: () => void;
   onImprimir: () => void;
 }
@@ -112,6 +114,13 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
     { id: 'f-autoridad', 'aria-describedby': 'f-autoridad-ayuda', onchange: (ev: Event) => hd.onChange({ autoridad: (ev.target as HTMLSelectElement).value as Estado['autoridad'] }) },
     ...ORDEN.map((id) => h('option', { value: id, selected: id === e.autoridad }, AUTORIDADES[id].opcion)),
   );
+  const actoActual = acto(e.acto);
+  const actoSel = h(
+    'select',
+    { id: 'f-acto', 'aria-describedby': 'f-acto-ayuda', onchange: (ev: Event) => hd.onChange({ acto: (ev.target as HTMLSelectElement).value }) },
+    ...actosDe(e.autoridad).map((a) => h('option', { value: a.id, selected: a.id === e.acto }, `${a.nombre}: ${a.cantidad} ${a.unidad === 'meses' ? (a.cantidad === 1 ? 'mes' : 'meses') : 'días'}`)),
+    h('option', { value: '', selected: e.acto === '' }, 'Otro plazo (lo capturo yo)'),
+  );
   const notSel = h(
     'select',
     { id: 'f-notificacion', 'aria-describedby': 'f-notificacion-ayuda', onchange: (ev: Event) => hd.onChange({ notificacion: (ev.target as HTMLSelectElement).value }) },
@@ -186,6 +195,14 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
       { class: 'card form', novalidate: true, onsubmit: (ev: Event) => ev.preventDefault(), 'aria-label': 'Datos del plazo' },
       h('h2', {}, 'Datos'),
       campo('f-autoridad', 'Autoridad', autSel, [aut.materia]),
+      campo(
+        'f-acto',
+        '¿Qué vas a presentar?',
+        actoSel,
+        actoActual
+          ? [actoActual.fundamento, '. ', ext(actoActual.url, 'Texto de la ley'), ...(actoActual.nota ? [' ', ...conEtiquetas(actoActual.nota)] : [])]
+          : ['Captura abajo el plazo que fija la ley o el acuerdo.'],
+      ),
       campo('f-notificacion', 'Tipo de notificación', notSel, sur ? [sur.fundamento, ...(sur.nota ? [' ', ...conEtiquetas(sur.nota)] : [])] : undefined),
       campo('f-fecha', sur?.fecha ?? 'Fecha', fecha),
       h(
@@ -193,7 +210,7 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
         { class: 'field' },
         h('label', { for: 'f-cantidad' }, 'Plazo'),
         h('div', { class: 'row' }, cantidad, unidad),
-        h('p', { class: 'help' }, 'Ejemplo: ', PLAZO_TIPICO[e.autoridad].ejemplo, '.'),
+        h('p', { class: 'help' }, 'Si cambias el plazo, pasa a "Otro plazo".'),
       ),
       sat,
       amb,
@@ -282,7 +299,7 @@ export function renderResult(root: HTMLElement, r: Resultado | { error: string }
       h(
         'p',
         { class: 'sub' },
-        `${plazoTexto(r.entrada.cantidad, r.entrada.unidad)} ante ${aut.corto}. `,
+        `${r.entrada.acto !== undefined ? `${acto(r.entrada.acto)?.nombre ?? ''}: ` : ''}${plazoTexto(r.entrada.cantidad, r.entrada.unidad)} ante ${aut.corto}. `,
         r.entrada.unidad === 'habiles' ? `No contaron ${r.descontados} días: ${r.descontados - inhabilesNoFin} sábados y domingos, y ${inhabilesNoFin} inhábiles por ley o acuerdo.` : '',
       ),
       r.ampliado
@@ -315,8 +332,26 @@ export function renderResult(root: HTMLElement, r: Resultado | { error: string }
         : null,
       h(
         'div',
+        { class: 'ics' },
+        h('label', { for: 'f-asunto' }, 'Expediente o asunto (opcional, solo va al archivo de calendario)'),
+        h('input', { id: 'f-asunto', type: 'text', maxlength: 120, autocomplete: 'off', placeholder: 'p. ej. Amparo 123/2026' }),
+      ),
+      h(
+        'div',
         { class: 'actions' },
-        h('button', { type: 'button', class: 'btn btn-primary', onclick: hd.onCopiar }, 'Copiar resumen'),
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'btn btn-primary',
+            onclick: () => {
+              const i = document.getElementById('f-asunto');
+              hd.onIcs(i instanceof HTMLInputElement ? i.value : '');
+            },
+          },
+          'Agregar a mi calendario (.ics)',
+        ),
+        h('button', { type: 'button', class: 'btn', onclick: hd.onCopiar }, 'Copiar resumen'),
         h('button', { type: 'button', class: 'btn', onclick: hd.onEnlace }, 'Copiar enlace'),
         h('button', { type: 'button', class: 'btn', onclick: hd.onImprimir }, 'Imprimir'),
       ),

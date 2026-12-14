@@ -1,3 +1,4 @@
+import { acto } from './actos.ts';
 import { autoridad, type Surtimiento } from './autoridades.ts';
 import { Agenda, type Motivo, type OpcionesDia } from './calendario.ts';
 import { diaSemana, diferenciaDias, esFechaValida, partes, sumarDias, sumarMeses } from './fechas.ts';
@@ -12,6 +13,8 @@ export interface Entrada {
   cantidad: number;
   unidad: Unidad;
   ambitos?: string[];
+  /** Id del acto del catálogo (src/core/actos.ts), si se eligió uno. */
+  acto?: string;
   /** SAT: plazo para presentar declaraciones o pagar contribuciones. */
   declaracionPago?: boolean;
   /** SAT: pago ante instituciones de crédito; si vence en viernes se prorroga al hábil siguiente. */
@@ -67,6 +70,7 @@ export function validar(e: Entrada): void {
   if (!Number.isInteger(e.cantidad) || e.cantidad < 1) throw new ErrorEntrada('El plazo debe ser un número entero mayor que cero.');
   if (e.cantidad > LIMITES[e.unidad]) throw new ErrorEntrada(`El plazo máximo en esta unidad es ${LIMITES[e.unidad]}.`);
   if (!autoridad(e.autoridad).surtimientos.some((s) => s.id === e.notificacion)) throw new ErrorEntrada('Tipo de notificación desconocido para esta autoridad.');
+  if (e.acto !== undefined && acto(e.acto)?.autoridad !== e.autoridad) throw new ErrorEntrada('El acto no corresponde a esta autoridad.');
 }
 
 interface Computo {
@@ -176,11 +180,13 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   };
   const esSeguro = (f: ISO): boolean => agenda.clasificar(f, base).habil;
   const esAmpliado = (f: ISO): boolean => agenda.clasificar(f, { ...base, incluirPorVerificar: true }).habil;
-  const c = computar(e, s, esSeguro);
-  const a = computar(e, s, esAmpliado);
+  const especial = e.acto !== undefined && acto(e.acto)?.desdeSurtimiento === true && (e.unidad === 'meses' || e.unidad === 'anios');
+  const xBase: Estricta = especial ? { mesesDesdeSurte: true } : {};
+  const c = computar(e, s, esSeguro, xBase);
+  const a = computar(e, s, esAmpliado, xBase);
   const estrictas: Resultado['estrictas'] = [];
   const probar = (regla: string, x: Estricta): void => {
-    const v = computar(e, s, esSeguro, x).vencimiento;
+    const v = computar(e, s, esSeguro, { ...xBase, ...x }).vencimiento;
     if (v < c.vencimiento) estrictas.push({ regla, vencimiento: v });
   };
   if (s.id === 'amparo-personal-lista') probar('Si el "día siguiente" del art. 31, fr. II de la Ley de Amparo se toma como día natural, la notificación surtiría efectos aunque ese día sea inhábil.', { surteNatural: true });
@@ -249,7 +255,11 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   const pasos: Paso[] = [{ titulo: 'Notificación', fecha: e.fecha, fundamento: s.fecha }];
   if (c.hecha !== e.fecha) pasos.push({ titulo: 'Notificación tenida por hecha', fecha: c.hecha, fundamento: s.fundamento });
   pasos.push({ titulo: 'Surte efectos', fecha: c.surte, fundamento: s.fundamento });
-  pasos.push({ titulo: 'Primer día del plazo', fecha: c.inicio, fundamento: aut.inicio });
+  pasos.push(
+    especial
+      ? { titulo: 'El plazo se cuenta desde', fecha: c.surte, fundamento: acto(e.acto ?? '')?.fundamento ?? aut.inicio }
+      : { titulo: 'Primer día del plazo', fecha: c.inicio, fundamento: aut.inicio },
+  );
   if (c.sinProrroga !== undefined) {
     pasos.push({ titulo: 'Vencería', fecha: c.sinProrroga, fundamento: aut.computo[e.unidad] });
     pasos.push({

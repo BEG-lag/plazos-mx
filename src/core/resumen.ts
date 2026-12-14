@@ -1,3 +1,4 @@
+import { acto } from './actos.ts';
 import { autoridad } from './autoridades.ts';
 import type { Entrada, Fila, Resultado } from './calcular.ts';
 import { formatoCorto, formatoLargo } from './fechas.ts';
@@ -37,6 +38,8 @@ export function resumen(r: Resultado, enlace?: string): string {
   const aut = autoridad(e.autoridad);
   const l: string[] = [];
   l.push(`Cómputo de plazo: ${aut.nombre}`);
+  const a = e.acto !== undefined ? acto(e.acto) : undefined;
+  if (a) l.push(`${a.nombre} (${a.fundamento}).`);
   l.push(`Plazo: ${plazoTexto(e.cantidad, e.unidad)}. Notificación: ${r.surtimiento.nombre.toLowerCase()}.`);
   if (e.ambitos && e.ambitos.length > 0) l.push(`Ámbitos marcados: ${e.ambitos.join('; ')}.`);
   if (e.declaracionPago === true) l.push('Plazo para declaraciones o pago de contribuciones (las vacaciones del SAT cuentan como hábiles).');

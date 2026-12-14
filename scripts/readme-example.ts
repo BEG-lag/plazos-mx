@@ -13,7 +13,7 @@ import { CALENDARIOS } from '../src/core/datos.ts';
 import { formatoCorto, formatoLargo } from '../src/core/fechas.ts';
 import { aHash, conAutoridad, estadoInicial } from '../src/app/estado.ts';
 
-export const ENTRADA: Entrada = { autoridad: 'tfja', notificacion: 'tfja-general', fecha: '2026-03-27', cantidad: 30, unidad: 'habiles' };
+export const ENTRADA: Entrada = { autoridad: 'tfja', notificacion: 'tfja-general', fecha: '2026-03-27', cantidad: 30, unidad: 'habiles', acto: 'tfja-demanda' };
 
 export function bloque(): string {
   const r = calcular(ENTRADA, CALENDARIOS);

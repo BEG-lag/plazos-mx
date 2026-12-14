@@ -8,7 +8,8 @@ import { Agenda } from '../core/calendario.ts';
 import { CALENDARIOS } from '../core/datos.ts';
 import { crear } from '../core/fechas.ts';
 import { resumen } from '../core/resumen.ts';
-import { aEntrada, aHash, conAutoridad, deHash, estadoInicial, type Estado } from './estado.ts';
+import { generarIcs, nombreArchivo } from '../core/ics.ts';
+import { aEntrada, aHash, aplicar, deHash, estadoInicial, type Estado } from './estado.ts';
 import { renderBarra, renderFooter, renderForm, renderHeader, renderHero, renderResult, type Handlers } from './view.ts';
 
 function hoy(): string {
@@ -40,8 +41,15 @@ async function copiar(texto: string, ok: string): Promise<void> {
 
 const handlers: Handlers = {
   onChange(cambio) {
-    estado = cambio.autoridad !== undefined ? conAutoridad(estado, cambio.autoridad) : { ...estado, ...cambio };
-    render(cambio.autoridad !== undefined || cambio.notificacion !== undefined);
+    estado = aplicar(estado, cambio);
+    // Redibuja el formulario solo si cambia lo que él ofrece; al teclear el plazo no, para no perder el foco.
+    render(cambio.autoridad !== undefined || cambio.acto !== undefined || cambio.notificacion !== undefined);
+    const sel = document.getElementById('f-acto');
+    if (sel instanceof HTMLSelectElement && sel.value !== estado.acto) {
+      sel.value = estado.acto;
+      const ayuda = document.getElementById('f-acto-ayuda');
+      if (ayuda) ayuda.textContent = 'Captura abajo el plazo que fija la ley o el acuerdo.';
+    }
   },
   onAmbito(ambito, marcado) {
     const s = new Set(estado.ambitos);
@@ -52,6 +60,21 @@ const handlers: Handlers = {
   },
   onCopiar() {
     if (ultimo) void copiar(resumen(ultimo, location.href), 'Resumen copiado.');
+  },
+  onIcs(asunto) {
+    if (!ultimo) return;
+    const ics = generarIcs(ultimo, { asunto, enlace: location.href, ahora: new Date() });
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombreArchivo(ultimo);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
+    anunciar('Archivo de calendario descargado.');
   },
   onEnlace() {
     void copiar(location.href, 'Enlace copiado.');

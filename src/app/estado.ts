@@ -1,3 +1,4 @@
+import { acto, actosDe } from '../core/actos.ts';
 import { autoridad, esAutoridadId } from '../core/autoridades.ts';
 import type { Entrada } from '../core/calcular.ts';
 import { esFechaValida } from '../core/fechas.ts';
@@ -6,6 +7,8 @@ import type { AutoridadId, ISO, Unidad } from '../core/tipos.ts';
 /** El formulario completo, serializable en el hash de la URL (que el navegador nunca envía al servidor). */
 export interface Estado {
   autoridad: AutoridadId;
+  /** Id del acto del catálogo, o '' para un plazo capturado a mano. */
+  acto: string;
   notificacion: string;
   fecha: ISO;
   cantidad: string;
@@ -17,46 +20,65 @@ export interface Estado {
 
 const UNIDADES: Unidad[] = ['habiles', 'naturales', 'meses', 'anios'];
 
-/** Plazos frecuentes para precargar al cambiar de autoridad. */
-export const PLAZO_TIPICO: Record<AutoridadId, { cantidad: string; unidad: Unidad; ejemplo: string }> = {
-  pjf: { cantidad: '15', unidad: 'habiles', ejemplo: 'Demanda de amparo indirecto: 15 días (Ley de Amparo, art. 17)' },
-  scjn: { cantidad: '10', unidad: 'habiles', ejemplo: 'Recurso de revisión: 10 días (Ley de Amparo, art. 86)' },
-  tfja: { cantidad: '30', unidad: 'habiles', ejemplo: 'Demanda de nulidad: 30 días (LFPCA, art. 13, fr. I, inciso a)' },
-  sat: { cantidad: '30', unidad: 'habiles', ejemplo: 'Recurso de revocación: 30 días (CFF, art. 121)' },
-  impi: { cantidad: '1', unidad: 'meses', ejemplo: 'Oposición a una solicitud de marca: 1 mes (LFPPI, art. 221). Ojo: ese artículo lo cuenta desde que surte efectos la publicación, no desde el día hábil siguiente' },
-};
-
-export function estadoInicial(hoy: ISO): Estado {
+/** Aplica un acto del catálogo: su plazo, su notificación habitual y, en el SAT, si es plazo de pago. */
+export function conActo(e: Estado, id: string): Estado {
+  const a = acto(id);
+  if (!a || a.autoridad !== e.autoridad) return { ...e, acto: '' };
   return {
-    autoridad: 'pjf',
-    notificacion: autoridad('pjf').surtimientos[0]?.id ?? '',
-    fecha: hoy,
-    cantidad: PLAZO_TIPICO.pjf.cantidad,
-    unidad: PLAZO_TIPICO.pjf.unidad,
-    ambitos: [],
-    declaracionPago: false,
-    pagoBancos: false,
+    ...e,
+    acto: a.id,
+    notificacion: a.notificacion,
+    cantidad: String(a.cantidad),
+    unidad: a.unidad,
+    declaracionPago: a.pago === true,
   };
 }
 
-/** Cambia de autoridad y ajusta lo que depende de ella. */
+/** Cambia de autoridad y ajusta lo que depende de ella; precarga su primer acto del catálogo. */
 export function conAutoridad(e: Estado, id: AutoridadId): Estado {
   if (e.autoridad === id) return e;
-  return {
+  const base: Estado = {
     ...e,
     autoridad: id,
+    acto: '',
     notificacion: autoridad(id).surtimientos[0]?.id ?? '',
-    cantidad: PLAZO_TIPICO[id].cantidad,
-    unidad: PLAZO_TIPICO[id].unidad,
     ambitos: [],
     declaracionPago: false,
     pagoBancos: false,
   };
+  const primero = actosDe(id)[0];
+  return primero ? conActo(base, primero.id) : base;
+}
+
+/** Aplica un cambio del formulario; si el plazo deja de coincidir con el acto, pasa a captura libre. */
+export function aplicar(e: Estado, cambio: Partial<Estado>): Estado {
+  if (cambio.autoridad !== undefined) return conAutoridad(e, cambio.autoridad);
+  if (cambio.acto !== undefined) return conActo(e, cambio.acto);
+  const n = { ...e, ...cambio };
+  const a = acto(n.acto);
+  if (a && (n.cantidad !== String(a.cantidad) || n.unidad !== a.unidad)) n.acto = '';
+  return n;
+}
+
+export function estadoInicial(hoy: ISO): Estado {
+  const base: Estado = {
+    autoridad: 'tfja',
+    acto: '',
+    notificacion: '',
+    fecha: hoy,
+    cantidad: '',
+    unidad: 'habiles',
+    ambitos: [],
+    declaracionPago: false,
+    pagoBancos: false,
+  };
+  return conAutoridad(base, 'pjf');
 }
 
 export function aHash(e: Estado): string {
   const p = new URLSearchParams();
   p.set('a', e.autoridad);
+  if (e.acto !== '') p.set('p', e.acto);
   p.set('n', e.notificacion);
   p.set('f', e.fecha);
   p.set('c', e.cantidad);
@@ -73,14 +95,16 @@ export function deHash(hash: string, base: Estado): Estado {
   const a = p.get('a');
   let e = a !== null && esAutoridadId(a) ? conAutoridad(base, a) : base;
   const aut = autoridad(e.autoridad);
+  const ac = p.get('p');
+  e = ac !== null ? conActo(e, ac) : { ...e, acto: a !== null && esAutoridadId(a) ? '' : e.acto };
   const n = p.get('n');
   if (n !== null && aut.surtimientos.some((s) => s.id === n)) e = { ...e, notificacion: n };
   const f = p.get('f');
   if (f !== null && esFechaValida(f)) e = { ...e, fecha: f };
   const c = p.get('c');
-  if (c !== null && /^\d{1,4}$/.test(c)) e = { ...e, cantidad: c };
+  if (c !== null && /^\d{1,4}$/.test(c)) e = aplicar(e, { cantidad: c });
   const u = p.get('u');
-  if (u !== null && (UNIDADES as string[]).includes(u)) e = { ...e, unidad: u as Unidad };
+  if (u !== null && (UNIDADES as string[]).includes(u)) e = aplicar(e, { unidad: u as Unidad });
   const s = p.getAll('s').filter((x) => x.length > 0 && x.length < 200);
   if (s.length > 0) e = { ...e, ambitos: [...new Set(s)] };
   if (aut.declaracionPago) e = { ...e, declaracionPago: p.get('dp') === '1', pagoBancos: p.get('pb') === '1' };
@@ -100,6 +124,7 @@ export function aEntrada(e: Estado): Entrada | { error: string } {
     unidad: e.unidad,
     ambitos: e.ambitos,
   };
+  if (e.acto !== '') entrada.acto = e.acto;
   if (autoridad(e.autoridad).declaracionPago) {
     entrada.declaracionPago = e.declaracionPago;
     entrada.pagoBancos = e.pagoBancos;

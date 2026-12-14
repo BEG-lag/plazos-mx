@@ -326,7 +326,8 @@ legend {
 
 select,
 input[type='date'],
-input[type='number'] {
+input[type='number'],
+input[type='text'] {
   width: 100%;
   min-height: 44px;
   padding: 9px 12px;
@@ -465,6 +466,16 @@ fieldset.checks {
 .chip-warn {
   border-color: rgb(255 182 72 / 0.6);
   color: var(--amber);
+}
+
+.ics {
+  display: grid;
+  gap: 6px;
+}
+
+.ics label {
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .actions {
@@ -738,6 +749,7 @@ details > summary {
   .top .btn,
   .col-form,
   .barra,
+  .ics,
   .actions {
     display: none !important;
   }
