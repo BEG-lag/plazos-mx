@@ -15,6 +15,13 @@
 
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
+<!-- demo:start -->
+<p align="center">
+  <img src="assets/demo.gif" alt="Recording of the live app: an annulment complaint before the TFJA served on 27 March 2026 is due Tuesday 19 May, with the breakdown of Holy Week and 1, 4 and 5 May from Agreement SS/2/2026; a trademark opposition before IMPI is due 10 April, counted from when service takes effect (LFPPI art. 221); and an amparo appeal is due 9 April, with the stricter reading of 8 April." width="100%">
+</p>
+<p align="center"><sub>Real recording of <a href="https://beg-lag.github.io/plazos-mx/">the live app</a> made with <a href="scripts/screenshots.ts"><code>scripts/screenshots.ts</code></a>. <a href="assets/demo.mp4">MP4 version</a>.</sub></p>
+<!-- demo:end -->
+
 # plazos·mx
 
 **When is your deadline?** A calculator for Mexican procedural and administrative deadlines that uses each authority's official non-working days. Enter the notice date, how you were served and the term; the app applies that authority's rule on when service takes effect, counts day by day, and tells you why every skipped day was skipped, with its legal basis and a link to where it was published (the *Diario Oficial de la Federación* or the authority's own agreement).
@@ -23,6 +30,10 @@
 
 > [!IMPORTANT]
 > **Not legal advice.** Always check the deadline against the authority's agreement and the case file. If an official publication says something different, the publication wins. Anything that could not be confirmed with a source is shown in the app as **[BRECHA DE DATO]** (data gap) or **[SUPUESTO]** (assumption).
+
+| Desktop: annulment complaint before the TFJA | Phone: the form | Phone: the result | Phone: the breakdown |
+|---|---|---|---|
+| <img src="assets/screenshots/desktop.png" alt="Desktop view: annulment complaint before the TFJA served on 27 March 2026, due Tuesday 19 May 2026; it flags the data gap and the non-working days of specific chambers" width="420"> | <img src="assets/screenshots/mobile-form.png" alt="Phone view of the form: federal judiciary, 10-day amparo appeal with its article and link to the statute, service by list under art. 31 of the Amparo Law" width="200"> | <img src="assets/screenshots/mobile-result.png" alt="Phone view of the result: due Thursday 9 April 2026; the stricter reading of art. 31 gives Wednesday 8 April" width="200"> | <img src="assets/screenshots/mobile-breakdown.png" alt="Phone view of the breakdown: every day from service to deadline, which counts, which does not and why" width="200"> |
 
 ## Coverage (v1)
 
@@ -124,6 +135,14 @@ npm run readme:sync   # regenerates the README example
 ```
 
 No server, no accounts, no analytics. The share link keeps the inputs after the `#`, which browsers do not send.
+
+## Limitations
+
+- **It does not tell you whether a remedy is available or which term applies.** It counts the term you pick; the procedure, admissibility and exceptions (self-executing rules, criminal or agrarian matters) are the lawyer's call.
+- **Five federal authorities only.** It does not cover local courts (Mexico City and the states), labor courts, criminal matters, the National Civil and Family Procedure Code or other administrative agencies.
+- **Terms that run from service.** It does not compute terms that run from a rule's entry into force, the CFF art. 69-B procedure or the authority's own deadlines to decide, nor terms counted in hours.
+- **It depends on what you tick.** A court's own vacation and single-chamber suspensions only count if you tick them.
+- **Gaps in the sources.** The OAJ circulars' full text is not published and three rules still need case law; all of that is shown as [BRECHA DE DATO] or [SUPUESTO]. If the authority's agreement says otherwise, the agreement wins.
 
 ## Disclaimer
 

@@ -15,6 +15,13 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 
+<!-- demo:start -->
+<p align="center">
+  <img src="assets/demo.gif" alt="Grabación de la app en vivo: una demanda de nulidad ante el TFJA notificada el 27 de marzo de 2026 vence el martes 19 de mayo, con el desglose de Semana Santa y del 1, 4 y 5 de mayo según el Acuerdo SS/2/2026; una oposición de marca ante el IMPI vence el 10 de abril contada desde el surtimiento (LFPPI art. 221); y un recurso de revisión en amparo vence el 9 de abril con la lectura más estricta del 8 de abril." width="100%">
+</p>
+<p align="center"><sub>Grabación real de <a href="https://beg-lag.github.io/plazos-mx/">la app en vivo</a> con <a href="scripts/screenshots.ts"><code>scripts/screenshots.ts</code></a>. <a href="assets/demo.mp4">Versión MP4</a>.</sub></p>
+<!-- demo:end -->
+
 # plazos·mx
 
 **¿Cuándo vence tu plazo?** Calculadora de plazos procesales y administrativos en México con los días inhábiles oficiales de cada autoridad. Capturas la fecha de notificación, el tipo de notificación y el plazo; la app aplica la regla de surtimiento de efectos de esa autoridad, cuenta día por día y te dice por qué no contó cada día que descontó, con su fundamento y la liga a la publicación (el DOF o el acuerdo de la autoridad).
@@ -23,6 +30,10 @@
 
 > [!IMPORTANT]
 > **No constituye opinión legal.** El plazo debe verificarse contra el acuerdo de la autoridad y las constancias del expediente. Si una publicación oficial dice algo distinto, manda la publicación. Lo que no se pudo confirmar con fuente aparece en la app como **[BRECHA DE DATO]** o **[SUPUESTO]**.
+
+| Escritorio: demanda de nulidad ante el TFJA | Teléfono: el formulario | Teléfono: el resultado | Teléfono: el desglose |
+|---|---|---|---|
+| <img src="assets/screenshots/desktop.png" alt="Vista de escritorio: demanda de nulidad ante el TFJA notificada el 27 de marzo de 2026, vence el martes 19 de mayo de 2026; avisa la brecha de datos y los días inhábiles solo de ciertas salas" width="420"> | <img src="assets/screenshots/mobile-form.png" alt="Vista en teléfono del formulario: PJF, recurso de revisión de 10 días con su artículo y liga a la ley, notificación por lista con la regla del art. 31 de la Ley de Amparo" width="200"> | <img src="assets/screenshots/mobile-result.png" alt="Vista en teléfono del resultado: vence el jueves 9 de abril de 2026; la lectura más estricta del art. 31 da el miércoles 8 de abril" width="200"> | <img src="assets/screenshots/mobile-breakdown.png" alt="Vista en teléfono del desglose: cada día de la notificación al vencimiento, cuál cuenta, cuál no y por qué" width="200"> |
 
 ## Qué cubre (v1)
 
@@ -127,11 +138,19 @@ npm run readme:sync   # regenera el ejemplo de los README
 src/core/      motor: fechas, autoridades (reglas y fundamentos), agenda de días, cálculo, resumen
 src/app/       la página: estado en el hash de la URL, vista, estilos
 data/          calendarios por autoridad y año
-scripts/       validación de datos, propuestas desde dof-diario, ejemplo del README
+scripts/       validación de datos, propuestas desde dof-diario, ejemplo y capturas del README
 docs/          reglas a validar
 ```
 
 Sin servidor, sin cuentas, sin analítica. El enlace para compartir lleva los datos después del `#`, que el navegador no envía.
+
+## Limitaciones
+
+- **No te dice si procede ni qué plazo aplica a tu caso.** Cuenta el plazo que elijas; la vía, la procedencia y las excepciones (norma autoaplicativa, materia penal o agraria) son criterio del abogado.
+- **Solo cinco autoridades federales.** No cubre el fuero común (juzgados de la CDMX y de los estados), tribunales laborales, materia penal, el CNPCF ni otras autoridades administrativas.
+- **Plazos que corren desde una notificación.** No calcula los que corren desde la entrada en vigor de una norma, el procedimiento del art. 69-B del CFF ni los plazos de la autoridad para resolver; tampoco plazos por horas.
+- **Depende de lo que marques.** Las vacaciones de cada juzgado y las suspensiones de una sola sala solo cuentan si las marcas.
+- **Fuentes con huecos.** El texto de las circulares del OAJ no está publicado y tres reglas esperan su tesis; todo eso se muestra como [BRECHA DE DATO] o [SUPUESTO]. Si el acuerdo de la autoridad dice otra cosa, manda el acuerdo.
 
 ## Aviso
 

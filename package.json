@@ -43,7 +43,8 @@
     "propuestas": "node scripts/proponer-altas.ts",
     "example": "node scripts/readme-example.ts",
     "readme:sync": "node scripts/readme-example.ts --write",
-    "check": "npm run typecheck && npm run lint && npm run check:dashes && npm run check:data && npm run coverage && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run check:dashes && npm run check:data && npm run coverage && npm run build",
+    "screenshots": "node scripts/screenshots.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -53,6 +54,7 @@
     "@vitest/coverage-v8": "^5.1.0",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",
+    "playwright-core": "^1.66.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
     "vite": "^8.3.8",
