@@ -42,7 +42,7 @@
 | **PJF**: Juzgados de Distrito y Tribunales de Circuito (amparo) | Ley de Amparo arts. 19 y 22; LOPJF arts. 226 y 229 | LA art. 31 y, para la demanda, la ley del acto (art. 18) | Página oficial del OAJ (circulares 3, 7 y 8 de 2026); vacaciones de juzgados por el art. 16 Decies del AG del CJF de 2023 | 🟡 AMARILLO: el texto de las circulares del OAJ no está publicado |
 | **SCJN** | Ley de Amparo arts. 19 y 22; LOPJF arts. 3 y 229; AG 18/2013 | LA art. 31 | Calendario de días inhábiles 2026 de la SCJN (AG 18/2013, punto primero) | 🟢 VERDE |
 | **TFJA** | LFPCA arts. 70 y 74 | Día hábil siguiente | Acuerdo SS/2/2026 (DOF 12/01/2026), SS/22/2025, 28 acuerdos de Salas Regionales y 3 de la Junta de Gobierno | 🟢 VERDE |
-| **SAT** y autoridades fiscales | CFF arts. 12, 134 y 135 | Personal, buzón abierto, buzón sin abrir | RMF 2026 regla 2.1.6 y sus modificaciones 1a y 4a | 🟡 AMARILLO: falta el segundo periodo vacacional de 2026 |
+| **SAT** y autoridades fiscales | CFF arts. 12, 134 y 135 | Personal, buzón abierto, buzón sin abrir | RMF 2026 regla 2.1.6 y sus modificaciones 1a, 4a y 5a | 🟢 VERDE |
 | **IMPI** | LFPPI arts. 18 y 21; LFPA arts. 28, 29 y 38 | Gaceta, personal | Acuerdos del IMPI en el DOF (14/10/2025, 27/02, 10/06, 23/06, 07/07 y 05/11/2026) | 🟢 VERDE |
 
 **Catálogo de actos:** eliges qué vas a presentar (demanda de amparo, queja, revisión, demanda de nulidad, ampliación, revocación, pago de un crédito fiscal, oposición de marca y otros, 23 en total) y la app pone el plazo, la notificación habitual y el artículo con liga al texto de la ley. Cada plazo se cotejó con el texto vigente. También puedes capturar cualquier otro plazo.

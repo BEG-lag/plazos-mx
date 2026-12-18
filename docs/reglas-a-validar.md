@@ -43,7 +43,7 @@ ley"), para que el usuario decida si presenta antes.
 | S3 | SAT: en declaraciones y pagos, solo las vacaciones son hábiles | 🟡 AMARILLO |
 | S4 | SAT: pago en banco que vence en viernes | 🟢 VERDE |
 | S5 | SAT: 1 de diciembre cada seis años | 🟢 VERDE |
-| S6 | SAT: segundo periodo vacacional 2026 | 🔴 ROJO (no publicado) |
+| S6 | SAT: segundo periodo vacacional 2026 | 🟢 VERDE (DOF 17-12-2026) |
 | I1 | IMPI: Gaceta surte el día hábil siguiente | 🟢 VERDE |
 | I2 | IMPI: el plazo empieza el día hábil siguiente | 🟢 VERDE |
 | I3 | IMPI: oposición de marcas (art. 221) | 🟢 VERDE (ajustada) |
@@ -175,7 +175,7 @@ práctica: no dejar un pago para esos días.
 
 **S4. 🟢** Art. 12, párr. 5 CFF. **S5. 🟢** Desde 2024 la transmisión del Ejecutivo es el 1 de
 octubre (CPEUM art. 83); el 1 de diciembre del CFF ya no "corresponde". Revisar antes de 2030 por si
-se reforma el CFF o la LFT. **S6. 🔴** Sin publicar al 14 de diciembre de 2026.
+se reforma el CFF o la LFT. **S6. 🟢** Del 18 de diciembre de 2026 al 4 de enero de 2027: Quinta Resolución de Modificaciones a la RMF 2026, regla 2.1.6., fracción IV (DOF 17-12-2026).
 
 ## IMPI
 

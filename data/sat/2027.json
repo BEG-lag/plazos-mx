@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/calendario.schema.json",
+  "autoridad": "sat",
+  "anio": 2027,
+  "descripcion": "Servicio de Administración Tributaria y autoridades fiscales federales (art. 12 del CFF). Solo lo publicado al 18-12-2026.",
+  "completo": false,
+  "revisado": "2026-12-18",
+  "sabados_domingos": "CFF, art. 12, primer párrafo",
+  "fuentes": {
+    "cff-12": {
+      "titulo": "Código Fiscal de la Federación, artículo 12, primer párrafo",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+    },
+    "5rm-2026": {
+      "titulo": "Quinta Resolución de Modificaciones a la RMF 2026, regla 2.1.6., fracción IV: segundo periodo general de vacaciones de 2026, del 18 de diciembre de 2026 al 4 de enero de 2027",
+      "publicacion": "DOF 17/12/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5807946&fecha=17/12/2026"
+    }
+  },
+  "dias": [
+    {
+      "fecha": "2027-01-01",
+      "motivo": "Año Nuevo",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2027-01-04",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
+    },
+    {
+      "fecha": "2027-02-01",
+      "motivo": "Primer lunes de febrero, en conmemoración del 5 de febrero",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2027-03-15",
+      "motivo": "Tercer lunes de marzo, en conmemoración del 21 de marzo",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2027-05-05",
+      "motivo": "Batalla de Puebla",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2027-09-16",
+      "motivo": "Día de la Independencia",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    },
+    {
+      "fecha": "2027-11-15",
+      "motivo": "Tercer lunes de noviembre, en conmemoración del 20 de noviembre",
+      "tipo": "ley",
+      "fuente": "cff-12"
+    }
+  ],
+  "pendientes": [
+    "[BRECHA DE DATO] Días inhábiles y vacaciones generales de 2027 del SAT: los dará a conocer la RMF 2027, regla 2.1.6. (la de 2026 salió en el DOF del 28/12/2025)."
+  ]
+}
