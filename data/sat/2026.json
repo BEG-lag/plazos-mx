@@ -3,8 +3,8 @@
   "autoridad": "sat",
   "anio": 2026,
   "descripcion": "Servicio de Administración Tributaria y autoridades fiscales federales (art. 12 del CFF).",
-  "completo": false,
-  "revisado": "2026-12-14",
+  "completo": true,
+  "revisado": "2026-12-18",
   "sabados_domingos": "CFF, art. 12, primer párrafo",
   "fuentes": {
     "cff-12": {
@@ -25,6 +25,11 @@
       "titulo": "Cuarta Resolución de Modificaciones a la RMF 2026, regla 2.1.6., fracción II: son inhábiles el 2 y 3 de abril y el 2 de noviembre de 2026",
       "publicacion": "DOF 30/10/2026",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5802597&fecha=30/10/2026"
+    },
+    "5rm-2026": {
+      "titulo": "Quinta Resolución de Modificaciones a la RMF 2026, regla 2.1.6., fracción IV: segundo periodo general de vacaciones de 2026, del 18 de diciembre de 2026 al 4 de enero de 2027",
+      "publicacion": "DOF 17/12/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5807946&fecha=17/12/2026"
     }
   },
   "dias": [
@@ -155,13 +160,65 @@
       "fuente": "cff-12"
     },
     {
+      "fecha": "2026-12-18",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
+    },
+    {
+      "fecha": "2026-12-21",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
+    },
+    {
+      "fecha": "2026-12-22",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
+    },
+    {
+      "fecha": "2026-12-23",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
+    },
+    {
+      "fecha": "2026-12-24",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
+    },
+    {
       "fecha": "2026-12-25",
       "motivo": "Navidad",
       "tipo": "ley",
       "fuente": "cff-12"
+    },
+    {
+      "fecha": "2026-12-28",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
+    },
+    {
+      "fecha": "2026-12-29",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
+    },
+    {
+      "fecha": "2026-12-30",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
+    },
+    {
+      "fecha": "2026-12-31",
+      "motivo": "Segundo periodo general de vacaciones de 2026 (18 de diciembre de 2026 al 4 de enero de 2027)",
+      "tipo": "vacaciones",
+      "fuente": "5rm-2026"
     }
   ],
-  "pendientes": [
-    "[BRECHA DE DATO] Segundo periodo general de vacaciones de 2026 del SAT: al 14-12-2026 no se ha publicado (la RMF 2026 dio a conocer el de 2025 en el DOF del 28/12/2025). Revisa la RMF 2027 o una quinta resolución de modificaciones."
-  ]
+  "pendientes": []
 }

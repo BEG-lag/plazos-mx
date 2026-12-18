@@ -179,16 +179,22 @@ describe('SAT (CFF, art. 12)', () => {
     expect(r.pasos.at(-1)?.fundamento).toMatch(/viernes/);
   });
 
-  it('2027 sin calendario: días del CFF y brecha', () => {
+  it('2027 con lo publicado: días del CFF y brecha', () => {
     const r = c({ autoridad: 'sat', notificacion: 'sat-buzon-abierto', fecha: '2027-01-28', cantidad: 3 });
     expect(r.inicio).toBe('2027-02-02');
     expect(r.vencimiento).toBe('2027-02-04');
-    expect(r.brechas[0]).toMatch(/^\[BRECHA DE DATO\] No hay calendario de SAT para 2027/);
+    expect(r.brechas.some((b) => b.includes('los dará a conocer la RMF 2027'))).toBe(true);
   });
 
-  it('el segundo periodo vacacional de 2026 es brecha', () => {
-    const r = c({ autoridad: 'sat', notificacion: 'sat-personal', fecha: '2026-12-15', cantidad: 3 });
-    expect(r.brechas.some((b) => b.includes('Segundo periodo general de vacaciones de 2026'))).toBe(true);
+  it('descuenta el segundo periodo vacacional de 2026, del 18 de diciembre al 4 de enero', () => {
+    const base = { autoridad: 'sat', notificacion: 'sat-personal', fecha: '2026-12-15', cantidad: 3 } as const;
+    const r = c(base);
+    // Surte el 16; día 1, el 17; días 2 y 3, el 5 y el 6 de enero.
+    expect(r.inicio).toBe('2026-12-17');
+    expect(r.vencimiento).toBe('2027-01-06');
+    expect(r.filas.find((f) => f.fecha === '2027-01-04')?.roles).not.toContain('dia');
+    // Para declaraciones y pagos, las vacaciones generales son hábiles (CFF, art. 12).
+    expect(c({ ...base, declaracionPago: true }).vencimiento).toBe('2026-12-21');
   });
 });
 
