@@ -4,7 +4,7 @@
   "anio": 2026,
   "descripcion": "Instituto Mexicano de la Propiedad Industrial.",
   "completo": true,
-  "revisado": "2026-12-14",
+  "revisado": "2026-12-23",
   "sabados_domingos": "Acuerdo IMPI DOF 14/10/2025, art. 1, fracción II; LFPA, art. 28",
   "fuentes": {
     "impi-2026": {
@@ -40,6 +40,41 @@
       "titulo": "Acuerdo por el que se suspenden las labores y no corren plazos ni términos en el IMPI (30 de junio de 2026: inhábil en todas las oficinas)",
       "publicacion": "DOF 07/07/2026",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5792804&fecha=07/07/2026"
+    },
+    "impi-23feb-2026": {
+      "titulo": "Acuerdo por el que se suspenden los plazos en el Instituto Mexicano de la Propiedad Industrial, por causa de fuerza mayor (23 de febrero de 2026)",
+      "publicacion": "DOF 27/02/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781135&fecha=27/02/2026"
+    },
+    "impi-18may-2026": {
+      "titulo": "Acuerdo por el que se suspenden los plazos en el Instituto Mexicano de la Propiedad Industrial, por causa de fuerza mayor (18 de mayo de 2026)",
+      "publicacion": "DOF 26/05/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5788527&fecha=26/05/2026"
+    },
+    "impi-23sep-2026": {
+      "titulo": "Acuerdo por el que se suspenden los plazos en el Instituto Mexicano de la Propiedad Industrial, por causa de fuerza mayor (23 de septiembre de 2026)",
+      "publicacion": "DOF 29/09/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5799791&fecha=29/09/2026"
+    },
+    "impi-25sep-2026": {
+      "titulo": "Acuerdo por el que se suspenden los plazos en el Instituto Mexicano de la Propiedad Industrial, por causa de fuerza mayor (25 de septiembre de 2026)",
+      "publicacion": "DOF 02/10/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5800178&fecha=02/10/2026"
+    },
+    "impi-29sep-2026": {
+      "titulo": "Acuerdo por el que se suspenden los plazos en el Instituto Mexicano de la Propiedad Industrial, por causa de fuerza mayor (29 de septiembre de 2026)",
+      "publicacion": "DOF 09/10/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5800853&fecha=09/10/2026"
+    },
+    "impi-2jun-2026": {
+      "titulo": "Acuerdo por el que se suspenden los plazos por causa de fuerza mayor en la sede del IMPI en Mérida, Yucatán (2 de junio de 2026)",
+      "publicacion": "DOF 09/06/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5790022&fecha=09/06/2026"
+    },
+    "impi-8oct-2026": {
+      "titulo": "Acuerdo por el que se suspenden los plazos por causa de fuerza mayor en la sede del IMPI en Mérida, Yucatán (8 de octubre de 2026)",
+      "publicacion": "DOF 15/10/2026",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5801259&fecha=15/10/2026"
     }
   },
   "dias": [
@@ -93,6 +128,12 @@
       "tipo": "fuerza_mayor",
       "fuente": "impi-feb-2026",
       "ambito": "Oficina Regional 3 (León, Guanajuato)"
+    },
+    {
+      "fecha": "2026-02-23",
+      "motivo": "Suspensión de plazos por causa de fuerza mayor en todo el Instituto",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-23feb-2026"
     },
     {
       "fecha": "2026-02-24",
@@ -153,6 +194,19 @@
       "fuente": "impi-2026"
     },
     {
+      "fecha": "2026-05-18",
+      "motivo": "Suspensión de plazos por causa de fuerza mayor en todo el Instituto",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-18may-2026"
+    },
+    {
+      "fecha": "2026-06-02",
+      "motivo": "Suspensión de plazos por causa de fuerza mayor",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-2jun-2026",
+      "ambito": "Oficina Regional 4 (Mérida, Yucatán)"
+    },
+    {
       "fecha": "2026-06-11",
       "motivo": "Suspensión de labores y plazos por afectaciones extraordinarias",
       "tipo": "fuerza_mayor",
@@ -189,6 +243,31 @@
       "motivo": "Día de la Independencia",
       "tipo": "declarado",
       "fuente": "impi-2026"
+    },
+    {
+      "fecha": "2026-09-23",
+      "motivo": "Suspensión de plazos por causa de fuerza mayor en todo el Instituto",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-23sep-2026"
+    },
+    {
+      "fecha": "2026-09-25",
+      "motivo": "Suspensión de plazos por causa de fuerza mayor en todo el Instituto",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-25sep-2026"
+    },
+    {
+      "fecha": "2026-09-29",
+      "motivo": "Suspensión de plazos por causa de fuerza mayor en todo el Instituto",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-29sep-2026"
+    },
+    {
+      "fecha": "2026-10-08",
+      "motivo": "Suspensión de plazos por causa de fuerza mayor",
+      "tipo": "fuerza_mayor",
+      "fuente": "impi-8oct-2026",
+      "ambito": "Oficina Regional 4 (Mérida, Yucatán)"
     },
     {
       "fecha": "2026-11-02",

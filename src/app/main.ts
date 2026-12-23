@@ -4,7 +4,7 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-600.css';
 import './styles.css';
 import { calcular, ErrorEntrada, type Resultado } from '../core/calcular.ts';
-import { Agenda } from '../core/calendario.ts';
+import { diasPara } from '../core/responsable.ts';
 import { CALENDARIOS } from '../core/datos.ts';
 import { crear } from '../core/fechas.ts';
 import { resumen } from '../core/resumen.ts';
@@ -41,9 +41,12 @@ async function copiar(texto: string, ok: string): Promise<void> {
 
 const handlers: Handlers = {
   onChange(cambio) {
+    const antes = estado.notificacion;
     estado = aplicar(estado, cambio);
+    const notificacionCambiada = cambio.acto !== undefined && estado.notificacion !== antes;
     // Redibuja el formulario solo si cambia lo que él ofrece; al teclear el plazo no, para no perder el foco.
-    render(cambio.autoridad !== undefined || cambio.acto !== undefined || cambio.notificacion !== undefined);
+    render(cambio.autoridad !== undefined || cambio.acto !== undefined || cambio.notificacion !== undefined || cambio.declaracionPago !== undefined || cambio.responsable !== undefined, notificacionCambiada);
+    if (notificacionCambiada) anunciar('El tipo de notificación cambió con el acto elegido: revísalo.');
     const sel = document.getElementById('f-acto');
     if (sel instanceof HTMLSelectElement && sel.value !== estado.acto) {
       sel.value = estado.acto;
@@ -84,9 +87,9 @@ const handlers: Handlers = {
   },
 };
 
-function render(redibujarForm: boolean): void {
+function render(redibujarForm: boolean, notificacionCambiada = false): void {
   history.replaceState(null, '', aHash(estado));
-  if (redibujarForm) renderForm(el('form-root'), estado, new Agenda(estado.autoridad, CALENDARIOS).ambitos(), handlers);
+  if (redibujarForm) renderForm(el('form-root'), estado, diasPara(estado.autoridad, estado.acto === '' ? undefined : estado.acto, estado.responsable, [], CALENDARIOS).ambitos(), handlers, notificacionCambiada);
   const entrada = aEntrada(estado);
   if ('error' in entrada) {
     ultimo = null;

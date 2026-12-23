@@ -55,21 +55,27 @@ export function doblar(linea: string): string {
   return partesLinea.join('\r\n ');
 }
 
-/** Id estable: la misma entrada genera el mismo UID, así reimportar actualiza el evento. */
-function uid(r: Resultado, sufijo: string): string {
+/**
+ * Id del evento. Con asunto es estable: reimportar el mismo expediente actualiza su evento y dos
+ * expedientes con las mismas fechas no se pisan. Sin asunto no hay forma de distinguirlos, así que
+ * cada descarga es un evento nuevo: es preferible un duplicado a perder un vencimiento.
+ */
+function uid(r: Resultado, sufijo: string, op: OpcionesIcs): string {
   const e = r.entrada;
-  const base = [e.autoridad, e.acto ?? '', e.notificacion, e.fecha, e.cantidad, e.unidad, ...(e.ambitos ?? [])].join('|');
+  const asunto = op.asunto?.trim().toLowerCase() ?? '';
+  const distintivo = asunto !== '' ? asunto : op.ahora.toISOString();
+  const base = [e.autoridad, e.acto ?? '', e.notificacion, e.fecha, e.cantidad, e.unidad, ...(e.ambitos ?? []), distintivo].join('|');
   let h = 2166136261;
   for (const ch of base) h = Math.imul(h ^ (ch.codePointAt(0) ?? 0), 16777619) >>> 0;
   return `${h.toString(16)}-${sufijo}@plazos-mx.beg-lag.github.io`;
 }
 
-function evento(r: Resultado, fecha: ISO, titulo: string, descripcion: string, sufijo: string, ahora: Date): string[] {
+function evento(r: Resultado, fecha: ISO, titulo: string, descripcion: string, sufijo: string, op: OpcionesIcs): string[] {
   const alarma = (trigger: string, texto: string): string[] => ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escapar(texto)}`, `TRIGGER:${trigger}`, 'END:VALARM'];
   return [
     'BEGIN:VEVENT',
-    `UID:${uid(r, sufijo)}`,
-    `DTSTAMP:${stampIcs(ahora)}`,
+    `UID:${uid(r, sufijo, op)}`,
+    `DTSTAMP:${stampIcs(op.ahora)}`,
     `DTSTART;VALUE=DATE:${fechaIcs(fecha)}`,
     `DTEND;VALUE=DATE:${fechaIcs(sumarDias(fecha, 1))}`,
     `SUMMARY:${escapar(titulo)}`,
@@ -94,6 +100,7 @@ export function generarIcs(r: Resultado, op: OpcionesIcs): string {
   d.push(`${que} ante ${aut.nombre}: ${plazoTexto(e.cantidad, e.unidad)}${a ? ` (${a.fundamento})` : ''}.`);
   for (const p of r.pasos) d.push(`${p.titulo}: ${formatoLargo(p.fecha)}.`);
   for (const x of r.estrictas) d.push(`Lectura más estricta: ${formatoLargo(x.vencimiento)}. ${x.regla}`);
+  for (const x of r.advertencias) d.push(`Atención: ${x}`);
   if (r.ampliado) d.push(`Si se confirman los días por verificar, vencería el ${formatoLargo(r.ampliado.vencimiento)}.`);
   for (const b of r.brechas) d.push(b);
   d.push(AVISO);
@@ -104,12 +111,12 @@ export function generarIcs(r: Resultado, op: OpcionesIcs): string {
     'PRODID:-//PIVOTEK//plazos-mx//ES',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    ...evento(r, r.vencimiento, titulo, d.join('\n'), 'vence', op.ahora),
+    ...evento(r, r.vencimiento, titulo, d.join('\n'), 'vence', op),
   ];
   const estricta = r.estrictas.map((x) => x.vencimiento).sort()[0];
   if (estricta !== undefined) {
     lineas.push(
-      ...evento(r, estricta, `Fecha prudente: ${que} (${aut.corto})${asunto}`, `Con la lectura más estricta de la ley el plazo vencería hoy; el cálculo principal da el ${formatoLargo(r.vencimiento)}.\n${AVISO}`, 'prudente', op.ahora),
+      ...evento(r, estricta, `Fecha prudente: ${que} (${aut.corto})${asunto}`, `Con la lectura más estricta de la ley el plazo vencería hoy; el cálculo principal da el ${formatoLargo(r.vencimiento)}.\n${AVISO}`, 'prudente', op),
     );
   }
   lineas.push('END:VCALENDAR');

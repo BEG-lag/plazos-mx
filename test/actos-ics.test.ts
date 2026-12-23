@@ -68,11 +68,13 @@ describe('archivo de calendario (.ics)', () => {
     expect(nombreArchivo(r)).toBe('plazo-tfja-2026-05-19.ics');
   });
 
-  it('el UID es estable y no lleva el asunto', () => {
+  it('el UID no lleva el asunto a la vista y distingue expedientes', () => {
     const a = generarIcs(r, { asunto: 'uno', ahora });
     const b = generarIcs(r, { asunto: 'dos', ahora });
     const uid = (t: string) => /UID:([^\r]+)/.exec(t)?.[1];
-    expect(uid(a)).toBe(uid(b));
+    expect(uid(a)).not.toBe(uid(b));
+    expect(uid(a)).toBe(uid(generarIcs(r, { asunto: 'uno', ahora })));
+    expect(uid(a)).not.toContain('uno');
     expect(uid(a)).toMatch(/-vence@plazos-mx\.beg-lag\.github\.io$/);
   });
 

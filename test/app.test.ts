@@ -53,7 +53,7 @@ describe('estado y enlace', () => {
     expect(aEntrada({ ...base, fecha: '' })).toEqual({ error: 'Escribe una fecha válida.' });
     expect(aEntrada({ ...base, cantidad: '' })).toHaveProperty('error');
     expect(aEntrada({ ...base, cantidad: '0' })).toHaveProperty('error');
-    expect(aEntrada(base)).toEqual({ autoridad: 'pjf', acto: 'amparo-demanda', notificacion: 'amparo-ley-acto-habil', fecha: '2026-12-14', cantidad: 15, unidad: 'habiles', ambitos: [] });
+    expect(aEntrada(base)).toEqual({ autoridad: 'pjf', acto: 'amparo-demanda', notificacion: 'amparo-ley-acto-habil', fecha: '2026-12-14', cantidad: 15, unidad: 'habiles', ambitos: [], notificador: 'otra' });
     expect(aEntrada({ ...base, acto: '' })).not.toHaveProperty('acto');
     const sat = aEntrada({ ...conAutoridad(base, 'sat'), declaracionPago: true });
     expect(sat).toMatchObject({ declaracionPago: true, pagoBancos: false });
