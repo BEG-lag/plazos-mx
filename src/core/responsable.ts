@@ -19,35 +19,36 @@ export const RESPONSABLES: Record<Responsable, string> = {
 };
 
 export function esResponsable(x: string): x is Responsable {
-  return x in RESPONSABLES;
+  return Object.hasOwn(RESPONSABLES, x);
 }
 
 /**
  * Quién notificó el acto que se impugna en una demanda. El surtimiento se rige por la ley del acto
  * (LFPCA art. 13, fr. I, a; LA art. 18), así que su "día hábil siguiente" es el de esa autoridad, no
  * el del tribunal donde se demanda. Si no se sabe, se toma el siguiente día de lunes a viernes, que
- * nunca atrasa el vencimiento.
+ * nunca atrasa el vencimiento. 'sat' es solo el SAT: el INFONAVIT, por ejemplo, publica sus propios
+ * días y no tiene las vacaciones generales de julio y diciembre (DOF 13-01-2026 y 04-12-2026).
  */
 export type Notificador = 'otra' | 'sat' | 'tfja' | 'impi';
 
 export const NOTIFICADORES: Record<Notificador, string> = {
   otra: 'Otra autoridad (o no sé)',
-  sat: 'SAT u otra autoridad fiscal federal',
+  sat: 'SAT',
   tfja: 'Tribunal Federal de Justicia Administrativa',
   impi: 'IMPI',
 };
 
 export function esNotificador(x: string): x is Notificador {
-  return x in NOTIFICADORES;
+  return Object.hasOwn(NOTIFICADORES, x);
 }
 
 /** Calendario con el que se cuenta el surtimiento en las demandas. */
-export function diasNotificador(quien: Notificador | 'pjf', propios: readonly ISO[], calendarios: readonly Calendario[]): Dias {
+export function diasNotificador(quien: Notificador | 'pjf', propios: readonly ISO[], calendarios: readonly Calendario[], conAmbitos = false): Dias {
   const agenda = new Agenda(quien === 'otra' ? 'pjf' : quien, calendarios);
   const suyos = new Set(propios);
   return {
     clasificar(f, op) {
-      const c = agenda.clasificar(f, { ...op, ambitos: [] });
+      const c = agenda.clasificar(f, conAmbitos ? op : { ...op, ambitos: [] });
       const motivos = quien === 'otra' ? c.motivos.filter((m) => m.tipo === 'fin_de_semana') : [...c.motivos];
       const ignorados = quien === 'otra' ? [] : c.ignorados.filter((g) => g.razon === 'por_verificar');
       if (suyos.has(f) && !esFinDeSemana(f)) motivos.push({ motivo: 'La autoridad responsable suspendió labores', tipo: 'declarado', fuente: PROPIO, estatus: 'confirmado' });

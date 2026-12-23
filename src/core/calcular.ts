@@ -2,7 +2,7 @@ import { acto } from './actos.ts';
 import { autoridad, type ReglaSurtimiento, type Surtimiento } from './autoridades.ts';
 import type { Motivo, OpcionesDia } from './calendario.ts';
 import { diaSemana, diferenciaDias, esFechaValida, formatoLargo, partes, sumarDias, sumarMeses } from './fechas.ts';
-import { diasNotificador, diasPara, type Dias, type Notificador, type Responsable } from './responsable.ts';
+import { diasNotificador, diasPara, NOTIFICADORES, RESPONSABLES, type Dias, type Notificador, type Responsable } from './responsable.ts';
 import type { AutoridadId, Calendario, Fuente, ISO, Unidad } from './tipos.ts';
 
 export interface Entrada {
@@ -207,7 +207,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   // En las demandas el surtimiento se cuenta con el calendario de quien notificó, no con el del tribunal.
   const demanda = elegido?.mismoDia !== undefined || s.id === 'amparo-ley-acto-habil';
   const quien = elegido?.porResponsable === true ? (e.responsable ?? 'otra') : (e.notificador ?? 'otra');
-  const surtimiento: Dias = demanda ? diasNotificador(quien, elegido?.porResponsable === true ? (e.diasResponsable ?? []) : [], calendarios) : agenda;
+  const surtimiento: Dias = demanda ? diasNotificador(quien, elegido?.porResponsable === true ? (e.diasResponsable ?? []) : [], calendarios, elegido?.porResponsable === true) : agenda;
   const surteSeguro = (f: ISO): boolean => surtimiento.clasificar(f, base).habil;
   const surteAmpliado = (f: ISO): boolean => surtimiento.clasificar(f, { ...base, incluirPorVerificar: true }).habil;
   const especial = elegido?.desdeSurtimiento === true && (e.unidad === 'meses' || e.unidad === 'anios');
@@ -243,16 +243,19 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   if (demanda && s.regla === 'habil-siguiente') {
     if (quien === 'otra' && !esSeguro(c.surte)) {
       advertencias.push(
-        `El ${formatoLargo(c.surte)} es inhábil para el tribunal, pero el surtimiento depende de si trabajó la autoridad que te notificó. Sin saberlo se cuenta como hábil, que es lo prudente. ${elegido?.porResponsable === true ? 'Si no trabajó, captura ese día.' : 'Indica quién te notificó para usar su calendario.'}`,
+        `El ${formatoLargo(c.surte)} es inhábil ${elegido?.porResponsable === true ? 'conforme al art. 19 de la Ley de Amparo' : 'para el tribunal'}, pero el surtimiento depende de si trabajó la autoridad que te notificó. Sin saberlo se cuenta como hábil, que es lo prudente. ${elegido?.porResponsable === true ? 'Si no trabajó, captura ese día.' : 'Indica quién te notificó para usar su calendario.'}`,
       );
     }
     if (elegido?.porResponsable === true && e.responsable === 'tfja') {
       const v = computar(e, s, esSeguro, { ...xBase, regla: 'segundo-habil-siguiente' }, surteSeguro).vencimiento;
-      advertencias.push(`Si la sentencia se notificó por Boletín Jurisdiccional y no en forma personal o por oficio, surte efectos al segundo día hábil (LFPCA art. 65) y vencería el ${formatoLargo(v)}.`);
+      advertencias.push(`Si la sentencia se notificó por Boletín Jurisdiccional y no en forma personal o por oficio, surte efectos al ${e.fecha < BOLETIN_REFORMA ? 'tercer día hábil (LFPCA art. 65, texto anterior a la reforma del 09-06-2026)' : 'segundo día hábil (LFPCA art. 65)'} y vencería el ${formatoLargo(v)}.`);
     }
   }
-  if (elegido?.id === 'amparo-demanda') {
-    const v = calcular({ ...e, acto: 'amparo-directo', ambitos: [], responsable: e.notificador === 'tfja' ? 'tfja' : 'otra' }, calendarios).vencimiento;
+  if (e.autoridad === 'tfja' && !elegido && s.regla === 'habil-siguiente') {
+    advertencias.push('Si lo que vas a presentar es una demanda de nulidad, elígela en "¿Qué vas a presentar?". En la demanda, la notificación surte efectos con el calendario de la autoridad que notificó y el plazo puede vencer antes de lo que aquí se muestra.');
+  }
+  if (elegido?.id === 'amparo-demanda' && (quien === 'otra' || quien === 'tfja')) {
+    const v = calcular({ ...e, acto: 'amparo-directo', cantidad: 15, unidad: 'habiles', ambitos: [], responsable: e.notificador === 'tfja' ? 'tfja' : 'otra' }, calendarios).vencimiento;
     if (v < c.vencimiento) advertencias.push(`Esta fecha es para amparo indirecto. Si impugnas una sentencia definitiva o una resolución que puso fin al juicio, el amparo es directo, se cuentan los días de la autoridad responsable y puede vencer antes: el ${formatoLargo(v)}. En ese caso elige "Demanda de amparo directo".`);
   }
   if (elegido && (elegido.cantidad !== e.cantidad || elegido.unidad !== e.unidad)) {
@@ -317,7 +320,11 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
 
   const pasos: Paso[] = [{ titulo: 'Notificación', fecha: e.fecha, fundamento: s.fecha }];
   if (c.hecha !== e.fecha) pasos.push({ titulo: 'Notificación tenida por hecha', fecha: c.hecha, fundamento: s.fundamento });
-  pasos.push({ titulo: 'Surte efectos', fecha: c.surte, fundamento: s.fundamento });
+  const calendarioSurte =
+    demanda && s.regla === 'habil-siguiente'
+      ? `. Día hábil según: ${elegido?.porResponsable === true ? `la autoridad responsable (${RESPONSABLES[e.responsable ?? 'otra']})` : quien === 'otra' || quien === 'pjf' ? 'lunes a viernes, porque no se indicó una autoridad con calendario en la app' : `el calendario de quien notificó (${NOTIFICADORES[quien]}${quien === 'sat' ? '; CFF arts. 12 y 135' : ''})`}`
+      : '';
+  pasos.push({ titulo: 'Surte efectos', fecha: c.surte, fundamento: s.fundamento + calendarioSurte });
   pasos.push(
     especial
       ? { titulo: 'El plazo se cuenta desde', fecha: c.surte, fundamento: elegido.fundamento }

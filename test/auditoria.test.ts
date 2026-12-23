@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aEntrada, aHash, aplicar, conAutoridad, deHash, estadoInicial, leerDias, type Estado } from '../src/app/estado.ts';
+import { aEntrada, aHash, aplicar, conAutoridad, deHash, estadoInicial, leerDias, surtimientosDe, type Estado } from '../src/app/estado.ts';
 import { ACTOS } from '../src/core/actos.ts';
 import { AUTORIDADES } from '../src/core/autoridades.ts';
 import { calcular, type Entrada } from '../src/core/calcular.ts';
@@ -146,6 +146,37 @@ describe('demandas: surten con el calendario de quien notificó (LFPCA art. 13-I
   });
   it('Boletín del TFJA: antes de la reforma de junio de 2026, tercer día', () => {
     expect(porActo('tfja-alegatos', '2026-03-02', { notificacion: 'tfja-boletin' }).surte).toBe('2026-03-05');
+  });
+});
+
+describe('tercera revisión del 23-12-2026', () => {
+  it('INFONAVIT no es el SAT: con "otra" no se descuentan las vacaciones generales del SAT', () => {
+    expect(porActo('amparo-demanda', '2026-07-17').vencimiento).toBe('2026-08-10');
+    expect(porActo('amparo-demanda', '2026-12-17').vencimiento).toBe('2027-01-12');
+    expect(porActo('tfja-demanda', '2026-12-17').vencimiento).toBe('2027-02-12');
+  });
+  it('directo por Boletín antes de la reforma: dice tercer día', () => {
+    expect(porActo('amparo-directo', '2026-03-02', { responsable: 'tfja' }).advertencias.join(' ')).toMatch(/tercer día hábil.*27 de marzo/);
+  });
+  it('el aviso de amparo directo siempre usa 15 días, y no sale para el SAT ni el IMPI', () => {
+    expect(porActo('amparo-demanda', '2026-10-19', { cantidad: 30 }).advertencias.join(' ')).toMatch(/amparo es directo.*10 de noviembre/);
+    for (const q of ['sat', 'impi'] as const) expect(porActo('amparo-demanda', '2026-10-19', { notificador: q }).advertencias.join(' ')).not.toMatch(/amparo es directo/);
+  });
+  it('plazo libre en el TFJA: avisa que la demanda se elige aparte', () => {
+    const r = calcular({ autoridad: 'tfja', notificacion: 'tfja-general', fecha: '2026-12-14', cantidad: 30, unidad: 'habiles' }, CALENDARIOS);
+    expect(r.advertencias.join(' ')).toMatch(/demanda de nulidad, elígela/);
+  });
+  it('el paso "Surte efectos" dice qué calendario se usó', () => {
+    const paso = (q?: 'sat') => porActo('tfja-demanda', '2026-12-14', q ? { notificador: q } : {}).pasos.find((x) => x.titulo === 'Surte efectos')?.fundamento;
+    expect(paso('sat')).toMatch(/calendario de quien notificó \(SAT; CFF/);
+    expect(paso()).toMatch(/lunes a viernes/);
+  });
+  it('la ley del acto solo se ofrece en demandas, y un enlace alterado no rompe el cálculo', () => {
+    const queja = aplicar(base, { acto: 'amparo-queja-suspension' });
+    expect(surtimientosDe(queja).some((s) => s.id.startsWith('amparo-ley-acto-'))).toBe(false);
+    expect(surtimientosDe(base).some((s) => s.id === 'amparo-ley-acto-mismo')).toBe(true);
+    const e = deHash('#a=pjf&p=amparo-directo&f=2026-10-19&q=toString&r=toString', base);
+    expect([e.notificador, e.responsable]).toEqual(['otra', 'otra']);
   });
 });
 

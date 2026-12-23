@@ -3,6 +3,7 @@ import { autoridad, esAutoridadId } from '../core/autoridades.ts';
 import type { Entrada } from '../core/calcular.ts';
 import { diferenciaDias, esFechaValida, sumarDias } from '../core/fechas.ts';
 import { esNotificador, esResponsable, type Notificador, type Responsable } from '../core/responsable.ts';
+import type { Surtimiento } from '../core/autoridades.ts';
 import type { AutoridadId, ISO, Unidad } from '../core/tipos.ts';
 
 /** El formulario completo, serializable en el hash de la URL (que el navegador nunca envía al servidor). */
@@ -26,6 +27,12 @@ export interface Estado {
 }
 
 const UNIDADES: Unidad[] = ['habiles', 'naturales', 'meses', 'anios'];
+
+/** Tipos de notificación que corresponden al acto: el Boletín no aplica a la demanda, ni la ley del acto a los recursos. */
+export function surtimientosDe(e: Pick<Estado, 'autoridad' | 'acto'>): readonly Surtimiento[] {
+  const a = acto(e.acto);
+  return autoridad(e.autoridad).surtimientos.filter((s) => !a || (a.mismoDia !== undefined ? s.id !== 'tfja-boletin' : !s.id.startsWith('amparo-ley-acto-')));
+}
 
 /** Las demandas que surten al día hábil siguiente necesitan saber quién notificó; en amparo directo es la responsable. */
 export function usaNotificador(e: Pick<Estado, 'acto' | 'notificacion'>): boolean {
@@ -122,11 +129,10 @@ export function deHash(hash: string, base: Estado): Estado {
   const p = new URLSearchParams(hash.replace(/^#/, ''));
   const a = p.get('a');
   let e = a !== null && esAutoridadId(a) ? conAutoridad(base, a) : base;
-  const aut = autoridad(e.autoridad);
   const ac = p.get('p');
   e = ac !== null ? conActo(e, ac) : { ...e, acto: a !== null && esAutoridadId(a) ? '' : e.acto };
   const n = p.get('n');
-  if (n !== null && aut.surtimientos.some((s) => s.id === n) && !(n === 'tfja-boletin' && acto(e.acto)?.mismoDia !== undefined)) e = { ...e, notificacion: n };
+  if (n !== null && surtimientosDe(e).some((s) => s.id === n)) e = { ...e, notificacion: n };
   const f = p.get('f');
   if (f !== null && esFechaValida(f)) e = { ...e, fecha: f };
   const c = p.get('c');
@@ -143,7 +149,7 @@ export function deHash(hash: string, base: Estado): Estado {
   if (quien !== null && esNotificador(quien)) e = { ...e, notificador: quien };
   if (resp !== null && esResponsable(resp)) e = { ...e, responsable: resp };
   if (dias !== null && dias.length <= 2000) e = { ...e, diasResponsable: dias };
-  if (aut.declaracionPago) e = { ...e, declaracionPago: p.get('dp') === '1', pagoBancos: p.get('dp') === '1' && p.get('pb') === '1' };
+  if (autoridad(e.autoridad).declaracionPago) e = { ...e, declaracionPago: p.get('dp') === '1', pagoBancos: p.get('dp') === '1' && p.get('pb') === '1' };
   return e;
 }
 

@@ -73,7 +73,7 @@ Demanda de nulidad ante el TFJA (30 días, LFPCA art. 13, fr. I, inciso a) contr
 | Paso | Fecha | Fundamento |
 |---|---|---|
 | Notificación | viernes 27 de marzo de 2026 | Fecha en que se hizo la notificación |
-| Surte efectos | lunes 30 de marzo de 2026 | LFPCA, art. 70: las notificaciones surten sus efectos el día hábil siguiente a aquel en que fueren hechas |
+| Surte efectos | lunes 30 de marzo de 2026 | LFPCA, art. 70: las notificaciones surten sus efectos el día hábil siguiente a aquel en que fueren hechas. Día hábil según: lunes a viernes, porque no se indicó una autoridad con calendario en la app |
 | Primer día del plazo | martes 31 de marzo de 2026 | LFPCA, art. 74, fr. I: los plazos empiezan a correr a partir del día siguiente a aquel en que surte efectos la notificación |
 | **Vencimiento** | **martes 19 de mayo de 2026** | LFPCA, art. 74, fr. II: si están fijados en días, se computan solo los hábiles, es decir, aquellos en que abren al público las Salas |
 

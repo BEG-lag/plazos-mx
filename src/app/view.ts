@@ -7,7 +7,7 @@ import { AVISO, UNIDADES, estadoFila, plazoTexto } from '../core/resumen.ts';
 import type { Fuente, Unidad } from '../core/tipos.ts';
 import { h, replaceChildren } from './dom.ts';
 import { NOTIFICADORES, type Notificador, RESPONSABLES, type Responsable } from '../core/responsable.ts';
-import { usaNotificador, type Estado } from './estado.ts';
+import { surtimientosDe, usaNotificador, type Estado } from './estado.ts';
 
 export const REPO_URL = 'https://github.com/BEG-lag/plazos-mx';
 
@@ -125,7 +125,7 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
   const notSel = h(
     'select',
     { id: 'f-notificacion', 'aria-describedby': 'f-notificacion-ayuda', onchange: (ev: Event) => hd.onChange({ notificacion: (ev.target as HTMLSelectElement).value }) },
-    ...aut.surtimientos.filter((s) => s.id !== 'tfja-boletin' || actoActual?.mismoDia === undefined).map((s) => h('option', { value: s.id, selected: s.id === e.notificacion }, s.nombre)),
+    ...surtimientosDe(e).map((s) => h('option', { value: s.id, selected: s.id === e.notificacion }, s.nombre)),
   );
   const fecha = h('input', {
     id: 'f-fecha',
@@ -180,7 +180,7 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
           { id: 'f-notificador', 'aria-describedby': 'f-notificador-ayuda', onchange: (ev: Event) => hd.onChange({ notificador: (ev.target as HTMLSelectElement).value as Notificador }) },
           ...(Object.keys(NOTIFICADORES) as Notificador[]).map((x) => h('option', { value: x, selected: x === e.notificador }, NOTIFICADORES[x])),
         ),
-        ['La notificación surte efectos el siguiente día hábil de esa autoridad, no del tribunal donde demandas. Si no está en la lista, se toma el siguiente día de lunes a viernes, que es lo prudente.'],
+        ['La notificación surte efectos el siguiente día hábil de esa autoridad, no del tribunal donde demandas. Si fue el INFONAVIT, el IMSS, la CONAGUA, Aduanas o una autoridad local, elige "Otra": no tienen el calendario del SAT. En ese caso se toma el siguiente día de lunes a viernes, que es lo prudente.'],
       )
     : null;
   const responsable =
