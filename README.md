@@ -55,7 +55,8 @@ Terms can be in working days, calendar days, months or years. For the SAT there 
 
 - **Safe deadline.** A day whose non-working status is not confirmed by an official source is marked "to verify" and is **not** skipped. The app shows separately where the deadline would move if it is confirmed, so the main date is always the earliest one.
 - **Single-venue days.** Suspensions that apply only to one regional chamber, judicial circuit, IMPI office, the online-trial system, or a court's staggered vacation only count if you tick them. The app warns you when one falls inside your term.
-- **Direct amparo.** The working days are those of the responsible authority, not of the circuit court: you say which one it is and when it was closed. Without that, the date shown is the earliest one.
+- **Direct amparo.** The working days are those of the responsible authority, not of the circuit court: you say which one it is and when it was closed. Without that, every day not excluded by Amparo Law art. 19 is counted, and the app says so.
+- **Who served the notice.** For initial claims, the notice takes effect on the next working day of the authority that served it, not of the court. If you do not say who it was, the next weekday is used.
 - **Years without a calendar.** When the term runs into a year whose calendar is not yet published, only statutory days are skipped and a **[BRECHA DE DATO]** is shown.
 - **Stricter reading.** Where the law allows a reading that would bring the deadline forward (the Amparo Law's "next day", the tax mailbox days, when month terms start), the app computes it and shows it next to the result.
 - **Full breakdown.** Every day from notice to deadline, with its role (takes effect, day 7, skipped, due) and its source.

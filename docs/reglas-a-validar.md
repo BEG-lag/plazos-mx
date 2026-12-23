@@ -24,7 +24,7 @@ ley"), para que el usuario decida si presenta antes.
 | G7 | Notificación hecha en día inhábil | 🟢 VERDE |
 | A1 | Amparo, lista o personal: surte el día hábil siguiente | 🟡 AMARILLO |
 | A2 | Amparo, electrónica en día inhábil | 🟢 VERDE (criterio del Pleno) |
-| A3 | Demanda de amparo: surtimiento conforme a la ley del acto (art. 18) | 🟢 VERDE (ajustada) |
+| A3 | Demanda de amparo: surtimiento conforme a la ley del acto (art. 18) | 🟡 AMARILLO (ajustada; calendario del surtimiento por validar) |
 | A4 | Circulares 3, 7 y 8/2026 del OAJ | 🟡 AMARILLO |
 | A5 | Lunes del art. 74 LFT en el PJF | 🟢 VERDE |
 | A6 | 5 de febrero y 20 de noviembre, inhábiles en amparo | 🟢 VERDE |
@@ -37,7 +37,7 @@ ley"), para que el usuario decida si presenta antes.
 | A13 | Amparo, electrónica sin consultar a tiempo | 🟡 AMARILLO (solo se avisa) |
 | T1 | TFJA: surte el día hábil siguiente | 🟢 VERDE |
 | T6 | TFJA: Boletín Jurisdiccional, segundo día hábil | 🟡 AMARILLO (transitorio por validar) |
-| T7 | TFJA: demanda contra actos que surten el mismo día | 🟢 VERDE (ajustada) |
+| T7 | TFJA: demanda; surtimiento conforme a la ley del acto | 🟡 AMARILLO (ajustada; calendario del surtimiento por validar) |
 | T2 | TFJA: 1 de enero de 2026 | 🟢 VERDE |
 | T3 | TFJA: 2027 | 🔴 ROJO (sin calendario) |
 | T4 | TFJA: Acuerdo SS/11/2026 no suspende plazos | 🟢 VERDE |
@@ -110,11 +110,14 @@ quejosas y terceras interesadas ([boletín de mayo de 2026](https://www.scjn.gob
 Una versión anterior de este documento decía, por error, que ese criterio era sobre el buzón del SAT.
 [BRECHA DE DATO] Falta el registro digital de la tesis.
 
-**A3. Ley del acto. 🟢 Ajustada.** El art. 18 LA manda que el plazo de la demanda corra desde que
+**A3. Ley del acto. 🟡 Ajustada; un punto por validar.** El art. 18 LA manda que el plazo de la demanda corra desde que
 surte efectos la notificación "conforme a la ley del acto". **Ajuste aplicado:** dos opciones nuevas
 de notificación para la demanda, "conforme a la ley del acto, surte el día hábil siguiente" (CFF art.
-135, LFPCA art. 70) y "surte el mismo día" (LFPA art. 38). El conteo sigue siendo en días hábiles del
-órgano de amparo (LA arts. 19 y 22).
+135, LFPCA art. 70) y "surte el mismo día" (LFPA art. 38). El "día hábil siguiente"
+es el de la autoridad que notificó, porque el surtimiento se rige por su ley; el usuario la indica y,
+si no la sabe, se toma el siguiente día de lunes a viernes. El conteo posterior es en días hábiles del
+órgano de amparo en el indirecto (LA arts. 19 y 22); en el directo, ver A12. [SUPUESTO] No se localizó
+tesis que resuelva expresamente con qué calendario se cuenta el surtimiento; se lee del texto del art. 18.
 
 **A4. Circulares 3, 7 y 8/2026 del OAJ. 🟡 Fuente oficial indirecta.** Las circulares no se publican
 en el DOF, en el Semanario ni en el Sistema de Consulta de la Normativa del OAJ (revisados el 14 de
@@ -159,7 +162,8 @@ autoridad responsable (LA art. 176). El Pleno resolvió en la contradicción de 
 del 16-08-2021, cuya acta cita la 2a./J. 36/2018) que se descuentan los días del art. 19 y aquellos en
 que la responsable suspendió labores, y que los que solo suspendió el tribunal colegiado sí se
 computan. **Ajuste aplicado:** el amparo directo tiene su propia entrada; el usuario indica la
-responsable y sus días. Sin ese dato, la app da la fecha más temprana y muestra aparte la que
+responsable y sus días. Sin ese dato, la app cuenta todos los días que no
+excluye el art. 19 y muestra aparte la que
 resultaría si la responsable también suspendió los días del PJF. [BRECHA DE DATO] Registro digital de
 la tesis.
 
@@ -176,7 +180,7 @@ antes, el tercero). El transitorio Tercero difiere 240 días naturales, hacia el
 surtimiento. **Ajuste aplicado:** opción propia con el segundo día, la lectura más estricta (art. 70,
 día hábil siguiente) y, hasta esa fecha, la del tercer día.
 
-**T7. Demandas. 🟢 Ajustada.** El art. 13, fr. I, inciso a) LFPCA remite a la ley del acto. Si se rige
+**T7. Demandas. 🟡 Ajustada; el surtimiento usa el calendario de quien notificó (ver A3).** El art. 13, fr. I, inciso a) LFPCA remite a la ley del acto. Si se rige
 por la LFPA, la notificación personal surte el mismo día (art. 38). **Ajuste aplicado:** opción nueva,
 y aviso con la fecha anterior cuando se usa el día hábil siguiente.
 

@@ -22,6 +22,42 @@ export function esResponsable(x: string): x is Responsable {
   return x in RESPONSABLES;
 }
 
+/**
+ * Quién notificó el acto que se impugna en una demanda. El surtimiento se rige por la ley del acto
+ * (LFPCA art. 13, fr. I, a; LA art. 18), así que su "día hábil siguiente" es el de esa autoridad, no
+ * el del tribunal donde se demanda. Si no se sabe, se toma el siguiente día de lunes a viernes, que
+ * nunca atrasa el vencimiento.
+ */
+export type Notificador = 'otra' | 'sat' | 'tfja' | 'impi';
+
+export const NOTIFICADORES: Record<Notificador, string> = {
+  otra: 'Otra autoridad (o no sé)',
+  sat: 'SAT u otra autoridad fiscal federal',
+  tfja: 'Tribunal Federal de Justicia Administrativa',
+  impi: 'IMPI',
+};
+
+export function esNotificador(x: string): x is Notificador {
+  return x in NOTIFICADORES;
+}
+
+/** Calendario con el que se cuenta el surtimiento en las demandas. */
+export function diasNotificador(quien: Notificador | 'pjf', propios: readonly ISO[], calendarios: readonly Calendario[]): Dias {
+  const agenda = new Agenda(quien === 'otra' ? 'pjf' : quien, calendarios);
+  const suyos = new Set(propios);
+  return {
+    clasificar(f, op) {
+      const c = agenda.clasificar(f, { ...op, ambitos: [] });
+      const motivos = quien === 'otra' ? c.motivos.filter((m) => m.tipo === 'fin_de_semana') : [...c.motivos];
+      const ignorados = quien === 'otra' ? [] : c.ignorados.filter((g) => g.razon === 'por_verificar');
+      if (suyos.has(f) && !esFinDeSemana(f)) motivos.push({ motivo: 'La autoridad responsable suspendió labores', tipo: 'declarado', fuente: PROPIO, estatus: 'confirmado' });
+      return { habil: motivos.length === 0, motivos, ignorados };
+    },
+    brechas: (y) => (quien === 'otra' ? [] : agenda.brechas(y)),
+    ambitos: () => [],
+  };
+}
+
 /** Un calendario ya resuelto para un cómputo. */
 export interface Dias {
   clasificar: (f: ISO, op: OpcionesDia) => Clasificacion;
@@ -68,7 +104,7 @@ export function diasPara(autoridad: AutoridadId, idActo: string | undefined, res
       if (deResponsable) return deResponsable.brechas(anio);
       return suyos.size > 0
         ? []
-        : ['[BRECHA DE DATO] No capturaste los días en que la autoridad responsable suspendió labores (vacaciones, días de asueto). Sin ellos la fecha puede ser anterior a la real, nunca posterior.'];
+        : ['[BRECHA DE DATO] No capturaste los días en que la autoridad responsable suspendió labores (vacaciones, días de asueto). Sin ellos se cuentan todos los días que no excluye el art. 19 de la Ley de Amparo, así que la fecha real puede ser posterior a esta.'];
     },
     ambitos: () => deResponsable?.ambitos() ?? [],
   };

@@ -211,7 +211,7 @@ export const AUTORIDADES: Record<AutoridadId, Autoridad> = {
         nombre: 'Por Boletín Jurisdiccional',
         fecha: 'Fecha de publicación en el Boletín Jurisdiccional',
         regla: 'segundo-habil-siguiente',
-        fundamento: 'LFPCA, art. 65 (reforma DOF 09-06-2026): surte efectos al segundo día hábil siguiente a la publicación en el Boletín Jurisdiccional',
+        fundamento: 'LFPCA, art. 65 (reforma DOF 09-06-2026): surte efectos al segundo día hábil siguiente a la publicación en el Boletín Jurisdiccional (antes de esa reforma, al tercero)',
         nota: '[SUPUESTO] Se usa el segundo día hábil. El texto anterior decía el tercero y el transitorio Tercero de la reforma difiere 240 días naturales (hacia el 4 de febrero de 2027) los plazos máximos del art. 65; no es claro si eso incluye el surtimiento.',
       },
       {

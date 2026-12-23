@@ -14,6 +14,7 @@ function porActo(id: string, fecha: string, extra: Partial<Entrada> = {}) {
   return calcular({ autoridad: a.autoridad, acto: id, notificacion: a.notificacion, fecha, cantidad: a.cantidad, unidad: a.unidad, ...extra }, CALENDARIOS);
 }
 const base = estadoInicial('2026-10-19');
+const conActoTfja = () => aplicar(conAutoridad(base, 'tfja'), { acto: 'tfja-demanda' });
 const motor = (e: Estado) => {
   const x = aEntrada(e);
   if ('error' in x) throw new Error(x.error);
@@ -36,7 +37,7 @@ describe('TFJA: plazos de cinco días', () => {
 describe('demanda contra un acto regido por la LFPA (art. 38: surte el mismo día)', () => {
   it.each([
     ['2026-10-19', '2026-12-03', '2026-12-02', '2 de diciembre'],
-    ['2026-12-14', '2027-02-15', '2027-02-12', '12 de febrero'],
+    ['2026-12-10', '2027-02-12', '2027-02-11', '11 de febrero'],
   ])('notificación %s', (fecha, siguiente, mismo, texto) => {
     for (const id of ['tfja-demanda', 'tfja-demanda-sumaria']) {
       const r = porActo(id, fecha);
@@ -95,11 +96,64 @@ describe('amparo directo: días de la autoridad responsable (LA arts. 19 y 176; 
   });
 });
 
+describe('demandas: surten con el calendario de quien notificó (LFPCA art. 13-I-a; LA art. 18)', () => {
+  it.each([
+    ['tfja-demanda', '2026-12-14', 'sat', '2026-12-15', '2027-02-12'],
+    ['tfja-demanda', '2026-07-14', 'sat', '2026-07-15', '2026-09-17'],
+    ['amparo-demanda', '2026-11-19', 'sat', '2026-11-20', '2026-12-11'],
+  ] as const)('%s, %s, notificó %s', (id, fecha, notificador, surte, vence) => {
+    for (const quien of [notificador, undefined]) {
+      const r = porActo(id, fecha, quien ? { notificador: quien } : {});
+      expect(r.surte).toBe(surte);
+      expect(r.vencimiento).toBe(vence);
+    }
+  });
+  it('sin saber quién notificó, avisa que el día depende de esa autoridad', () => {
+    expect(porActo('tfja-demanda', '2026-12-14').advertencias.join(' ')).toMatch(/Indica quién te notificó/);
+    expect(porActo('tfja-demanda', '2026-12-14', { notificador: 'sat' }).advertencias.join(' ')).not.toMatch(/Indica quién te notificó/);
+  });
+  it('amparo directo: surte con los días de la responsable, y avisa del Boletín', () => {
+    const t = porActo('amparo-directo', '2026-11-19', { responsable: 'tfja' });
+    expect([t.surte, t.vencimiento]).toEqual(['2026-11-20', '2026-12-11']);
+    expect(t.advertencias.join(' ')).toContain('4 de enero de 2027');
+    const o = porActo('amparo-directo', '2026-10-09');
+    expect([o.surte, o.vencimiento]).toEqual(['2026-10-12', '2026-11-02']);
+    expect(porActo('amparo-directo', '2026-10-09', { diasResponsable: ['2026-10-12'] }).surte).toBe('2026-10-13');
+  });
+  it('ningún notificador atrasa la fecha que se da cuando no se sabe quién fue', () => {
+    for (const id of ['tfja-demanda', 'tfja-demanda-sumaria', 'amparo-demanda']) {
+      for (let d = Date.UTC(2026, 0, 5); d < Date.UTC(2026, 11, 20); d += 86400000 * 3) {
+        const f = new Date(d).toISOString().slice(0, 10);
+        const sin = porActo(id, f).vencimiento;
+        for (const q of ['sat', 'tfja', 'impi'] as const) expect(sin <= porActo(id, f, { notificador: q }).vencimiento, `${id} ${f} ${q}`).toBe(true);
+      }
+    }
+  });
+  it('viaja en el enlace y no se hereda', () => {
+    const e = aplicar(conActoTfja(), { notificador: 'sat' });
+    expect(deHash(aHash(e), base)).toEqual(e);
+    expect(deHash(aHash(conActoTfja()), e).notificador).toBe('otra');
+  });
+  it('cambiar el número no pierde el acto ni sus reglas', () => {
+    let e = aplicar(aplicar(base, { acto: 'amparo-directo' }), { cantidad: '16' });
+    expect(e.acto).toBe('amparo-directo');
+    expect(motor(e).advertencias.join(' ')).toMatch(/Cambiaste el plazo: la ley fija 15/);
+    e = aplicar(e, { cantidad: '15' });
+    expect(motor(e).vencimiento).toBe('2026-11-10');
+  });
+  it('indirecto avisa si el caso era directo', () => {
+    expect(porActo('amparo-demanda', '2026-10-19').advertencias.join(' ')).toMatch(/amparo es directo.*10 de noviembre/);
+  });
+  it('Boletín del TFJA: antes de la reforma de junio de 2026, tercer día', () => {
+    expect(porActo('tfja-alegatos', '2026-03-02', { notificacion: 'tfja-boletin' }).surte).toBe('2026-03-05');
+  });
+});
+
 describe('avisos que faltaban', () => {
   it('amparo electrónico consultado tarde (LA art. 30, fr. II)', () => {
     const r = porActo('amparo-queja-suspension', '2026-10-19', { notificacion: 'amparo-electronica' });
     expect(r.advertencias.join(' ')).toMatch(/dos días para consultar.*24 horas/);
-    expect(resumen(r)).toMatch(/Revisa: Si no consultaste a tiempo/);
+    expect(resumen(r)).toMatch(/Atención: Si no consultaste a tiempo/);
     expect(generarIcs(r, { ahora: new Date() }).replace(/\r\n /g, '')).toContain('Si no consultaste a tiempo');
   });
   it('TFJA por Boletín (LFPCA art. 65): segundo día hábil, con las otras lecturas', () => {

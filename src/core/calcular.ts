@@ -2,7 +2,7 @@ import { acto } from './actos.ts';
 import { autoridad, type ReglaSurtimiento, type Surtimiento } from './autoridades.ts';
 import type { Motivo, OpcionesDia } from './calendario.ts';
 import { diaSemana, diferenciaDias, esFechaValida, formatoLargo, partes, sumarDias, sumarMeses } from './fechas.ts';
-import { diasPara, type Responsable } from './responsable.ts';
+import { diasNotificador, diasPara, type Dias, type Notificador, type Responsable } from './responsable.ts';
 import type { AutoridadId, Calendario, Fuente, ISO, Unidad } from './tipos.ts';
 
 export interface Entrada {
@@ -20,6 +20,8 @@ export interface Entrada {
   declaracionPago?: boolean;
   /** SAT: pago ante instituciones de crédito; si vence en viernes se prorroga al hábil siguiente. Solo aplica con `declaracionPago`. */
   pagoBancos?: boolean;
+  /** Demandas: quién notificó el acto; de su calendario sale el día en que surte efectos. Por omisión, 'otra'. */
+  notificador?: Notificador;
   /** Amparo directo: qué autoridad es la responsable. Por omisión, 'otra'. */
   responsable?: Responsable;
   /** Amparo directo: días en que la responsable suspendió labores, capturados por el usuario. */
@@ -70,6 +72,8 @@ export interface Resultado {
 
 /** Reforma DOF 09-06-2026 más 240 días naturales (transitorio Tercero) [ESTIMADO]. */
 const BOLETIN_2027: ISO = '2027-02-04';
+/** Antes de la reforma publicada el 09-06-2026, el art. 65 decía tercer día hábil. */
+const BOLETIN_REFORMA: ISO = '2026-06-10';
 
 export class ErrorEntrada extends Error {}
 
@@ -120,7 +124,7 @@ interface Estricta {
   boletin?: number;
 }
 
-function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean, x: Estricta = {}): Computo {
+function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean, x: Estricta = {}, esSurte: (f: ISO) => boolean = es): Computo {
   const aut = autoridad(e.autoridad);
   let hecha = e.fecha;
   if (s.regla === 'buzon-no-abierto') {
@@ -142,15 +146,15 @@ function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean, x: Estric
       surte = hecha;
       break;
     case 'mismo-dia-o-habil-siguiente':
-      surte = habilODespues(hecha, es);
+      surte = habilODespues(hecha, esSurte);
       break;
     case 'habil-siguiente':
     case 'buzon-no-abierto':
-      surte = siguienteHabil(hecha, es);
+      surte = siguienteHabil(hecha, esSurte);
       break;
     case 'segundo-habil-siguiente':
       surte = hecha;
-      for (let i = 0; i < (x.boletin ?? 2); i++) surte = siguienteHabil(surte, es);
+      for (let i = 0; i < (x.boletin ?? (e.fecha < BOLETIN_REFORMA ? 3 : 2)); i++) surte = siguienteHabil(surte, esSurte);
       break;
   }
   const porDias = e.unidad === 'habiles';
@@ -200,13 +204,19 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   };
   const esSeguro = (f: ISO): boolean => agenda.clasificar(f, base).habil;
   const esAmpliado = (f: ISO): boolean => agenda.clasificar(f, { ...base, incluirPorVerificar: true }).habil;
+  // En las demandas el surtimiento se cuenta con el calendario de quien notificó, no con el del tribunal.
+  const demanda = elegido?.mismoDia !== undefined || s.id === 'amparo-ley-acto-habil';
+  const quien = elegido?.porResponsable === true ? (e.responsable ?? 'otra') : (e.notificador ?? 'otra');
+  const surtimiento: Dias = demanda ? diasNotificador(quien, elegido?.porResponsable === true ? (e.diasResponsable ?? []) : [], calendarios) : agenda;
+  const surteSeguro = (f: ISO): boolean => surtimiento.clasificar(f, base).habil;
+  const surteAmpliado = (f: ISO): boolean => surtimiento.clasificar(f, { ...base, incluirPorVerificar: true }).habil;
   const especial = elegido?.desdeSurtimiento === true && (e.unidad === 'meses' || e.unidad === 'anios');
   const xBase: Estricta = especial ? { mesesDesdeSurte: true } : {};
-  const c = computar(e, s, esSeguro, xBase);
-  const a = computar(e, s, esAmpliado, xBase);
+  const c = computar(e, s, esSeguro, xBase, surteSeguro);
+  const a = computar(e, s, esAmpliado, xBase, surteAmpliado);
   const estrictas: Resultado['estrictas'] = [];
   const probar = (regla: string, x: Estricta): void => {
-    const v = computar(e, s, esSeguro, { ...xBase, ...x }).vencimiento;
+    const v = computar(e, s, esSeguro, { ...xBase, ...x }, surteSeguro).vencimiento;
     if (v < c.vencimiento) estrictas.push({ regla, vencimiento: v });
   };
   if (s.id === 'amparo-personal-lista') probar('Si el "día siguiente" del art. 31, fr. II de la Ley de Amparo se toma como día natural, la notificación surtiría efectos aunque ese día sea inhábil.', { surteNatural: true });
@@ -223,15 +233,33 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
 
   const advertencias = [s.advertencia, elegido?.advertencia].filter((x): x is string => x !== undefined);
   if (elegido?.mismoDia !== undefined && s.id !== elegido.mismoDia.id) {
-    const v = computar(e, s, esSeguro, { ...xBase, regla: 'mismo-dia' }).vencimiento;
+    const v = computar(e, s, esSeguro, { ...xBase, regla: 'mismo-dia' }, surteSeguro).vencimiento;
     if (v < c.vencimiento) {
       advertencias.push(
         `Revisa la ley que rige el acto que impugnas. Si dice que la notificación surte efectos el mismo día, el plazo vence antes: el ${formatoLargo(v)}. Ejemplo: ${elegido.mismoDia.ejemplo}. En ese caso elige "surte el mismo día" en el tipo de notificación.`,
       );
     }
   }
-  if (s.regla === 'segundo-habil-siguiente' && e.fecha < BOLETIN_2027) {
-    const v = computar(e, s, esSeguro, { ...xBase, boletin: 3 }).vencimiento;
+  if (demanda && s.regla === 'habil-siguiente') {
+    if (quien === 'otra' && !esSeguro(c.surte)) {
+      advertencias.push(
+        `El ${formatoLargo(c.surte)} es inhábil para el tribunal, pero el surtimiento depende de si trabajó la autoridad que te notificó. Sin saberlo se cuenta como hábil, que es lo prudente. ${elegido?.porResponsable === true ? 'Si no trabajó, captura ese día.' : 'Indica quién te notificó para usar su calendario.'}`,
+      );
+    }
+    if (elegido?.porResponsable === true && e.responsable === 'tfja') {
+      const v = computar(e, s, esSeguro, { ...xBase, regla: 'segundo-habil-siguiente' }, surteSeguro).vencimiento;
+      advertencias.push(`Si la sentencia se notificó por Boletín Jurisdiccional y no en forma personal o por oficio, surte efectos al segundo día hábil (LFPCA art. 65) y vencería el ${formatoLargo(v)}.`);
+    }
+  }
+  if (elegido?.id === 'amparo-demanda') {
+    const v = calcular({ ...e, acto: 'amparo-directo', ambitos: [], responsable: e.notificador === 'tfja' ? 'tfja' : 'otra' }, calendarios).vencimiento;
+    if (v < c.vencimiento) advertencias.push(`Esta fecha es para amparo indirecto. Si impugnas una sentencia definitiva o una resolución que puso fin al juicio, el amparo es directo, se cuentan los días de la autoridad responsable y puede vencer antes: el ${formatoLargo(v)}. En ese caso elige "Demanda de amparo directo".`);
+  }
+  if (elegido && (elegido.cantidad !== e.cantidad || elegido.unidad !== e.unidad)) {
+    advertencias.push(`Cambiaste el plazo: la ley fija ${elegido.cantidad} ${elegido.unidad === 'meses' ? 'meses' : 'días hábiles'} para este acto (${elegido.fundamento}).`);
+  }
+  if (s.regla === 'segundo-habil-siguiente' && e.fecha >= BOLETIN_REFORMA && e.fecha < BOLETIN_2027) {
+    const v = computar(e, s, esSeguro, { ...xBase, boletin: 3 }, surteSeguro).vencimiento;
     advertencias.push(`Si el transitorio Tercero de la reforma del 09-06-2026 mantiene por ahora el texto anterior del art. 65 de la LFPCA (tercer día hábil), vencería el ${formatoLargo(v)}. Mientras no se aclare, usa la fecha de arriba, que es la más temprana.`);
   }
 
@@ -244,7 +272,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   const total = diferenciaDias(e.fecha, c.vencimiento);
   for (let i = 0; i <= total; i++) {
     const fecha = sumarDias(e.fecha, i);
-    const cl = agenda.clasificar(fecha, base);
+    const cl = (fecha <= c.surte ? surtimiento : agenda).clasificar(fecha, base);
     const roles: Rol[] = [];
     if (fecha === e.fecha) roles.push('notificacion');
     if (fecha === c.hecha && c.hecha !== e.fecha) roles.push('hecha');
@@ -314,7 +342,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
 
   const anios = new Set<number>();
   for (let y = partes(e.fecha).anio; y <= partes(a.vencimiento).anio; y++) anios.add(y);
-  const brechas = [...anios].flatMap((y) => agenda.brechas(y));
+  const brechas = [...[...anios].flatMap((y) => agenda.brechas(y)), ...(demanda ? surtimiento.brechas(partes(c.surte).anio) : [])];
 
   const r: Resultado = {
     entrada: e,
@@ -337,7 +365,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
     const dias: { fecha: ISO; motivo: string }[] = [];
     for (let i = 0; i <= diferenciaDias(e.fecha, a.vencimiento); i++) {
       const f = sumarDias(e.fecha, i);
-      for (const m of agenda.clasificar(f, base).ignorados) if (m.razon === 'por_verificar') dias.push({ fecha: f, motivo: m.motivo });
+      for (const m of (f <= c.surte ? surtimiento : agenda).clasificar(f, base).ignorados) if (m.razon === 'por_verificar') dias.push({ fecha: f, motivo: m.motivo });
     }
     r.ampliado = { vencimiento: a.vencimiento, dias };
   }

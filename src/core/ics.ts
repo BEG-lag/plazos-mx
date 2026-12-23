@@ -100,7 +100,7 @@ export function generarIcs(r: Resultado, op: OpcionesIcs): string {
   d.push(`${que} ante ${aut.nombre}: ${plazoTexto(e.cantidad, e.unidad)}${a ? ` (${a.fundamento})` : ''}.`);
   for (const p of r.pasos) d.push(`${p.titulo}: ${formatoLargo(p.fecha)}.`);
   for (const x of r.estrictas) d.push(`Lectura más estricta: ${formatoLargo(x.vencimiento)}. ${x.regla}`);
-  for (const x of r.advertencias) d.push(`Revisa: ${x}`);
+  for (const x of r.advertencias) d.push(`Atención: ${x}`);
   if (r.ampliado) d.push(`Si se confirman los días por verificar, vencería el ${formatoLargo(r.ampliado.vencimiento)}.`);
   for (const b of r.brechas) d.push(b);
   d.push(AVISO);

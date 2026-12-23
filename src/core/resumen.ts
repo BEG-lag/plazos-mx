@@ -55,7 +55,7 @@ export function resumen(r: Resultado, enlace?: string): string {
     );
   }
   for (const x of r.estrictas) l.push(`Lectura más estricta: vencería el ${formatoLargo(x.vencimiento)}. ${x.regla}`);
-  for (const x of r.advertencias) l.push(`Revisa: ${x}`);
+  for (const x of r.advertencias) l.push(`Atención: ${x}`);
   const descontados = r.filas.filter((f) => f.roles.includes('descontado') && f.motivos.some((m) => m.tipo !== 'fin_de_semana'));
   if (descontados.length > 0) {
     l.push('');

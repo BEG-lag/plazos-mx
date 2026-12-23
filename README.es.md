@@ -55,7 +55,8 @@ Los plazos pueden ser en días hábiles, días naturales, meses o años. Para el
 
 - **Vencimiento seguro.** Un día cuyo carácter inhábil no está confirmado con fuente oficial se marca "por verificar" y **no** se descuenta. La app muestra aparte la fecha a la que se movería el vencimiento si se confirma. Así la fecha principal es siempre la más temprana.
 - **Días de una sola sede.** Las suspensiones de una Sala Regional, un circuito, una oficina del IMPI, el sistema de Justicia en Línea o las vacaciones escalonadas de un juzgado solo cuentan si las marcas. Si hay alguna dentro de tu plazo, la app te avisa.
-- **Amparo directo.** Se cuentan los días de la autoridad responsable, no los del tribunal colegiado: indicas cuál es y en qué días suspendió labores. Sin ese dato, la fecha es la más temprana.
+- **Amparo directo.** Se cuentan los días de la autoridad responsable, no los del tribunal colegiado: indicas cuál es y en qué días suspendió labores. Sin ese dato se cuentan todos los días que no excluye el art. 19 de la Ley de Amparo, y la app lo advierte.
+- **Quién notificó.** En las demandas, la notificación surte efectos el siguiente día hábil de la autoridad que notificó, no del tribunal. Si no la indicas, se toma el siguiente día de lunes a viernes.
 - **Años sin calendario.** Si el plazo entra a un año cuyo calendario la autoridad aún no publica, se descuentan los días que fija la ley y aparece **[BRECHA DE DATO]**.
 - **Lectura más estricta.** Donde la ley admite una lectura que adelantaría el vencimiento (el "día siguiente" de la Ley de Amparo, los días del buzón tributario, el arranque de los plazos por meses), la app la calcula y la muestra junto al resultado.
 - **Desglose completo.** Cada día, de la notificación al vencimiento, con su papel (surte efectos, día 7, no cuenta, vence) y su fuente.

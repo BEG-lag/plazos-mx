@@ -2,7 +2,7 @@ import { acto, actosDe } from '../core/actos.ts';
 import { autoridad, esAutoridadId } from '../core/autoridades.ts';
 import type { Entrada } from '../core/calcular.ts';
 import { diferenciaDias, esFechaValida, sumarDias } from '../core/fechas.ts';
-import { esResponsable, type Responsable } from '../core/responsable.ts';
+import { esNotificador, esResponsable, type Notificador, type Responsable } from '../core/responsable.ts';
 import type { AutoridadId, ISO, Unidad } from '../core/tipos.ts';
 
 /** El formulario completo, serializable en el hash de la URL (que el navegador nunca envía al servidor). */
@@ -17,6 +17,8 @@ export interface Estado {
   ambitos: string[];
   declaracionPago: boolean;
   pagoBancos: boolean;
+  /** Demandas: quién notificó el acto que se impugna. */
+  notificador: Notificador;
   /** Amparo directo: quién es la autoridad responsable. */
   responsable: Responsable;
   /** Amparo directo: días en que la responsable suspendió labores, como los escribió el usuario. */
@@ -24,6 +26,13 @@ export interface Estado {
 }
 
 const UNIDADES: Unidad[] = ['habiles', 'naturales', 'meses', 'anios'];
+
+/** Las demandas que surten al día hábil siguiente necesitan saber quién notificó; en amparo directo es la responsable. */
+export function usaNotificador(e: Pick<Estado, 'acto' | 'notificacion'>): boolean {
+  const a = acto(e.acto);
+  if (a?.porResponsable === true) return false;
+  return e.notificacion === 'amparo-ley-acto-habil' || (a?.mismoDia !== undefined && e.notificacion !== a.mismoDia.id);
+}
 
 /** Aplica un acto del catálogo: su plazo, su notificación habitual y, en el SAT, si es plazo de pago. */
 export function conActo(e: Estado, id: string): Estado {
@@ -52,6 +61,7 @@ export function conAutoridad(e: Estado, id: AutoridadId): Estado {
     ambitos: [],
     declaracionPago: false,
     pagoBancos: false,
+    notificador: 'otra',
     responsable: 'otra',
     diasResponsable: '',
   };
@@ -67,7 +77,8 @@ export function aplicar(e: Estado, cambio: Partial<Estado>): Estado {
   if (!n.declaracionPago) n.pagoBancos = false;
   if (cambio.responsable !== undefined && cambio.responsable !== e.responsable) n.ambitos = [];
   const a = acto(n.acto);
-  if (a && (n.cantidad !== String(a.cantidad) || n.unidad !== a.unidad)) n.acto = '';
+  // Las demandas conservan su acto aunque cambie el número: de él depende con qué calendario se cuentan.
+  if (a && a.mismoDia === undefined && (n.cantidad !== String(a.cantidad) || n.unidad !== a.unidad)) n.acto = '';
   return n;
 }
 
@@ -82,6 +93,7 @@ export function estadoInicial(hoy: ISO): Estado {
     ambitos: [],
     declaracionPago: false,
     pagoBancos: false,
+    notificador: 'otra',
     responsable: 'otra',
     diasResponsable: '',
   };
@@ -99,6 +111,7 @@ export function aHash(e: Estado): string {
   for (const amb of e.ambitos) p.append('s', amb);
   if (e.declaracionPago) p.set('dp', '1');
   if (e.pagoBancos) p.set('pb', '1');
+  if (e.notificador !== 'otra') p.set('q', e.notificador);
   if (e.responsable !== 'otra') p.set('r', e.responsable);
   if (e.diasResponsable.trim() !== '') p.set('d', e.diasResponsable.trim());
   return `#${p.toString()}`;
@@ -113,7 +126,7 @@ export function deHash(hash: string, base: Estado): Estado {
   const ac = p.get('p');
   e = ac !== null ? conActo(e, ac) : { ...e, acto: a !== null && esAutoridadId(a) ? '' : e.acto };
   const n = p.get('n');
-  if (n !== null && aut.surtimientos.some((s) => s.id === n)) e = { ...e, notificacion: n };
+  if (n !== null && aut.surtimientos.some((s) => s.id === n) && !(n === 'tfja-boletin' && acto(e.acto)?.mismoDia !== undefined)) e = { ...e, notificacion: n };
   const f = p.get('f');
   if (f !== null && esFechaValida(f)) e = { ...e, fecha: f };
   const c = p.get('c');
@@ -125,7 +138,9 @@ export function deHash(hash: string, base: Estado): Estado {
   if (s.length > 0 || completo) e = { ...e, ambitos: [...new Set(s)] };
   const resp = p.get('r');
   const dias = p.get('d');
-  if (completo) e = { ...e, responsable: 'otra', diasResponsable: '' };
+  const quien = p.get('q');
+  if (completo) e = { ...e, notificador: 'otra', responsable: 'otra', diasResponsable: '' };
+  if (quien !== null && esNotificador(quien)) e = { ...e, notificador: quien };
   if (resp !== null && esResponsable(resp)) e = { ...e, responsable: resp };
   if (dias !== null && dias.length <= 2000) e = { ...e, diasResponsable: dias };
   if (aut.declaracionPago) e = { ...e, declaracionPago: p.get('dp') === '1', pagoBancos: p.get('dp') === '1' && p.get('pb') === '1' };
@@ -170,6 +185,7 @@ export function aEntrada(e: Estado): Entrada | { error: string } {
     entrada.declaracionPago = e.declaracionPago;
     entrada.pagoBancos = e.pagoBancos;
   }
+  if (usaNotificador(e)) entrada.notificador = e.notificador;
   if (acto(e.acto)?.porResponsable === true) {
     const dias = leerDias(e.diasResponsable);
     if ('error' in dias) return dias;

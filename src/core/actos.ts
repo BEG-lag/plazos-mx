@@ -294,6 +294,7 @@ export const ACTOS: Acto[] = [
     notificacion: 'impi-gaceta',
     fundamento: 'LFPPI, art. 225 (dos meses); el art. 226 da dos meses adicionales con pago de tarifa',
     url: LFPPI,
+    nota: 'Si tu trámite es electrónico, revisa si te notificaron por el tablero del IMPI: surte efectos el mismo día en que lo consultas y el plazo vence antes (Reglamento de la LFPPI, arts. 24 y 26). Elige "Electrónica".',
   },
   {
     id: 'impi-alegatos',
