@@ -204,16 +204,17 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
           ),
         )
       : null;
+  const delPjf = e.autoridad === 'pjf' && !(actoActual?.porResponsable === true && e.responsable === 'tfja');
   const amb =
     ambitos.length > 0
       ? h(
           'fieldset',
           { class: 'checks ambitos' },
-          h('legend', {}, e.autoridad === 'pjf' ? 'Días propios de tu órgano' : 'Días propios de tu sede o sala'),
+          h('legend', {}, delPjf ? 'Días propios de tu órgano' : 'Días propios de tu sede o sala'),
           h(
             'p',
             { class: 'help' },
-            e.autoridad === 'pjf'
+            delPjf
               ? 'Las vacaciones de cada juzgado son escalonadas y algunas suspensiones son solo para un circuito. Marca solo lo que aplica a tu órgano; si no lo sabes, consúltalo en el calendario de vacaciones del OAJ.'
               : 'Algunas suspensiones son solo para ciertas salas, oficinas o sistemas. Marca solo las que aplican a tu asunto.',
           ),
