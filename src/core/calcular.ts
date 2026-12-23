@@ -1,7 +1,8 @@
 import { acto } from './actos.ts';
-import { autoridad, type Surtimiento } from './autoridades.ts';
-import { Agenda, type Motivo, type OpcionesDia } from './calendario.ts';
-import { diaSemana, diferenciaDias, esFechaValida, partes, sumarDias, sumarMeses } from './fechas.ts';
+import { autoridad, type ReglaSurtimiento, type Surtimiento } from './autoridades.ts';
+import type { Motivo, OpcionesDia } from './calendario.ts';
+import { diaSemana, diferenciaDias, esFechaValida, formatoLargo, partes, sumarDias, sumarMeses } from './fechas.ts';
+import { diasPara, type Responsable } from './responsable.ts';
 import type { AutoridadId, Calendario, Fuente, ISO, Unidad } from './tipos.ts';
 
 export interface Entrada {
@@ -17,8 +18,12 @@ export interface Entrada {
   acto?: string;
   /** SAT: plazo para presentar declaraciones o pagar contribuciones. */
   declaracionPago?: boolean;
-  /** SAT: pago ante instituciones de crédito; si vence en viernes se prorroga al hábil siguiente. */
+  /** SAT: pago ante instituciones de crédito; si vence en viernes se prorroga al hábil siguiente. Solo aplica con `declaracionPago`. */
   pagoBancos?: boolean;
+  /** Amparo directo: qué autoridad es la responsable. Por omisión, 'otra'. */
+  responsable?: Responsable;
+  /** Amparo directo: días en que la responsable suspendió labores, capturados por el usuario. */
+  diasResponsable?: ISO[];
 }
 
 export type Rol = 'notificacion' | 'hecha' | 'surte' | 'computado' | 'descontado' | 'natural' | 'vencimiento' | 'prorroga';
@@ -57,9 +62,14 @@ export interface Resultado {
   supuestos: string[];
   /** Lecturas más estrictas de una regla dudosa que darían un vencimiento anterior. */
   estrictas: { regla: string; vencimiento: ISO }[];
+  /** Riesgos de la opción elegida que el usuario debe revisar antes de confiar en la fecha. */
+  advertencias: string[];
   fuentes: Fuente[];
   descontados: number;
 }
+
+/** Reforma DOF 09-06-2026 más 240 días naturales (transitorio Tercero) [ESTIMADO]. */
+const BOLETIN_2027: ISO = '2027-02-04';
 
 export class ErrorEntrada extends Error {}
 
@@ -71,6 +81,7 @@ export function validar(e: Entrada): void {
   if (e.cantidad > LIMITES[e.unidad]) throw new ErrorEntrada(`El plazo máximo en esta unidad es ${LIMITES[e.unidad]}.`);
   if (!autoridad(e.autoridad).surtimientos.some((s) => s.id === e.notificacion)) throw new ErrorEntrada('Tipo de notificación desconocido para esta autoridad.');
   if (e.acto !== undefined && acto(e.acto)?.autoridad !== e.autoridad) throw new ErrorEntrada('El acto no corresponde a esta autoridad.');
+  if (e.diasResponsable?.some((f) => !esFechaValida(f)) === true) throw new ErrorEntrada('Hay una fecha no válida en los días de la autoridad responsable.');
 }
 
 interface Computo {
@@ -103,6 +114,10 @@ interface Estricta {
   mesesDesdeSurte?: boolean;
   /** Los días del buzón tributario como días naturales. */
   buzonNatural?: boolean;
+  /** Surtimiento que sustituye al de la opción elegida. */
+  regla?: ReglaSurtimiento;
+  /** Días hábiles después de la publicación, para el Boletín del TFJA. */
+  boletin?: number;
 }
 
 function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean, x: Estricta = {}): Computo {
@@ -119,7 +134,7 @@ function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean, x: Estric
     hecha = f;
   }
   let surte: ISO;
-  switch (x.surteNatural === true ? 'natural' : s.regla) {
+  switch (x.surteNatural === true ? 'natural' : (x.regla ?? s.regla)) {
     case 'natural':
       surte = sumarDias(hecha, 1);
       break;
@@ -132,6 +147,10 @@ function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean, x: Estric
     case 'habil-siguiente':
     case 'buzon-no-abierto':
       surte = siguienteHabil(hecha, es);
+      break;
+    case 'segundo-habil-siguiente':
+      surte = hecha;
+      for (let i = 0; i < (x.boletin ?? 2); i++) surte = siguienteHabil(surte, es);
       break;
   }
   const porDias = e.unidad === 'habiles';
@@ -159,7 +178,7 @@ function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean, x: Estric
     c.sinProrroga = vencimiento;
     c.vencimiento = siguienteHabil(vencimiento, es);
   }
-  if (e.autoridad === 'sat' && e.pagoBancos === true && diaSemana(c.vencimiento) === 5) {
+  if (e.autoridad === 'sat' && e.declaracionPago === true && e.pagoBancos === true && diaSemana(c.vencimiento) === 5) {
     c.sinProrroga ??= c.vencimiento;
     c.vencimiento = siguienteHabil(c.vencimiento, es);
     c.bancos = true;
@@ -172,7 +191,8 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   const aut = autoridad(e.autoridad);
   const s = aut.surtimientos.find((x) => x.id === e.notificacion);
   if (!s) throw new ErrorEntrada('Tipo de notificación desconocido para esta autoridad.');
-  const agenda = new Agenda(e.autoridad, calendarios);
+  const elegido = e.acto !== undefined ? acto(e.acto) : undefined;
+  const agenda = diasPara(e.autoridad, e.acto, e.responsable ?? 'otra', e.diasResponsable ?? [], calendarios);
   const base: OpcionesDia = {
     ambitos: e.ambitos ?? [],
     incluirPorVerificar: false,
@@ -180,7 +200,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   };
   const esSeguro = (f: ISO): boolean => agenda.clasificar(f, base).habil;
   const esAmpliado = (f: ISO): boolean => agenda.clasificar(f, { ...base, incluirPorVerificar: true }).habil;
-  const especial = e.acto !== undefined && acto(e.acto)?.desdeSurtimiento === true && (e.unidad === 'meses' || e.unidad === 'anios');
+  const especial = elegido?.desdeSurtimiento === true && (e.unidad === 'meses' || e.unidad === 'anios');
   const xBase: Estricta = especial ? { mesesDesdeSurte: true } : {};
   const c = computar(e, s, esSeguro, xBase);
   const a = computar(e, s, esAmpliado, xBase);
@@ -191,6 +211,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   };
   if (s.id === 'amparo-personal-lista') probar('Si el "día siguiente" del art. 31, fr. II de la Ley de Amparo se toma como día natural, la notificación surtiría efectos aunque ese día sea inhábil.', { surteNatural: true });
   if (s.regla === 'buzon-no-abierto') probar('Si los tres días para abrir el buzón tributario y el "cuarto día" (CFF art. 134, fr. I) se cuentan como días naturales.', { buzonNatural: true });
+  if (s.regla === 'segundo-habil-siguiente') probar('Si se aplica la regla general del art. 70 de la LFPCA (día hábil siguiente) y no la especial del Boletín (art. 65).', { boletin: 1 });
   if (e.unidad === 'meses' || e.unidad === 'anios') {
     probar(
       e.autoridad === 'impi'
@@ -198,6 +219,20 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
         : 'Si el plazo por meses o años se cuenta de fecha a fecha desde el día en que surte efectos la notificación, y no desde el día siguiente.',
       { mesesDesdeSurte: true },
     );
+  }
+
+  const advertencias = [s.advertencia, elegido?.advertencia].filter((x): x is string => x !== undefined);
+  if (elegido?.mismoDia !== undefined && s.id !== elegido.mismoDia.id) {
+    const v = computar(e, s, esSeguro, { ...xBase, regla: 'mismo-dia' }).vencimiento;
+    if (v < c.vencimiento) {
+      advertencias.push(
+        `Revisa la ley que rige el acto que impugnas. Si dice que la notificación surte efectos el mismo día, el plazo vence antes: el ${formatoLargo(v)}. Ejemplo: ${elegido.mismoDia.ejemplo}. En ese caso elige "surte el mismo día" en el tipo de notificación.`,
+      );
+    }
+  }
+  if (s.regla === 'segundo-habil-siguiente' && e.fecha < BOLETIN_2027) {
+    const v = computar(e, s, esSeguro, { ...xBase, boletin: 3 }).vencimiento;
+    advertencias.push(`Si el transitorio Tercero de la reforma del 09-06-2026 mantiene por ahora el texto anterior del art. 65 de la LFPCA (tercer día hábil), vencería el ${formatoLargo(v)}. Mientras no se aclare, usa la fecha de arriba, que es la más temprana.`);
   }
 
   // Desglose día por día, de la fecha capturada al vencimiento.
@@ -257,7 +292,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   pasos.push({ titulo: 'Surte efectos', fecha: c.surte, fundamento: s.fundamento });
   pasos.push(
     especial
-      ? { titulo: 'El plazo se cuenta desde', fecha: c.surte, fundamento: acto(e.acto ?? '')?.fundamento ?? aut.inicio }
+      ? { titulo: 'El plazo se cuenta desde', fecha: c.surte, fundamento: elegido.fundamento }
       : { titulo: 'Primer día del plazo', fecha: c.inicio, fundamento: aut.inicio },
   );
   if (c.sinProrroga !== undefined) {
@@ -294,6 +329,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
     brechas: [...new Set(brechas)],
     supuestos: [...new Set(supuestos)],
     estrictas,
+    advertencias,
     fuentes: [...fuentes.values()],
     descontados,
   };

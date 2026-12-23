@@ -21,6 +21,12 @@ export interface Acto {
   pago?: boolean;
   /** Plazo por meses que la ley cuenta desde el día en que surte efectos la notificación (norma especial). */
   desdeSurtimiento?: boolean;
+  /** Demanda cuyo surtimiento depende de la ley del acto: id del surtimiento "el mismo día", para avisar esa fecha. */
+  mismoDia?: { id: string; ejemplo: string };
+  /** Amparo directo: se presenta ante la autoridad responsable y los días inhábiles son los de ella (LA arts. 19 y 176). */
+  porResponsable?: boolean;
+  /** Riesgo que se muestra junto al resultado. */
+  advertencia?: string;
 }
 
 const LEYES = 'https://github.com/BEG-lag/leyes-mx/blob/main/leyes';
@@ -29,19 +35,35 @@ const CFF = `${LEYES}/cff.md`;
 const LFPPI = `${LEYES}/lfppi.md`;
 const LFPCA = 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPCA.pdf';
 
+const LFPA_38 = 'la Ley Federal de Procedimiento Administrativo (art. 38), que rige muchas resoluciones de dependencias federales';
+
 const amparo = (autoridad: AutoridadId): Acto[] => [
   ...(autoridad === 'pjf'
     ? [
         {
           id: 'amparo-demanda',
           autoridad,
-          nombre: 'Demanda de amparo',
+          nombre: 'Demanda de amparo indirecto',
           cantidad: 15,
           unidad: 'habiles' as const,
           notificacion: 'amparo-ley-acto-habil',
           fundamento: 'Ley de Amparo, art. 17, primer párrafo (15 días) y art. 18 (corre desde que surte efectos la notificación conforme a la ley del acto)',
           url: LAMP,
-          nota: 'Elige cómo surte efectos según la ley del acto reclamado. Las excepciones del art. 17 (norma autoaplicativa, 30 días desde su entrada en vigor; penal, agrario, actos del art. 22 constitucional) no se calculan aquí.',
+          nota: 'Se presenta ante el juzgado de Distrito. Elige cómo surte efectos según la ley del acto reclamado. Las excepciones del art. 17 (norma autoaplicativa, 30 días desde su entrada en vigor; penal, agrario, actos del art. 22 constitucional) no se calculan aquí.',
+          mismoDia: { id: 'amparo-ley-acto-mismo', ejemplo: LFPA_38 },
+        },
+        {
+          id: 'amparo-directo',
+          autoridad,
+          nombre: 'Demanda de amparo directo',
+          cantidad: 15,
+          unidad: 'habiles' as const,
+          notificacion: 'amparo-ley-acto-habil',
+          fundamento: 'Ley de Amparo, art. 17, primer párrafo (15 días), art. 18 y art. 176 (se presenta por conducto de la autoridad responsable)',
+          url: LAMP,
+          nota: 'Cuentan como inhábiles los días del art. 19 y aquellos en que la autoridad responsable suspendió labores, no los del tribunal colegiado (Pleno de la SCJN, contradicción de tesis 257/2020, sesión del 16-08-2021). [BRECHA DE DATO] Falta el registro digital de la tesis. Las excepciones del art. 17 no se calculan aquí.',
+          mismoDia: { id: 'amparo-ley-acto-mismo', ejemplo: 'la Ley Federal del Trabajo (art. 747, fr. I: las notificaciones personales surten efectos el día y hora en que se practican)' },
+          porResponsable: true,
         },
         {
           id: 'amparo-queja',
@@ -112,7 +134,8 @@ export const ACTOS: Acto[] = [
     notificacion: 'tfja-general',
     fundamento: 'LFPCA, art. 13, fr. I, inciso a)',
     url: LFPCA,
-    nota: 'El surtimiento de la resolución impugnada se rige por la ley aplicable a ella (art. 13, fr. I, a): si es del SAT, CFF art. 135, también al día hábil siguiente.',
+    nota: 'El surtimiento de la resolución impugnada se rige por la ley aplicable a ella (art. 13, fr. I, a): si es del SAT, CFF art. 135, también al día hábil siguiente; si se rige por la LFPA (art. 38), surte el mismo día.',
+    mismoDia: { id: 'tfja-ley-acto-mismo', ejemplo: LFPA_38 },
   },
   {
     id: 'tfja-demanda-sumaria',
@@ -123,15 +146,28 @@ export const ACTOS: Acto[] = [
     notificacion: 'tfja-general',
     fundamento: 'LFPCA, art. 58-2, penúltimo párrafo (reforma DOF 13-06-2016)',
     url: LFPCA,
+    nota: 'El surtimiento de la resolución impugnada se rige por la ley aplicable a ella (art. 13, fr. I, a): CFF art. 135, al día hábil siguiente; LFPA art. 38, el mismo día.',
+    mismoDia: { id: 'tfja-ley-acto-mismo', ejemplo: LFPA_38 },
   },
   {
     id: 'tfja-ampliacion',
     autoridad: 'tfja',
-    nombre: 'Ampliación de la demanda',
+    nombre: 'Ampliación de la demanda (vía ordinaria)',
     cantidad: 10,
     unidad: 'habiles',
     notificacion: 'tfja-general',
     fundamento: 'LFPCA, art. 17, primer párrafo: diez días desde que surte efectos la notificación del acuerdo que admite la contestación',
+    url: LFPCA,
+    advertencia: 'Este plazo es de la vía ordinaria. En la vía sumaria la ampliación es de 5 días (LFPCA art. 58-6): elige "Ampliación en vía sumaria".',
+  },
+  {
+    id: 'tfja-ampliacion-sumaria',
+    autoridad: 'tfja',
+    nombre: 'Ampliación en vía sumaria',
+    cantidad: 5,
+    unidad: 'habiles',
+    notificacion: 'tfja-general',
+    fundamento: 'LFPCA, art. 58-6: cinco días desde que surte efectos la notificación del auto que tiene por presentada la contestación',
     url: LFPCA,
   },
   {
@@ -157,11 +193,32 @@ export const ACTOS: Acto[] = [
   {
     id: 'tfja-reclamacion',
     autoridad: 'tfja',
-    nombre: 'Recurso de reclamación',
+    nombre: 'Recurso de reclamación (vía ordinaria)',
     cantidad: 10,
     unidad: 'habiles',
     notificacion: 'tfja-general',
-    fundamento: 'LFPCA, art. 59 (reforma DOF 09-06-2026)',
+    fundamento: 'LFPCA, art. 59',
+    url: LFPCA,
+    advertencia: 'Son 5 días, no 10, si el juicio va en vía sumaria (LFPCA art. 58-8) o si la reclamación es contra medidas cautelares o suspensión en cualquier vía (art. 62): elige esas opciones del catálogo.',
+  },
+  {
+    id: 'tfja-reclamacion-sumaria',
+    autoridad: 'tfja',
+    nombre: 'Reclamación en vía sumaria',
+    cantidad: 5,
+    unidad: 'habiles',
+    notificacion: 'tfja-general',
+    fundamento: 'LFPCA, art. 58-8: cinco días para los recursos de reclamación de los arts. 59 y 62',
+    url: LFPCA,
+  },
+  {
+    id: 'tfja-reclamacion-cautelares',
+    autoridad: 'tfja',
+    nombre: 'Reclamación contra medidas cautelares o suspensión',
+    cantidad: 5,
+    unidad: 'habiles',
+    notificacion: 'tfja-general',
+    fundamento: 'LFPCA, art. 62, segundo párrafo: cinco días, también en la vía ordinaria',
     url: LFPCA,
   },
   {

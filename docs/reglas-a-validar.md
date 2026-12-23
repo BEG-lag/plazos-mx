@@ -6,7 +6,7 @@
 > aplicable. Etiquetas: **[SUPUESTO]** premisa no confirmada; **[BRECHA DE DATO]** información
 > que falta conseguir.
 
-Revisión del 14 de diciembre de 2026. Para cada regla: qué hace la app, el dictamen y el riesgo de
+Revisión del 14 de diciembre de 2026, corregida tras la auditoría del 23 de diciembre de 2026. Para cada regla: qué hace la app, el dictamen y el riesgo de
 que la autoridad la lea distinto. Cuando la ley admite una lectura más estricta que adelantaría el
 vencimiento, la app ahora la calcula y la muestra junto al resultado ("Lectura más estricta de la
 ley"), para que el usuario decida si presenta antes.
@@ -23,7 +23,7 @@ ley"), para que el usuario decida si presenta antes.
 | G6 | Prórroga al día hábil siguiente | 🟢 VERDE |
 | G7 | Notificación hecha en día inhábil | 🟢 VERDE |
 | A1 | Amparo, lista o personal: surte el día hábil siguiente | 🟡 AMARILLO |
-| A2 | Amparo, electrónica en día inhábil | 🟡 AMARILLO |
+| A2 | Amparo, electrónica en día inhábil | 🟢 VERDE (criterio del Pleno) |
 | A3 | Demanda de amparo: surtimiento conforme a la ley del acto (art. 18) | 🟢 VERDE (ajustada) |
 | A4 | Circulares 3, 7 y 8/2026 del OAJ | 🟡 AMARILLO |
 | A5 | Lunes del art. 74 LFT en el PJF | 🟢 VERDE |
@@ -32,8 +32,12 @@ ley"), para que el usuario decida si presenta antes.
 | A8 | Vacaciones de juzgados: no corren plazos | 🟢 VERDE (fuente nueva) |
 | A9 | Días del Mundial por circuito | 🟡 AMARILLO |
 | A10 | Recesos de la SCJN | 🟢 VERDE (fuente nueva) |
-| A11 | Días adicionales de la SCJN | 🟢 VERDE (fuente nueva) |
+| A11 | Días adicionales de la SCJN | 🟡 AMARILLO (sin cotejar de nuevo) |
+| A12 | Amparo directo: días de la autoridad responsable | 🟡 AMARILLO (criterio por validar) |
+| A13 | Amparo, electrónica sin consultar a tiempo | 🟡 AMARILLO (solo se avisa) |
 | T1 | TFJA: surte el día hábil siguiente | 🟢 VERDE |
+| T6 | TFJA: Boletín Jurisdiccional, segundo día hábil | 🟡 AMARILLO (transitorio por validar) |
+| T7 | TFJA: demanda contra actos que surten el mismo día | 🟢 VERDE (ajustada) |
 | T2 | TFJA: 1 de enero de 2026 | 🟢 VERDE |
 | T3 | TFJA: 2027 | 🔴 ROJO (sin calendario) |
 | T4 | TFJA: Acuerdo SS/11/2026 no suspende plazos | 🟢 VERDE |
@@ -50,6 +54,7 @@ ley"), para que el usuario decida si presenta antes.
 | I4 | IMPI: 5 de febrero y 20 de noviembre | 🟡 AMARILLO |
 | I5 | IMPI: 1 de septiembre | 🟢 VERDE |
 | I6 | IMPI: notificación personal surte el mismo día | 🟢 VERDE |
+| I7 | IMPI: notificación electrónica (Reglamento, art. 26) | 🟡 AMARILLO (falta el acuerdo) |
 
 ## Reglas generales
 
@@ -98,11 +103,12 @@ natural (sábado), el plazo empezaría el lunes y vencería un día antes. **Aju
 calcula y muestra esa fecha cuando difiere. [BRECHA DE DATO] Falta citar la tesis aplicable a la Ley
 de Amparo vigente.
 
-**A2. Electrónica en día inhábil. 🟡 Se confirma con reserva.** El art. 31, fr. III LA fija el
-surtimiento al generarse la constancia de consulta; si ocurre en día inhábil, la regla de la app la
-lleva al hábil siguiente por el mismo argumento del art. 19. El criterio de mayo de 2026 que difundió
-la prensa se refiere a notificaciones del SAT en buzón tributario, no a la Ley de Amparo, así que ya
-no se cita como fundamento. [BRECHA DE DATO] Falta tesis específica de amparo.
+**A2. Electrónica en día inhábil. 🟢 Se confirma.** El art. 31, fr. III LA fija el surtimiento al
+generarse la constancia de consulta. Si se genera en día inhábil, los efectos empiezan el día hábil
+siguiente: lo resolvió el Pleno de la SCJN en la contradicción de criterios 15/2026, para personas
+quejosas y terceras interesadas ([boletín de mayo de 2026](https://www.scjn.gob.mx/sites/default/files/boletin-mensual-resoluciones-pleno/2026-06/boletin-mensual-resoluciones-pleno-mayo-2026.pdf)).
+Una versión anterior de este documento decía, por error, que ese criterio era sobre el buzón del SAT.
+[BRECHA DE DATO] Falta el registro digital de la tesis.
 
 **A3. Ley del acto. 🟢 Ajustada.** El art. 18 LA manda que el plazo de la demanda corra desde que
 surte efectos la notificación "conforme a la ley del acto". **Ajuste aplicado:** dos opciones nuevas
@@ -148,9 +154,33 @@ también dice que cuentan los días inhábiles del tribunal ante el que se inter
 recurso de revisión se presenta ante el órgano que dictó la resolución (LA art. 86): para ese plazo
 usa el calendario del PJF, no el de la Corte.
 
+**A12. Amparo directo. 🟡 Ajustada; criterio por validar.** La demanda se presenta por conducto de la
+autoridad responsable (LA art. 176). El Pleno resolvió en la contradicción de tesis 257/2020 (sesión
+del 16-08-2021, cuya acta cita la 2a./J. 36/2018) que se descuentan los días del art. 19 y aquellos en
+que la responsable suspendió labores, y que los que solo suspendió el tribunal colegiado sí se
+computan. **Ajuste aplicado:** el amparo directo tiene su propia entrada; el usuario indica la
+responsable y sus días. Sin ese dato, la app da la fecha más temprana y muestra aparte la que
+resultaría si la responsable también suspendió los días del PJF. [BRECHA DE DATO] Registro digital de
+la tesis.
+
+**A13. Electrónica sin consultar a tiempo. 🟡 Se avisa, no se calcula.** El art. 30, fr. II LA da dos
+días para consultar (24 horas en el incidente de suspensión); después, la notificación se tiene por
+hecha. La app no conoce la fecha de envío, así que lo advierte junto al resultado.
+
 ## TFJA
 
-**T1. 🟢** LFPCA art. 70, sin distinción por tipo de notificación. **T2. 🟢** El 1 de enero es
+**T6. Boletín Jurisdiccional. 🟡 Ajustada; transitorio por validar.** El art. 65 LFPCA es la regla
+especial: surte efectos el **segundo** día hábil siguiente a la publicación (reforma DOF 09-06-2026;
+antes, el tercero). El transitorio Tercero difiere 240 días naturales, hacia el 4 de febrero de 2027
+[ESTIMADO], los "plazos máximos" de varios artículos, entre ellos el 65; no es claro si incluye el
+surtimiento. **Ajuste aplicado:** opción propia con el segundo día, la lectura más estricta (art. 70,
+día hábil siguiente) y, hasta esa fecha, la del tercer día.
+
+**T7. Demandas. 🟢 Ajustada.** El art. 13, fr. I, inciso a) LFPCA remite a la ley del acto. Si se rige
+por la LFPA, la notificación personal surte el mismo día (art. 38). **Ajuste aplicado:** opción nueva,
+y aviso con la fecha anterior cuando se usa el día hábil siguiente.
+
+**T1. 🟢** LFPCA art. 70, para las notificaciones que no van por Boletín (T6). **T2. 🟢** El 1 de enero es
 descanso obligatorio (LFT art. 74, fr. I) y las Salas no abren (LFPCA art. 74, fr. II). **T3. 🔴** Sin
 calendario de 2027; la app descuenta los días del art. 74 LFT como "por verificar" y lo avisa.
 **T4. 🟢** El punto sexto del Acuerdo SS/11/2026 dice que los plazos siguen corriendo. **T5. 🟢**
@@ -198,12 +228,19 @@ vencimiento cae justo después, la app muestra la fecha alternativa.
 **I6. 🟢 Confirmada.** Los arts. 367 a 371 LFPPI regulan cómo notificar en las declaraciones
 administrativas, no cuándo surte efectos; aplica el art. 38 LFPA (surte el día en que se realiza).
 
+**I7. Electrónica. 🟡 Nueva.** El art. 26 del Reglamento de la LFPPI (DOF 28-04-2026, en vigor sesenta
+días hábiles después) dice que surte efectos el mismo día en que la persona usuaria se notifica y que,
+si no revisa el tablero los días 15 y último de cada mes, se tiene por hecha el día hábil siguiente. La
+app calcula lo primero y advierte lo segundo. [BRECHA DE DATO] El acuerdo del IMPI que lo detalla.
+
 ## Catálogo de actos
 
-Las 23 entradas del catálogo (`src/core/actos.ts`) se cotejaron el 14 de diciembre de 2026 con el texto
+Las 27 entradas del catálogo (`src/core/actos.ts`) se cotejaron en diciembre de 2026 con el texto
 vigente: Ley de Amparo, CFF y LFPPI en leyes-mx; la LFPCA con el texto de la Cámara de Diputados que
-incluye la reforma del DOF 09-06-2026. Esa reforma dejó en **10 días** la ampliación de la demanda
-(art. 17) y el recurso de reclamación (art. 59), y en 15 la contestación en vía sumaria (art. 58-4).
+incluye la reforma del DOF 09-06-2026. La ampliación de la demanda (art. 17) y el recurso de reclamación
+(art. 59) son de **10 días** en la vía ordinaria; en la sumaria son de **5** (arts. 58-6 y 58-8), y
+también son 5 contra medidas cautelares en cualquier vía (art. 62). La contestación en vía sumaria es
+de 15 días (art. 58-4).
 La demanda en vía sumaria es de **30 días** (art. 58-2, penúltimo párrafo). No se incluyen plazos que
 corren desde un hecho distinto de una notificación (norma autoaplicativa, EFOS del art. 69-B CFF,
 restablecimiento de derechos del IMPI), porque el motor cuenta desde una notificación.

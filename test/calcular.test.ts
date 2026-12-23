@@ -174,7 +174,7 @@ describe('SAT (CFF, art. 12)', () => {
   it('pago en banco que vence en viernes se prorroga', () => {
     const base = { autoridad: 'sat', notificacion: 'sat-personal', fecha: '2026-06-01', cantidad: 3 } as const;
     expect(c(base).vencimiento).toBe('2026-06-05');
-    const r = c({ ...base, pagoBancos: true });
+    const r = c({ ...base, declaracionPago: true, pagoBancos: true });
     expect(r.vencimiento).toBe('2026-06-08');
     expect(r.pasos.at(-1)?.fundamento).toMatch(/viernes/);
   });

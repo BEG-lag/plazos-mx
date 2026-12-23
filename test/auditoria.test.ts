@@ -1,0 +1,168 @@
+import { describe, expect, it } from 'vitest';
+import { aEntrada, aHash, aplicar, conAutoridad, deHash, estadoInicial, leerDias, type Estado } from '../src/app/estado.ts';
+import { ACTOS } from '../src/core/actos.ts';
+import { AUTORIDADES } from '../src/core/autoridades.ts';
+import { calcular, type Entrada } from '../src/core/calcular.ts';
+import { CALENDARIOS } from '../src/core/datos.ts';
+import { generarIcs } from '../src/core/ics.ts';
+import { resumen } from '../src/core/resumen.ts';
+
+/** Fallas de la auditoría del 23-12-2026: cada caso daba otra fecha antes de corregirlo. */
+function porActo(id: string, fecha: string, extra: Partial<Entrada> = {}) {
+  const a = ACTOS.find((x) => x.id === id);
+  if (!a) throw new Error(id);
+  return calcular({ autoridad: a.autoridad, acto: id, notificacion: a.notificacion, fecha, cantidad: a.cantidad, unidad: a.unidad, ...extra }, CALENDARIOS);
+}
+const base = estadoInicial('2026-10-19');
+const motor = (e: Estado) => {
+  const x = aEntrada(e);
+  if ('error' in x) throw new Error(x.error);
+  return calcular(x, CALENDARIOS);
+};
+
+describe('TFJA: plazos de cinco días', () => {
+  it('ampliación y reclamación en vía sumaria (LFPCA 58-6 y 58-8) y contra medidas cautelares (62)', () => {
+    for (const id of ['tfja-ampliacion-sumaria', 'tfja-reclamacion-sumaria', 'tfja-reclamacion-cautelares']) expect(porActo(id, '2026-10-19').vencimiento).toBe('2026-10-27');
+  });
+  it('los de la vía ordinaria siguen en diez días y avisan que hay otro plazo', () => {
+    for (const id of ['tfja-ampliacion', 'tfja-reclamacion']) {
+      const r = porActo(id, '2026-10-19');
+      expect(r.vencimiento).toBe('2026-11-04');
+      expect(r.advertencias.join(' ')).toMatch(/5 días/);
+    }
+  });
+});
+
+describe('demanda contra un acto regido por la LFPA (art. 38: surte el mismo día)', () => {
+  it.each([
+    ['2026-10-19', '2026-12-03', '2026-12-02', '2 de diciembre'],
+    ['2026-12-14', '2027-02-15', '2027-02-12', '12 de febrero'],
+  ])('notificación %s', (fecha, siguiente, mismo, texto) => {
+    for (const id of ['tfja-demanda', 'tfja-demanda-sumaria']) {
+      const r = porActo(id, fecha);
+      expect(r.vencimiento).toBe(siguiente);
+      expect(r.advertencias.join(' ')).toContain(texto);
+      const m = porActo(id, fecha, { notificacion: 'tfja-ley-acto-mismo' });
+      expect(m.vencimiento).toBe(mismo);
+      expect(m.advertencias).toEqual([]);
+    }
+  });
+  it('el amparo indirecto también avisa', () => {
+    expect(porActo('amparo-demanda', '2026-10-19').advertencias.join(' ')).toMatch(/surte efectos el mismo día/);
+  });
+});
+
+describe('amparo directo: días de la autoridad responsable (LA arts. 19 y 176; CT 257/2020)', () => {
+  it.each([
+    ['2026-03-17', '2026-04-13', '2026-04-08'],
+    ['2026-04-20', '2026-05-15', '2026-05-14'],
+    ['2026-09-02', '2026-09-29', '2026-09-28'],
+    ['2026-10-19', '2026-11-11', '2026-11-10'],
+  ])('notificación %s', (fecha, conPjf, responsable) => {
+    expect(porActo('amparo-demanda', fecha).vencimiento).toBe(conPjf);
+    const r = porActo('amparo-directo', fecha);
+    expect(r.vencimiento).toBe(responsable);
+    expect(r.ampliado?.vencimiento).toBe(conPjf);
+    expect(r.brechas.join(' ')).toMatch(/autoridad responsable suspendió labores/);
+    expect(porActo('amparo-directo', fecha, { responsable: 'pjf' }).vencimiento).toBe(conPjf);
+  });
+  it('descuenta los días capturados y los del TFJA si es la responsable', () => {
+    const r = porActo('amparo-directo', '2026-10-19', { diasResponsable: ['2026-11-02'] });
+    expect(r.vencimiento).toBe('2026-11-11');
+    expect(r.brechas).toEqual([]);
+    expect(r.fuentes.some((f) => f.titulo.includes('capturado por ti'))).toBe(true);
+    const t = porActo('amparo-directo', '2026-12-07', { responsable: 'tfja' });
+    const demanda = calcular({ autoridad: 'tfja', notificacion: 'tfja-general', fecha: '2026-12-07', cantidad: 15, unidad: 'habiles' }, CALENDARIOS);
+    expect(t.vencimiento).toBe(demanda.vencimiento);
+    expect(resumen(t)).toContain('Días inhábiles de: Tribunal Federal de Justicia Administrativa');
+  });
+  it('los días de art. 19 cuentan aunque la responsable labore', () => {
+    const r = porActo('amparo-directo', '2026-10-08', { responsable: 'tfja' });
+    expect(r.filas.find((f) => f.fecha === '2026-10-12')?.habil).toBe(false);
+  });
+  it('lee fechas y periodos, y no ignora lo que no entiende', () => {
+    expect(leerDias('2/11/2026, 30/12/2026 a 02/01/2027')).toEqual(['2026-11-02', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02']);
+    expect(leerDias('')).toEqual([]);
+    for (const malo of ['31/02/2026', 'mañana', '05/01/2027 a 01/01/2027', '1/1/2026 a 1/12/2026', '1/1/2026 a 2/1/2026 a 3/1/2026']) expect(leerDias(malo)).toHaveProperty('error');
+    const e = aplicar(base, { acto: 'amparo-directo' });
+    expect(aEntrada({ ...e, diasResponsable: 'x' })).toHaveProperty('error');
+    expect(() => porActo('amparo-directo', '2026-10-19', { diasResponsable: ['2026-02-31'] })).toThrow();
+  });
+  it('viaja en el enlace', () => {
+    const e = aplicar(aplicar(aplicar(base, { acto: 'amparo-directo' }), { responsable: 'tfja' }), { diasResponsable: '02/11/2026' });
+    expect(deHash(aHash(e), base)).toEqual(e);
+    expect(motor(e).vencimiento).toBe('2026-11-11');
+  });
+});
+
+describe('avisos que faltaban', () => {
+  it('amparo electrónico consultado tarde (LA art. 30, fr. II)', () => {
+    const r = porActo('amparo-queja-suspension', '2026-10-19', { notificacion: 'amparo-electronica' });
+    expect(r.advertencias.join(' ')).toMatch(/dos días para consultar.*24 horas/);
+    expect(resumen(r)).toMatch(/Revisa: Si no consultaste a tiempo/);
+    expect(generarIcs(r, { ahora: new Date() }).replace(/\r\n /g, '')).toContain('Si no consultaste a tiempo');
+  });
+  it('TFJA por Boletín (LFPCA art. 65): segundo día hábil, con las otras lecturas', () => {
+    const r = porActo('tfja-alegatos', '2026-10-19', { notificacion: 'tfja-boletin' });
+    expect(r.surte).toBe('2026-10-21');
+    expect(r.vencimiento).toBe('2026-10-28');
+    expect(r.estrictas.map((x) => x.vencimiento)).toEqual(['2026-10-27']);
+    expect(r.advertencias.join(' ')).toContain('29 de octubre');
+    expect(porActo('tfja-alegatos', '2027-03-01', { notificacion: 'tfja-boletin' }).advertencias).toEqual([]);
+  });
+});
+
+describe('estado del formulario', () => {
+  it('SAT: el pago en bancos no sobrevive al cambio de acto ni aplica a un recurso', () => {
+    let e = aplicar(conAutoridad(base, 'sat'), { acto: 'sat-pago-credito' });
+    e = aplicar(aplicar(e, { pagoBancos: true }), { fecha: '2026-09-02' });
+    expect(e.pagoBancos).toBe(true);
+    const rev = aplicar(e, { acto: 'sat-revocacion' });
+    expect(rev.pagoBancos).toBe(false);
+    expect(motor(rev).vencimiento).toBe('2026-10-16');
+    expect(porActo('sat-revocacion', '2026-09-02', { pagoBancos: true }).vencimiento).toBe('2026-10-16');
+    expect(aplicar(e, { declaracionPago: false }).pagoBancos).toBe(false);
+    expect(deHash('#a=sat&p=sat-revocacion&pb=1', base).pagoBancos).toBe(false);
+  });
+  it('un enlace sin sede no hereda la del enlace anterior', () => {
+    const con = { ...conAutoridad(base, 'tfja'), ambitos: ['Salas Regionales en Baja California'] };
+    expect(deHash('#a=tfja&p=tfja-demanda&n=tfja-general&f=2026-10-19&c=30&u=habiles', con).ambitos).toEqual([]);
+    expect(deHash('#f=2026-10-20', con).ambitos).toEqual(con.ambitos);
+  });
+});
+
+describe('calendario (.ics)', () => {
+  const r = porActo('tfja-demanda', '2026-10-19');
+  const uid = (asunto: string | undefined, ahora: string) => /UID:([^\r]+)/.exec(generarIcs(r, { ...(asunto === undefined ? {} : { asunto }), ahora: new Date(ahora) }))?.[1];
+  it('dos expedientes no comparten UID; el mismo expediente lo conserva', () => {
+    expect(uid('Exp. 1/2026', '2026-12-23T10:00:00Z')).not.toBe(uid('Exp. 2/2026', '2026-12-23T10:00:00Z'));
+    expect(uid('Exp. 1/2026', '2026-12-23T10:00:00Z')).toBe(uid(' exp. 1/2026 ', '2026-12-24T10:00:00Z'));
+    expect(uid(undefined, '2026-12-23T10:00:00Z')).not.toBe(uid(undefined, '2026-12-23T10:00:01Z'));
+    expect(uid('Exp. 1/2026', '2026-12-23T10:00:00Z')).not.toMatch(/exp/i);
+  });
+});
+
+describe('IMPI: suspensiones generales de 2026 que faltaban', () => {
+  it('alegatos notificados el 10-09-2026', () => {
+    expect(porActo('impi-alegatos', '2026-09-10').vencimiento).toBe('2026-09-30');
+  });
+  it.each(['2026-02-23', '2026-05-18', '2026-09-23', '2026-09-25', '2026-09-29'])('%s es inhábil en todo el Instituto, con su acuerdo', (f) => {
+    const cal = CALENDARIOS.find((c) => c.autoridad === 'impi' && c.anio === 2026);
+    const d = cal?.dias.find((x) => x.fecha === f && x.ambito === undefined);
+    expect(cal?.fuentes[d?.fuente ?? '']?.publicacion).toMatch(/^DOF /);
+  });
+  it('Mérida solo si se marca', () => {
+    const x = porActo('impi-alegatos', '2026-10-05');
+    expect(x.otrosAmbitos.map((o) => o.fecha)).toContain('2026-10-08');
+  });
+});
+
+it('cada demanda apunta a un surtimiento "el mismo día" que existe', () => {
+  for (const a of ACTOS) if (a.mismoDia) expect(AUTORIDADES[a.autoridad].surtimientos.find((s) => s.id === a.mismoDia?.id)?.regla).toBe('mismo-dia');
+});
+
+it('IMPI: notificación electrónica (Reglamento de la LFPPI, art. 26)', () => {
+  const r = porActo('impi-alegatos', '2026-10-19', { notificacion: 'impi-electronica' });
+  expect(r.surte).toBe('2026-10-19');
+  expect(r.advertencias.join(' ')).toMatch(/día 15 y el último de cada mes/);
+});

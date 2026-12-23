@@ -15,6 +15,8 @@ export type ReglaSurtimiento =
   | 'habil-siguiente'
   /** Surte efectos el día en que se hace si es hábil; si no, el día hábil siguiente. */
   | 'mismo-dia-o-habil-siguiente'
+  /** LFPCA 65: por Boletín Jurisdiccional, surte efectos el segundo día hábil siguiente a la publicación. */
+  | 'segundo-habil-siguiente'
   /** CFF 134, fr. I: si no se abre el buzón, la notificación se tiene por hecha al cuarto día y surte efectos al hábil siguiente. */
   | 'buzon-no-abierto';
 
@@ -26,6 +28,8 @@ export interface Surtimiento {
   regla: ReglaSurtimiento;
   fundamento: string;
   nota?: string;
+  /** Riesgo que se muestra junto al resultado, no solo en el formulario. */
+  advertencia?: string;
 }
 
 export interface Autoridad {
@@ -64,7 +68,7 @@ function lunes(anio: number, mes: number, n: number, motivo: string, fuente: str
 }
 
 /** Ley de Amparo, art. 19 (y LOPJF, art. 229, que repite casi todos). */
-function amparo19(anio: number): DiaInhabil[] {
+export function amparo19(anio: number): DiaInhabil[] {
   const f = 'lamp-19';
   return [
     fijo(anio, 1, 1, 'Año Nuevo', f),
@@ -97,7 +101,9 @@ const SURTIMIENTOS_AMPARO: Surtimiento[] = [
     fecha: 'Fecha de la constancia de consulta',
     regla: 'mismo-dia-o-habil-siguiente',
     fundamento: 'Ley de Amparo, art. 31, fr. III: surte efectos cuando se genera la constancia de la consulta',
-    nota: 'Si la constancia se genera en día inhábil, surte efectos el día hábil siguiente: no se practican actuaciones en días inhábiles (LA art. 19; LOPJF art. 229). [BRECHA DE DATO] Falta citar la tesis que lo resuelva para amparo.',
+    nota: 'Si la constancia se genera en día inhábil, surte efectos el día hábil siguiente (LA art. 19; LOPJF art. 229; Pleno de la SCJN, contradicción de criterios 15/2026).',
+    advertencia:
+      'Si no consultaste a tiempo, esta fecha puede ser posterior a la correcta. Ley de Amparo, art. 30, fr. II: hay dos días para consultar desde el envío (24 horas en el incidente de suspensión); si no se consulta, la notificación se tiene por hecha. En ese caso captura el día en que terminó ese plazo, no el día en que abriste el documento.',
   },
   {
     id: 'amparo-ley-acto-habil',
@@ -195,10 +201,25 @@ export const AUTORIDADES: Record<AutoridadId, Autoridad> = {
     surtimientos: [
       {
         id: 'tfja-general',
-        nombre: 'Personal, por correo, por boletín o en línea',
+        nombre: 'Personal, por correo, por oficio o en línea',
         fecha: 'Fecha en que se hizo la notificación',
         regla: 'habil-siguiente',
         fundamento: 'LFPCA, art. 70: las notificaciones surten sus efectos el día hábil siguiente a aquel en que fueren hechas',
+      },
+      {
+        id: 'tfja-boletin',
+        nombre: 'Por Boletín Jurisdiccional',
+        fecha: 'Fecha de publicación en el Boletín Jurisdiccional',
+        regla: 'segundo-habil-siguiente',
+        fundamento: 'LFPCA, art. 65 (reforma DOF 09-06-2026): surte efectos al segundo día hábil siguiente a la publicación en el Boletín Jurisdiccional',
+        nota: '[SUPUESTO] Se usa el segundo día hábil. El texto anterior decía el tercero y el transitorio Tercero de la reforma difiere 240 días naturales (hacia el 4 de febrero de 2027) los plazos máximos del art. 65; no es claro si eso incluye el surtimiento.',
+      },
+      {
+        id: 'tfja-ley-acto-mismo',
+        nombre: 'Demanda: la ley del acto dice que surte el mismo día (p. ej., LFPA)',
+        fecha: 'Fecha en que te notificaron la resolución que impugnas',
+        regla: 'mismo-dia',
+        fundamento: 'LFPCA, art. 13, fr. I, inciso a): el surtimiento se determina conforme a la ley aplicable a la resolución impugnada; LFPA, art. 38: las notificaciones personales surten efectos el día en que se realizan',
       },
     ],
     inicio: 'LFPCA, art. 74, fr. I: los plazos empiezan a correr a partir del día siguiente a aquel en que surte efectos la notificación',
@@ -309,6 +330,15 @@ export const AUTORIDADES: Record<AutoridadId, Autoridad> = {
         fecha: 'Fecha de la notificación o del acuse de recibo',
         regla: 'mismo-dia',
         fundamento: 'LFPA, art. 38 (supletoria, LFPPI art. 2): las notificaciones personales surten efectos el día en que se realizan. El Capítulo III del Título Sexto de la LFPPI (arts. 367 a 371) regula la forma de notificar en las declaraciones administrativas, pero no su surtimiento',
+      },
+      {
+        id: 'impi-electronica',
+        nombre: 'Electrónica (tablero del IMPI)',
+        fecha: 'Fecha en que consultaste la notificación en el servicio electrónico',
+        regla: 'mismo-dia',
+        fundamento: 'Reglamento de la LFPPI (DOF 28-04-2026), art. 26: las notificaciones por medios electrónicos surten efectos el mismo día en que la persona usuaria se notifica',
+        advertencia:
+          'Si no revisaste el tablero electrónico el día 15 y el último de cada mes (o el hábil siguiente si fue inhábil), la notificación se tiene por hecha el día hábil siguiente, aunque la abras después (Reglamento de la LFPPI, art. 26). En ese caso captura esa fecha. El Reglamento entró en vigor sesenta días hábiles después del 28-04-2026.',
       },
     ],
     inicio: 'LFPPI, art. 21, segundo párrafo: los plazos comienzan a correr a partir del día hábil siguiente al que surta efectos la notificación',

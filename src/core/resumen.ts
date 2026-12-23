@@ -2,6 +2,7 @@ import { acto } from './actos.ts';
 import { autoridad } from './autoridades.ts';
 import type { Entrada, Fila, Resultado } from './calcular.ts';
 import { formatoCorto, formatoLargo } from './fechas.ts';
+import { nombreResponsable } from './responsable.ts';
 import type { Unidad } from './tipos.ts';
 
 export const UNIDADES: Record<Unidad, { uno: string; varios: string }> = {
@@ -42,6 +43,7 @@ export function resumen(r: Resultado, enlace?: string): string {
   if (a) l.push(`${a.nombre} (${a.fundamento}).`);
   l.push(`Plazo: ${plazoTexto(e.cantidad, e.unidad)}. Notificación: ${r.surtimiento.nombre.toLowerCase()}.`);
   if (e.ambitos && e.ambitos.length > 0) l.push(`Ámbitos marcados: ${e.ambitos.join('; ')}.`);
+  if (a?.porResponsable === true) l.push(`Días inhábiles de: ${nombreResponsable(e.responsable ?? 'otra')}.`);
   if (e.declaracionPago === true) l.push('Plazo para declaraciones o pago de contribuciones (las vacaciones del SAT cuentan como hábiles).');
   l.push('');
   for (const p of r.pasos) l.push(`- ${p.titulo}: ${formatoLargo(p.fecha)}. ${p.fundamento}.`);
@@ -53,6 +55,7 @@ export function resumen(r: Resultado, enlace?: string): string {
     );
   }
   for (const x of r.estrictas) l.push(`Lectura más estricta: vencería el ${formatoLargo(x.vencimiento)}. ${x.regla}`);
+  for (const x of r.advertencias) l.push(`Revisa: ${x}`);
   const descontados = r.filas.filter((f) => f.roles.includes('descontado') && f.motivos.some((m) => m.tipo !== 'fin_de_semana'));
   if (descontados.length > 0) {
     l.push('');

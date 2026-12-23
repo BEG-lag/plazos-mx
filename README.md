@@ -40,12 +40,12 @@
 | Authority | Base rule | When service takes effect | 2026 calendar | Status |
 |---|---|---|---|---|
 | **Federal judiciary (PJF)**: District Courts and Circuit Courts (amparo) | Amparo Law arts. 19 and 22; LOPJF arts. 226 and 229 | Amparo Law art. 31 and, for the complaint, the law of the challenged act (art. 18) | OAJ official page (circulars 3, 7 and 8 of 2026); court vacations under art. 16 Decies of the 2023 CJF agreement | 🟡 YELLOW: the full text of the OAJ circulars is not published |
-| **Supreme Court (SCJN)** | Amparo Law arts. 19 and 22; LOPJF arts. 3 and 229; General Agreement 18/2013 | Amparo Law art. 31 | The Court's 2026 non-working-days calendar (GA 18/2013, first point) | 🟢 GREEN |
-| **Federal Administrative Court (TFJA)** | LFPCA arts. 70 and 74 | Next working day | Agreement SS/2/2026 (DOF 12/01/2026), SS/22/2025, 28 regional-chamber agreements and 3 from the Governing Board | 🟢 GREEN |
+| **Supreme Court (SCJN)** | Amparo Law arts. 19 and 22; LOPJF arts. 3 and 229; General Agreement 18/2013 | Amparo Law art. 31 | The Court's 2026 non-working-days calendar (GA 18/2013, first point) | 🟡 YELLOW: the Court's portal blocks automated checks; confirm it there |
+| **Federal Administrative Court (TFJA)** | LFPCA arts. 13, 65, 70 and 74 | Next working day; Bulletin, second working day; for the complaint, the law of the challenged act | Agreement SS/2/2026 (DOF 12/01/2026), SS/22/2025, 28 regional-chamber agreements and 3 from the Governing Board | 🟢 GREEN |
 | **Tax authority (SAT)** | Federal Tax Code (CFF) arts. 12, 134 and 135 | Personal, tax mailbox opened, tax mailbox not opened | 2026 Miscellaneous Tax Resolution rule 2.1.6 and its 1st, 4th and 5th amendments | 🟢 GREEN |
-| **Industrial Property Institute (IMPI)** | LFPPI arts. 18 and 21; LFPA arts. 28, 29 and 38 | Gazette, personal | IMPI agreements in the DOF (14/10/2025, 27/02, 10/06, 23/06, 07/07 and 05/11/2026) | 🟢 GREEN |
+| **Industrial Property Institute (IMPI)** | LFPPI arts. 18 and 21; LFPA arts. 28, 29 and 38 | Gazette, personal, electronic | IMPI agreements in the DOF (13 agreements, 14/10/2025 to 05/11/2026) | 🟡 YELLOW: force-majeure suspensions are published days later |
 
-**Catalog of filings:** pick what you are filing (amparo complaint, appeals, annulment complaint before the TFJA, tax appeal, paying a tax assessment, trademark opposition and others, 23 in all) and the app fills in the term, the usual way of service and the article, linked to the statute. Every term was checked against the statute in force. You can also enter any other term.
+**Catalog of filings:** pick what you are filing (amparo complaint, appeals, annulment complaint before the TFJA, tax appeal, paying a tax assessment, trademark opposition and others, 27 in all) and the app fills in the term, the usual way of service and the article, linked to the statute. Every term was checked against the statute in force. You can also enter any other term.
 
 **To your calendar:** download the deadline as an `.ics` file (Google Calendar, Outlook, Apple Calendar) with reminders 5 and 2 days before and at 9:00 on the day; if there is a stricter reading, a second event marks that date. The case number you type only goes into the file.
 
@@ -55,6 +55,7 @@ Terms can be in working days, calendar days, months or years. For the SAT there 
 
 - **Safe deadline.** A day whose non-working status is not confirmed by an official source is marked "to verify" and is **not** skipped. The app shows separately where the deadline would move if it is confirmed, so the main date is always the earliest one.
 - **Single-venue days.** Suspensions that apply only to one regional chamber, judicial circuit, IMPI office, the online-trial system, or a court's staggered vacation only count if you tick them. The app warns you when one falls inside your term.
+- **Direct amparo.** The working days are those of the responsible authority, not of the circuit court: you say which one it is and when it was closed. Without that, the date shown is the earliest one.
 - **Years without a calendar.** When the term runs into a year whose calendar is not yet published, only statutory days are skipped and a **[BRECHA DE DATO]** is shown.
 - **Stricter reading.** Where the law allows a reading that would bring the deadline forward (the Amparo Law's "next day", the tax mailbox days, when month terms start), the app computes it and shows it next to the result.
 - **Full breakdown.** Every day from notice to deadline, with its role (takes effect, day 7, skipped, due) and its source.

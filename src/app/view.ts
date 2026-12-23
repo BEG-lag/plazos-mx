@@ -6,6 +6,7 @@ import { formatoCorto, formatoLargo } from '../core/fechas.ts';
 import { AVISO, UNIDADES, estadoFila, plazoTexto } from '../core/resumen.ts';
 import type { Fuente, Unidad } from '../core/tipos.ts';
 import { h, replaceChildren } from './dom.ts';
+import { RESPONSABLES, type Responsable } from '../core/responsable.ts';
 import type { Estado } from './estado.ts';
 
 export const REPO_URL = 'https://github.com/BEG-lag/plazos-mx';
@@ -106,7 +107,7 @@ function campo(id: string, etiqueta: string, control: HTMLElement, ayuda?: (stri
   );
 }
 
-export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: Handlers): void {
+export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: Handlers, notificacionCambiada = false): void {
   const aut = autoridad(e.autoridad);
   const sur = aut.surtimientos.find((s) => s.id === e.notificacion) ?? aut.surtimientos[0];
   const autSel = h(
@@ -165,11 +166,44 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
         h(
           'label',
           { class: 'check' },
-          h('input', { type: 'checkbox', checked: e.pagoBancos, onchange: (ev: Event) => hd.onChange({ pagoBancos: (ev.target as HTMLInputElement).checked }) }),
-          h('span', {}, 'El pago se hace en banco autorizado (si vence en viernes, se prorroga al hábil siguiente)'),
+          h('input', { type: 'checkbox', checked: e.pagoBancos, disabled: !e.declaracionPago, onchange: (ev: Event) => hd.onChange({ pagoBancos: (ev.target as HTMLInputElement).checked }) }),
+          h('span', {}, 'El pago se hace en banco autorizado (si vence en viernes, se prorroga al hábil siguiente). Solo aplica a plazos de pago'),
         ),
       )
     : null;
+  const responsable =
+    actoActual?.porResponsable === true
+      ? h(
+          'fieldset',
+          { class: 'checks' },
+          h('legend', {}, 'Autoridad responsable'),
+          campo(
+            'f-responsable',
+            '¿Ante quién presentas la demanda?',
+            h(
+              'select',
+              { id: 'f-responsable', 'aria-describedby': 'f-responsable-ayuda', onchange: (ev: Event) => hd.onChange({ responsable: (ev.target as HTMLSelectElement).value as Responsable }) },
+              ...(Object.keys(RESPONSABLES) as Responsable[]).map((x) => h('option', { value: x, selected: x === e.responsable }, RESPONSABLES[x])),
+            ),
+            ['Se descuentan los días en que esta autoridad suspendió labores, no los del tribunal colegiado.'],
+          ),
+          campo(
+            'f-dias',
+            e.responsable === 'otra' ? 'Días en que suspendió labores' : 'Otros días en que suspendió labores (opcional)',
+            h('input', {
+              id: 'f-dias',
+              type: 'text',
+              autocomplete: 'off',
+              maxlength: 2000,
+              value: e.diasResponsable,
+              placeholder: '02/11/2026, 16/12/2026 a 04/01/2027',
+              'aria-describedby': 'f-dias-ayuda',
+              onchange: (ev: Event) => hd.onChange({ diasResponsable: (ev.target as HTMLInputElement).value }),
+            }),
+            ['Fechas día/mes/año separadas por comas, o periodos con "a". Tómalos del acuerdo de la autoridad o de su certificación.'],
+          ),
+        )
+      : null;
   const amb =
     ambitos.length > 0
       ? h(
@@ -203,7 +237,7 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
           ? [actoActual.fundamento, '. ', ext(actoActual.url, 'Texto de la ley'), ...(actoActual.nota ? [' ', ...conEtiquetas(actoActual.nota)] : [])]
           : ['Captura abajo el plazo que fija la ley o el acuerdo.'],
       ),
-      campo('f-notificacion', 'Tipo de notificación', notSel, sur ? [sur.fundamento, ...(sur.nota ? [' ', ...conEtiquetas(sur.nota)] : [])] : undefined),
+      campo('f-notificacion', 'Tipo de notificación', notSel, sur ? [...(notificacionCambiada ? [h('strong', {}, 'Cambió al elegir el acto: revísalo. ')] : []), sur.fundamento, ...(sur.nota ? [' ', ...conEtiquetas(sur.nota)] : [])] : undefined),
       campo('f-fecha', sur?.fecha ?? 'Fecha', fecha),
       h(
         'div',
@@ -212,6 +246,7 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
         h('div', { class: 'row' }, cantidad, unidad),
         h('p', { class: 'help' }, 'Si cambias el plazo, pasa a "Otro plazo".'),
       ),
+      responsable,
       sat,
       amb,
     ),
@@ -302,6 +337,9 @@ export function renderResult(root: HTMLElement, r: Resultado | { error: string }
         `${r.entrada.acto !== undefined ? `${acto(r.entrada.acto)?.nombre ?? ''}: ` : ''}${plazoTexto(r.entrada.cantidad, r.entrada.unidad)} ante ${aut.corto}. `,
         r.entrada.unidad === 'habiles' ? `No contaron ${r.descontados} días: ${r.descontados - inhabilesNoFin} sábados y domingos, y ${inhabilesNoFin} inhábiles por ley o acuerdo.` : '',
       ),
+      r.advertencias.length > 0
+        ? h('div', { class: 'callout warn' }, h('strong', {}, 'Revisa antes de usar esta fecha'), h('ul', {}, ...r.advertencias.map((x) => h('li', {}, x))))
+        : null,
       r.ampliado
         ? h(
             'div',
