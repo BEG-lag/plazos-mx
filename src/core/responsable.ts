@@ -26,16 +26,19 @@ export function esResponsable(x: string): x is Responsable {
  * Quién notificó el acto que se impugna en una demanda. El surtimiento se rige por la ley del acto
  * (LFPCA art. 13, fr. I, a; LA art. 18), así que su "día hábil siguiente" es el de esa autoridad, no
  * el del tribunal donde se demanda. Si no se sabe, se toma el siguiente día de lunes a viernes, que
- * nunca atrasa el vencimiento. 'sat' es solo el SAT: el INFONAVIT, por ejemplo, publica sus propios
+ * nunca vence después que el hábil siguiente de las demás opciones. 'sat' es solo el SAT: el INFONAVIT, por ejemplo, publica sus propios
  * días y no tiene las vacaciones generales de julio y diciembre (DOF 13-01-2026 y 04-12-2026).
+ * El IMPI va en dos opciones: solo la Gaceta surte al día hábil siguiente (LFPPI art. 18); lo personal,
+ * por correo o electrónico surte el mismo día (su Reglamento, arts. 26 y 27; LFPA art. 38).
  */
-export type Notificador = 'otra' | 'sat' | 'tfja' | 'impi';
+export type Notificador = 'otra' | 'sat' | 'tfja' | 'impi' | 'impi-gaceta';
 
 export const NOTIFICADORES: Record<Notificador, string> = {
   otra: 'Otra autoridad (o no sé)',
   sat: 'SAT',
   tfja: 'Tribunal Federal de Justicia Administrativa',
-  impi: 'IMPI',
+  impi: 'IMPI: personal, por correo o electrónica',
+  'impi-gaceta': 'IMPI: por Gaceta',
 };
 
 export function esNotificador(x: string): x is Notificador {
@@ -44,7 +47,7 @@ export function esNotificador(x: string): x is Notificador {
 
 /** Calendario con el que se cuenta el surtimiento en las demandas. */
 export function diasNotificador(quien: Notificador | 'pjf', propios: readonly ISO[], calendarios: readonly Calendario[], conAmbitos = false): Dias {
-  const agenda = new Agenda(quien === 'otra' ? 'pjf' : quien, calendarios);
+  const agenda = new Agenda(quien === 'otra' ? 'pjf' : quien === 'impi-gaceta' ? 'impi' : quien, calendarios);
   const suyos = new Set(propios);
   return {
     clasificar(f, op) {

@@ -41,7 +41,7 @@
 |---|---|---|---|---|
 | **Federal judiciary (PJF)**: District Courts and Circuit Courts (amparo) | Amparo Law arts. 19 and 22; LOPJF arts. 226 and 229 | Amparo Law art. 31 and, for the complaint, the law of the challenged act (art. 18) | OAJ official page (circulars 3, 7 and 8 of 2026); court vacations under art. 16 Decies of the 2023 CJF agreement | 🟡 YELLOW: the full text of the OAJ circulars is not published |
 | **Supreme Court (SCJN)** | Amparo Law arts. 19 and 22; LOPJF arts. 3 and 229; General Agreement 18/2013 | Amparo Law art. 31 | The Court's 2026 non-working-days calendar (GA 18/2013, first point) | 🟡 YELLOW: the Court's portal blocks automated checks; confirm it there |
-| **Federal Administrative Court (TFJA)** | LFPCA arts. 13, 65, 70 and 74 | Next working day; Bulletin, second working day; for the complaint, the law of the challenged act | Agreement SS/2/2026 (DOF 12/01/2026), SS/22/2025, 28 regional-chamber agreements and 3 from the Governing Board | 🟢 GREEN |
+| **Federal Administrative Court (TFJA)** | LFPCA arts. 13, 65, 70 and 74 | Next working day; Bulletin, second working day (third before 10/06/2026); for the complaint, the law of the challenged act | Agreement SS/2/2026 (DOF 12/01/2026), SS/22/2025, 28 regional-chamber agreements and 3 from the Governing Board | 🟢 GREEN |
 | **Tax authority (SAT)** | Federal Tax Code (CFF) arts. 12, 134 and 135 | Personal, tax mailbox opened, tax mailbox not opened | 2026 Miscellaneous Tax Resolution rule 2.1.6 and its 1st, 4th and 5th amendments | 🟢 GREEN |
 | **Industrial Property Institute (IMPI)** | LFPPI arts. 18 and 21; LFPA arts. 28, 29 and 38 | Gazette, personal, electronic | IMPI agreements in the DOF (13 agreements, 14/10/2025 to 05/11/2026) | 🟡 YELLOW: force-majeure suspensions are published days later |
 
@@ -53,10 +53,10 @@ Terms can be in working days, calendar days, months or years. For the SAT there 
 
 ## How it decides
 
-- **Safe deadline.** A day whose non-working status is not confirmed by an official source is marked "to verify" and is **not** skipped. The app shows separately where the deadline would move if it is confirmed, so the main date is always the earliest one.
+- **Safe deadline.** A day whose non-working status is not confirmed by an official source is marked "to verify" and is **not** skipped. The app shows separately where the deadline would move if it is confirmed, so a doubtful day never pushes the main date back. When a stricter reading of the law exists, or service may take effect the same day, the app shows that earlier date separately.
 - **Single-venue days.** Suspensions that apply only to one regional chamber, judicial circuit, IMPI office, the online-trial system, or a court's staggered vacation only count if you tick them. The app warns you when one falls inside your term.
 - **Direct amparo.** The working days are those of the responsible authority, not of the circuit court: you say which one it is and when it was closed. Without that, every day not excluded by Amparo Law art. 19 is counted, and the app says so.
-- **Who served the notice.** For initial claims, the notice takes effect on the next working day of the authority that served it, not of the court. If you do not say who it was, the next weekday is used.
+- **Who served the notice.** For initial claims, the notice takes effect on the next working day of the authority that served it, not of the court. If you do not say who it was, the next weekday is used. "SAT" means only the SAT: INFONAVIT, for example, publishes its own days. With IMPI, service takes effect the same day (LFPPI Regulations, arts. 26 and 27), except the Gazette, which takes effect on the next working day (LFPPI art. 18).
 - **Years without a calendar.** When the term runs into a year whose calendar is not yet published, only statutory days are skipped and a **[BRECHA DE DATO]** is shown.
 - **Stricter reading.** Where the law allows a reading that would bring the deadline forward (the Amparo Law's "next day", the tax mailbox days, when month terms start), the app computes it and shows it next to the result.
 - **Full breakdown.** Every day from notice to deadline, with its role (takes effect, day 7, skipped, due) and its source.

@@ -118,6 +118,9 @@ es el de la autoridad que notificó, porque el surtimiento se rige por su ley; e
 si no la sabe, se toma el siguiente día de lunes a viernes. El conteo posterior es en días hábiles del
 órgano de amparo en el indirecto (LA arts. 19 y 22); en el directo, ver A12. [SUPUESTO] No se localizó
 tesis que resuelva expresamente con qué calendario se cuenta el surtimiento; se lee del texto del art. 18.
+"SAT" es solo el SAT: el INFONAVIT, por ejemplo, publica sus propios días. El IMPI tiene dos opciones:
+lo personal, por correo, por mensajería o electrónico surte el mismo día (Reglamento de la LFPPI, arts.
+26 y 27; LFPA art. 38) y solo la Gaceta surte al día hábil siguiente (LFPPI art. 18).
 
 **A4. Circulares 3, 7 y 8/2026 del OAJ. 🟡 Fuente oficial indirecta.** Las circulares no se publican
 en el DOF, en el Semanario ni en el Sistema de Consulta de la Normativa del OAJ (revisados el 14 de
@@ -177,7 +180,8 @@ hecha. La app no conoce la fecha de envío, así que lo advierte junto al result
 especial: surte efectos el **segundo** día hábil siguiente a la publicación (reforma DOF 09-06-2026;
 antes, el tercero). El transitorio Tercero difiere 240 días naturales, hacia el 4 de febrero de 2027
 [ESTIMADO], los "plazos máximos" de varios artículos, entre ellos el 65; no es claro si incluye el
-surtimiento. **Ajuste aplicado:** opción propia con el segundo día, la lectura más estricta (art. 70,
+surtimiento. **Ajuste aplicado:** opción propia con el segundo día (el tercero en
+lo publicado antes del 10-06-2026), la lectura más estricta (art. 70,
 día hábil siguiente) y, hasta esa fecha, la del tercer día.
 
 **T7. Demandas. 🟡 Ajustada; el surtimiento usa el calendario de quien notificó (ver A3).** El art. 13, fr. I, inciso a) LFPCA remite a la ley del acto. Si se rige

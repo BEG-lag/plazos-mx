@@ -255,10 +255,10 @@ export const AUTORIDADES: Record<AutoridadId, Autoridad> = {
   },
   sat: {
     id: 'sat',
-    nombre: 'SAT y autoridades fiscales federales (CFF, art. 12)',
+    nombre: 'Servicio de Administración Tributaria (CFF, art. 12)',
     corto: 'SAT',
     opcion: 'SAT (CFF, art. 12)',
-    materia: 'Plazos fiscales federales ante el SAT (recurso de revocación, requerimientos, aclaraciones)',
+    materia: 'Plazos fiscales federales ante el SAT (recurso de revocación, requerimientos, aclaraciones). Solo el SAT: el INFONAVIT, por ejemplo, publica sus propios días inhábiles y aquí sus plazos podrían salir tarde',
     surtimientos: [
       {
         id: 'sat-personal',

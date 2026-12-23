@@ -41,8 +41,8 @@
 |---|---|---|---|---|
 | **PJF**: Juzgados de Distrito y Tribunales de Circuito (amparo) | Ley de Amparo arts. 19 y 22; LOPJF arts. 226 y 229 | LA art. 31 y, para la demanda, la ley del acto (art. 18) | Página oficial del OAJ (circulares 3, 7 y 8 de 2026); vacaciones de juzgados por el art. 16 Decies del AG del CJF de 2023 | 🟡 AMARILLO: el texto de las circulares del OAJ no está publicado |
 | **SCJN** | Ley de Amparo arts. 19 y 22; LOPJF arts. 3 y 229; AG 18/2013 | LA art. 31 | Calendario de días inhábiles 2026 de la SCJN (AG 18/2013, punto primero) | 🟡 AMARILLO: el portal de la Corte no permite cotejarlo de forma automática; confírmalo ahí |
-| **TFJA** | LFPCA arts. 13, 65, 70 y 74 | Día hábil siguiente; Boletín, segundo día hábil; para la demanda, la ley del acto | Acuerdo SS/2/2026 (DOF 12/01/2026), SS/22/2025, 28 acuerdos de Salas Regionales y 3 de la Junta de Gobierno | 🟢 VERDE |
-| **SAT** y autoridades fiscales | CFF arts. 12, 134 y 135 | Personal, buzón abierto, buzón sin abrir | RMF 2026 regla 2.1.6 y sus modificaciones 1a, 4a y 5a | 🟢 VERDE |
+| **TFJA** | LFPCA arts. 13, 65, 70 y 74 | Día hábil siguiente; Boletín, segundo día hábil (el tercero antes del 10/06/2026); para la demanda, la ley del acto | Acuerdo SS/2/2026 (DOF 12/01/2026), SS/22/2025, 28 acuerdos de Salas Regionales y 3 de la Junta de Gobierno | 🟢 VERDE |
+| **SAT** | CFF arts. 12, 134 y 135 | Personal, buzón abierto, buzón sin abrir | RMF 2026 regla 2.1.6 y sus modificaciones 1a, 4a y 5a | 🟢 VERDE |
 | **IMPI** | LFPPI arts. 18 y 21; LFPA arts. 28, 29 y 38 | Gaceta, personal, electrónica | Acuerdos del IMPI en el DOF (13 acuerdos, del 14/10/2025 al 05/11/2026) | 🟡 AMARILLO: las suspensiones por fuerza mayor se publican días después |
 
 **Catálogo de actos:** eliges qué vas a presentar (demanda de amparo, queja, revisión, demanda de nulidad, ampliación, revocación, pago de un crédito fiscal, oposición de marca y otros, 27 en total) y la app pone el plazo, la notificación habitual y el artículo con liga al texto de la ley. Cada plazo se cotejó con el texto vigente. También puedes capturar cualquier otro plazo.
@@ -53,10 +53,10 @@ Los plazos pueden ser en días hábiles, días naturales, meses o años. Para el
 
 ## Cómo decide
 
-- **Vencimiento seguro.** Un día cuyo carácter inhábil no está confirmado con fuente oficial se marca "por verificar" y **no** se descuenta. La app muestra aparte la fecha a la que se movería el vencimiento si se confirma. Así la fecha principal es siempre la más temprana.
+- **Vencimiento seguro.** Un día cuyo carácter inhábil no está confirmado con fuente oficial se marca "por verificar" y **no** se descuenta. La app muestra aparte la fecha a la que se movería el vencimiento si se confirma. Así un día dudoso nunca atrasa la fecha principal. Si hay una lectura más estricta de la ley, o si la notificación pudo surtir el mismo día, la app muestra aparte esa fecha, que es anterior.
 - **Días de una sola sede.** Las suspensiones de una Sala Regional, un circuito, una oficina del IMPI, el sistema de Justicia en Línea o las vacaciones escalonadas de un juzgado solo cuentan si las marcas. Si hay alguna dentro de tu plazo, la app te avisa.
 - **Amparo directo.** Se cuentan los días de la autoridad responsable, no los del tribunal colegiado: indicas cuál es y en qué días suspendió labores. Sin ese dato se cuentan todos los días que no excluye el art. 19 de la Ley de Amparo, y la app lo advierte.
-- **Quién notificó.** En las demandas, la notificación surte efectos el siguiente día hábil de la autoridad que notificó, no del tribunal. Si no la indicas, se toma el siguiente día de lunes a viernes.
+- **Quién notificó.** En las demandas, la notificación surte efectos el siguiente día hábil de la autoridad que notificó, no del tribunal. Si no la indicas, se toma el siguiente día de lunes a viernes. "SAT" es solo el SAT: el INFONAVIT, por ejemplo, publica sus propios días. Con el IMPI la notificación surte el mismo día (Reglamento de la LFPPI, arts. 26 y 27), salvo la Gaceta, que surte al hábil siguiente (LFPPI, art. 18).
 - **Años sin calendario.** Si el plazo entra a un año cuyo calendario la autoridad aún no publica, se descuentan los días que fija la ley y aparece **[BRECHA DE DATO]**.
 - **Lectura más estricta.** Donde la ley admite una lectura que adelantaría el vencimiento (el "día siguiente" de la Ley de Amparo, los días del buzón tributario, el arranque de los plazos por meses), la app la calcula y la muestra junto al resultado.
 - **Desglose completo.** Cada día, de la notificación al vencimiento, con su papel (surte efectos, día 7, no cuenta, vence) y su fuente.

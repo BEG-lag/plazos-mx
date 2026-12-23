@@ -180,7 +180,7 @@ export function renderForm(root: HTMLElement, e: Estado, ambitos: string[], hd: 
           { id: 'f-notificador', 'aria-describedby': 'f-notificador-ayuda', onchange: (ev: Event) => hd.onChange({ notificador: (ev.target as HTMLSelectElement).value as Notificador }) },
           ...(Object.keys(NOTIFICADORES) as Notificador[]).map((x) => h('option', { value: x, selected: x === e.notificador }, NOTIFICADORES[x])),
         ),
-        ['La notificación surte efectos el siguiente día hábil de esa autoridad, no del tribunal donde demandas. Si fue el INFONAVIT, el IMSS, la CONAGUA, Aduanas o una autoridad local, elige "Otra": no tienen el calendario del SAT. En ese caso se toma el siguiente día de lunes a viernes, que es lo prudente.'],
+        ['La notificación surte efectos el siguiente día hábil de esa autoridad, no del tribunal donde demandas. Si fue el INFONAVIT, el IMSS, la CONAGUA, Aduanas o una autoridad local, elige "Otra": pueden tener su propio calendario. En ese caso se toma el siguiente día de lunes a viernes. Si la ley del acto dice que surte el mismo día (por ejemplo, la LFPA), elígelo en el tipo de notificación. Con el IMPI la app ya aplica su regla: el mismo día, salvo la Gaceta.'],
       )
     : null;
   const responsable =

@@ -72,6 +72,8 @@ export interface Resultado {
 
 /** Reforma DOF 09-06-2026 más 240 días naturales (transitorio Tercero) [ESTIMADO]. */
 const BOLETIN_2027: ISO = '2027-02-04';
+const IMPI_MISMO_DIA =
+  'Reglamento de la LFPPI (DOF 28-04-2026), arts. 26 y 27, y LFPA, art. 38 (supletoria): las notificaciones personales, por correo certificado, por mensajería y electrónicas del IMPI surten efectos el mismo día. Las de la Gaceta, al día hábil siguiente (LFPPI, art. 18)';
 /** Antes de la reforma publicada el 09-06-2026, el art. 65 decía tercer día hábil. */
 const BOLETIN_REFORMA: ISO = '2026-06-10';
 
@@ -193,9 +195,13 @@ function computar(e: Entrada, s: Surtimiento, es: (f: ISO) => boolean, x: Estric
 export function calcular(e: Entrada, calendarios: readonly Calendario[]): Resultado {
   validar(e);
   const aut = autoridad(e.autoridad);
-  const s = aut.surtimientos.find((x) => x.id === e.notificacion);
-  if (!s) throw new ErrorEntrada('Tipo de notificación desconocido para esta autoridad.');
+  const opcion = aut.surtimientos.find((x) => x.id === e.notificacion);
+  if (!opcion) throw new ErrorEntrada('Tipo de notificación desconocido para esta autoridad.');
   const elegido = e.acto !== undefined ? acto(e.acto) : undefined;
+  // En las demandas el surtimiento se cuenta con el calendario de quien notificó, no con el del tribunal.
+  const demanda = elegido?.mismoDia !== undefined || opcion.id === 'amparo-ley-acto-habil';
+  const porImpi = demanda && elegido?.porResponsable !== true && opcion.regla === 'habil-siguiente' && e.notificador === 'impi';
+  const s: Surtimiento = porImpi ? { ...opcion, regla: 'mismo-dia', fundamento: IMPI_MISMO_DIA } : opcion;
   const agenda = diasPara(e.autoridad, e.acto, e.responsable ?? 'otra', e.diasResponsable ?? [], calendarios);
   const base: OpcionesDia = {
     ambitos: e.ambitos ?? [],
@@ -204,8 +210,6 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   };
   const esSeguro = (f: ISO): boolean => agenda.clasificar(f, base).habil;
   const esAmpliado = (f: ISO): boolean => agenda.clasificar(f, { ...base, incluirPorVerificar: true }).habil;
-  // En las demandas el surtimiento se cuenta con el calendario de quien notificó, no con el del tribunal.
-  const demanda = elegido?.mismoDia !== undefined || s.id === 'amparo-ley-acto-habil';
   const quien = elegido?.porResponsable === true ? (e.responsable ?? 'otra') : (e.notificador ?? 'otra');
   const surtimiento: Dias = demanda ? diasNotificador(quien, elegido?.porResponsable === true ? (e.diasResponsable ?? []) : [], calendarios, elegido?.porResponsable === true) : agenda;
   const surteSeguro = (f: ISO): boolean => surtimiento.clasificar(f, base).habil;
@@ -240,6 +244,12 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
       );
     }
   }
+  if (porImpi) {
+    const v = calcular({ ...e, notificador: 'impi-gaceta' }, calendarios).vencimiento;
+    advertencias.push(
+      `Las notificaciones personales, por correo certificado, por mensajería y electrónicas del IMPI surten efectos el mismo día. Si te notificó por Gaceta, elige "${NOTIFICADORES['impi-gaceta']}": ${v === c.vencimiento ? 'la fecha es la misma' : `vencería el ${formatoLargo(v)}`}. Si fue electrónica y no revisaste el tablero el día 15 o el último del mes, captura la fecha en que se tuvo por hecha (Reglamento de la LFPPI, art. 26).`,
+    );
+  }
   if (demanda && s.regla === 'habil-siguiente') {
     if (quien === 'otra' && !esSeguro(c.surte)) {
       advertencias.push(
@@ -254,8 +264,10 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   if (e.autoridad === 'tfja' && !elegido && s.regla === 'habil-siguiente') {
     advertencias.push('Si lo que vas a presentar es una demanda de nulidad, elígela en "¿Qué vas a presentar?". En la demanda, la notificación surte efectos con el calendario de la autoridad que notificó y el plazo puede vencer antes de lo que aquí se muestra.');
   }
-  if (elegido?.id === 'amparo-demanda' && (quien === 'otra' || quien === 'tfja')) {
-    const v = calcular({ ...e, acto: 'amparo-directo', cantidad: 15, unidad: 'habiles', ambitos: [], responsable: e.notificador === 'tfja' ? 'tfja' : 'otra' }, calendarios).vencimiento;
+  // Sin acto elegido se conserva el plazo capturado: solo cambia con qué días se cuenta.
+  const libre = !elegido && opcion.id.startsWith('amparo-ley-acto-') && e.unidad === 'habiles';
+  if ((elegido?.id === 'amparo-demanda' || libre) && (quien === 'otra' || quien === 'tfja')) {
+    const v = calcular({ ...e, acto: 'amparo-directo', cantidad: libre ? e.cantidad : 15, unidad: 'habiles', ambitos: [], responsable: e.notificador === 'tfja' ? 'tfja' : 'otra' }, calendarios).vencimiento;
     if (v < c.vencimiento) advertencias.push(`Esta fecha es para amparo indirecto. Si impugnas una sentencia definitiva o una resolución que puso fin al juicio, el amparo es directo, se cuentan los días de la autoridad responsable y puede vencer antes: el ${formatoLargo(v)}. En ese caso elige "Demanda de amparo directo".`);
   }
   if (elegido && (elegido.cantidad !== e.cantidad || elegido.unidad !== e.unidad)) {
@@ -263,7 +275,7 @@ export function calcular(e: Entrada, calendarios: readonly Calendario[]): Result
   }
   if (s.regla === 'segundo-habil-siguiente' && e.fecha >= BOLETIN_REFORMA && e.fecha < BOLETIN_2027) {
     const v = computar(e, s, esSeguro, { ...xBase, boletin: 3 }, surteSeguro).vencimiento;
-    advertencias.push(`Si el transitorio Tercero de la reforma del 09-06-2026 mantiene por ahora el texto anterior del art. 65 de la LFPCA (tercer día hábil), vencería el ${formatoLargo(v)}. Mientras no se aclare, usa la fecha de arriba, que es la más temprana.`);
+    advertencias.push(`Si el transitorio Tercero de la reforma del 09-06-2026 mantiene por ahora el texto anterior del art. 65 de la LFPCA (tercer día hábil), vencería el ${formatoLargo(v)}. Mientras no se aclare, usa la fecha de arriba, que es anterior a esa.`);
   }
 
   // Desglose día por día, de la fecha capturada al vencimiento.

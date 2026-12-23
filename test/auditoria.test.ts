@@ -125,7 +125,7 @@ describe('demandas: surten con el calendario de quien notificó (LFPCA art. 13-I
       for (let d = Date.UTC(2026, 0, 5); d < Date.UTC(2026, 11, 20); d += 86400000 * 3) {
         const f = new Date(d).toISOString().slice(0, 10);
         const sin = porActo(id, f).vencimiento;
-        for (const q of ['sat', 'tfja', 'impi'] as const) expect(sin <= porActo(id, f, { notificador: q }).vencimiento, `${id} ${f} ${q}`).toBe(true);
+        for (const q of ['sat', 'tfja', 'impi-gaceta'] as const) expect(sin <= porActo(id, f, { notificador: q }).vencimiento, `${id} ${f} ${q}`).toBe(true);
       }
     }
   });
@@ -250,4 +250,41 @@ it('IMPI: notificación electrónica (Reglamento de la LFPPI, art. 26)', () => {
   const r = porActo('impi-alegatos', '2026-10-19', { notificacion: 'impi-electronica' });
   expect(r.surte).toBe('2026-10-19');
   expect(r.advertencias.join(' ')).toMatch(/día 15 y el último de cada mes/);
+});
+
+describe('cuarta revisión: demandas contra actos del IMPI, SAT y plazo libre', () => {
+  it.each([
+    ['tfja-demanda', '2026-05-29', '2026-07-10', '2026-08-03'],
+    ['amparo-demanda', '2026-12-18', '2027-01-12', '2027-01-27'],
+    ['amparo-demanda', '2026-10-19', '2026-11-10', '2026-11-11'],
+  ])('%s del %s: el IMPI surte el mismo día; la Gaceta, al hábil siguiente', (id, f, mismo, gaceta) => {
+    const r = porActo(id, f, { notificador: 'impi' });
+    expect([r.surte, r.vencimiento]).toEqual([f, mismo]);
+    expect(r.pasos.find((p) => p.titulo === 'Surte efectos')?.fundamento).toMatch(/Reglamento de la LFPPI.*arts\. 26 y 27/);
+    expect(r.advertencias.join(' ')).toMatch(/Si te notificó por Gaceta/);
+    expect(r.advertencias.join(' ')).not.toMatch(/Revisa la ley que rige/);
+    expect(porActo(id, f, { notificador: 'impi-gaceta' }).vencimiento).toBe(gaceta);
+  });
+  it('con el IMPI nunca vence después que con la Gaceta ni que sin saber quién notificó', () => {
+    for (const id of ['tfja-demanda', 'tfja-demanda-sumaria', 'amparo-demanda']) {
+      for (let d = Date.UTC(2026, 0, 5); d < Date.UTC(2027, 0, 20); d += 86400000) {
+        const f = new Date(d).toISOString().slice(0, 10);
+        const v = porActo(id, f, { notificador: 'impi' }).vencimiento;
+        expect(v <= porActo(id, f).vencimiento && v <= porActo(id, f, { notificador: 'impi-gaceta' }).vencimiento, `${id} ${f}`).toBe(true);
+      }
+    }
+  });
+  it('la opción viaja en el enlace', () => {
+    const e = aplicar(conActoTfja(), { notificador: 'impi-gaceta' });
+    expect(deHash(aHash(e), base).notificador).toBe('impi-gaceta');
+  });
+  it('un plazo libre en el PJF avisa la fecha del amparo directo cuando es anterior', () => {
+    const libre = (f: string) => calcular({ autoridad: 'pjf', notificacion: 'amparo-ley-acto-habil', fecha: f, cantidad: 15, unidad: 'habiles' }, CALENDARIOS);
+    expect(libre('2026-10-19').advertencias.join(' ')).toContain('10 de noviembre de 2026');
+    expect(libre('2026-03-09').advertencias.join(' ')).toContain('31 de marzo de 2026');
+  });
+  it('la autoridad "SAT" es solo el SAT', () => {
+    expect(AUTORIDADES.sat.nombre).not.toMatch(/autoridades fiscales/);
+    expect(AUTORIDADES.sat.materia).toMatch(/INFONAVIT/);
+  });
 });
