@@ -264,6 +264,7 @@ describe('cuarta revisión: demandas contra actos del IMPI, SAT y plazo libre', 
     expect(r.advertencias.join(' ')).toMatch(/Si te notificó por Gaceta/);
     expect(r.advertencias.join(' ')).not.toMatch(/Revisa la ley que rige/);
     expect(porActo(id, f, { notificador: 'impi-gaceta' }).vencimiento).toBe(gaceta);
+    expect(porActo(id, f).advertencias.join(' ')).toMatch(/electrónicas del IMPI/);
   });
   it('con el IMPI nunca vence después que con la Gaceta ni que sin saber quién notificó', () => {
     for (const id of ['tfja-demanda', 'tfja-demanda-sumaria', 'amparo-demanda']) {

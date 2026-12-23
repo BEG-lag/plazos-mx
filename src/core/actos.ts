@@ -35,7 +35,7 @@ const CFF = `${LEYES}/cff.md`;
 const LFPPI = `${LEYES}/lfppi.md`;
 const LFPCA = 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPCA.pdf';
 
-const LFPA_38 = 'la Ley Federal de Procedimiento Administrativo (art. 38), que rige muchas resoluciones de dependencias federales';
+const LFPA_38 = 'la Ley Federal de Procedimiento Administrativo (art. 38), que rige muchas resoluciones de dependencias federales, y las notificaciones personales, por correo o electrónicas del IMPI';
 
 const amparo = (autoridad: AutoridadId): Acto[] => [
   ...(autoridad === 'pjf'
