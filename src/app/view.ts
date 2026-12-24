@@ -62,6 +62,17 @@ export function renderHeader(root: HTMLElement): void {
   );
 }
 
+/** Qué significan las marcas y dónde reportar un error. */
+function lineaPorValidar(): HTMLElement {
+  return h(
+    'span',
+    { class: 'linea-validar' },
+    'Lo marcado [SUPUESTO] o "por validar" es la lectura de esta herramienta y todavía no lo revisa un abogado. Si ves un error, ',
+    ext(`${REPO_URL}/issues/new`, 'repórtalo en GitHub'),
+    ' (es público y pide cuenta), sin poner tus datos personales.',
+  );
+}
+
 export function renderHero(root: HTMLElement): void {
   replaceChildren(
     root,
@@ -71,7 +82,7 @@ export function renderHero(root: HTMLElement): void {
       { class: 'lede' },
       'Calcula plazos procesales y administrativos ante el Poder Judicial de la Federación, la SCJN, el TFJA, el SAT y el IMPI, con sus días inhábiles oficiales. Cada día que se descuenta muestra su fundamento y la publicación de donde sale.',
     ),
-    h('p', { class: 'aviso', role: 'note' }, h('strong', {}, 'No constituye opinión legal. '), 'El resultado debe verificarse contra el acuerdo de la autoridad y las constancias del expediente.'),
+    h('p', { class: 'aviso', role: 'note' }, h('strong', {}, 'No constituye opinión legal. '), 'El resultado debe verificarse contra el acuerdo de la autoridad y las constancias del expediente.', lineaPorValidar()),
   );
 }
 

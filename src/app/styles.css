@@ -614,6 +614,11 @@ details > summary {
   color: var(--lime);
 }
 
+.linea-validar {
+  display: block;
+  margin-top: 6px;
+}
+
 .aviso-fila {
   color: var(--amber);
   font-size: 0.9em;
