@@ -1,21 +1,23 @@
-/* plazos·mx, identidad visual de pivotek.mx (la misma de aumento-renta y finiquito-mx) */
+/* Identidad visual de Con Criterio (la misma de verifica-citas): papel, azul marino y oro. */
 :root {
-  --ink: #0a0c10;
-  --ink-2: #11141b;
-  --ink-3: #191d27;
-  --paper: #eceee6;
-  --lime: #cfff45;
-  --amber: #ffb648;
-  --coral: #ff5d47;
-  --cyan: #7fd8ff;
-  --muted: #969dab;
-  --line: rgb(236 238 230 / 0.12);
-  --line-strong: rgb(236 238 230 / 0.24);
-  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --radius: 14px;
-  --radius-sm: 9px;
-  color-scheme: dark;
+  --ink: #ede6da;
+  --ink-2: #f6f1e8;
+  --ink-3: #fff;
+  --paper: #232833;
+  --lime: #1f2a44;
+  --amber: #755b0e;
+  --coral: #9c4a3c;
+  --cyan: #2f5f76;
+  --muted: #4e5c6e;
+  --line: rgb(31 42 68 / 0.24);
+  --line-strong: rgb(31 42 68 / 0.58);
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --sans: 'Avenir Next', Avenir, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --serif: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  --display: Baskerville, 'Libre Baskerville', 'Baskerville Old Face', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  color-scheme: light;
 }
 
 *,
@@ -33,14 +35,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background: var(--ink);
-  background-image:
-    radial-gradient(1200px 500px at 85% -10%, rgb(207 255 69 / 0.07), transparent 60%),
-    radial-gradient(900px 400px at -10% 10%, rgb(127 216 255 / 0.05), transparent 60%);
-  background-repeat: no-repeat;
   color: var(--paper);
-  font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.55;
+  font: 400 16px/1.6 var(--serif);
   overflow-wrap: break-word;
 }
 
@@ -61,13 +57,9 @@ h2 {
 }
 
 h2 {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font: 700 1.25rem/1.25 var(--display);
+  color: var(--lime);
   margin-bottom: 14px;
-  font-weight: 700;
 }
 
 h2.inline {
@@ -112,8 +104,8 @@ ol {
   position: absolute;
   left: 12px;
   top: -60px;
-  background: var(--lime);
-  color: var(--ink);
+  background: #c9a227;
+  color: #1f2a44;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
   z-index: 10;
@@ -133,7 +125,7 @@ ol {
 }
 
 .mono {
-  font-family: var(--mono);
+  font-family: var(--sans);
 }
 
 .nowrap {
@@ -143,7 +135,7 @@ ol {
 .link {
   color: var(--cyan);
   text-decoration: underline;
-  text-decoration-color: rgb(127 216 255 / 0.4);
+  text-decoration-color: rgb(47 95 118 / 0.4);
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
@@ -158,46 +150,52 @@ ol {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 14px;
   padding-top: 18px;
   padding-bottom: 14px;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
+/* ---------- encabezado de Con Criterio (el mismo de verifica-citas) ---------- */
+
+.oscuro {
+  --ink: #1f2a44;
+  --ink-2: #1f2a44;
+  --ink-3: rgb(246 241 232 / 0.08);
+  --paper: #f6f1e8;
+  --lime: #d9b645;
+  --amber: #e6c766;
+  --cyan: #b9d3e6;
+  --muted: #c9d0dc;
+  --line: rgb(246 241 232 / 0.28);
+  --line-strong: rgb(246 241 232 / 0.45);
+  background: #1f2a44;
+  color: var(--paper);
 }
 
-.brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 2px solid var(--lime);
-  border-radius: 8px;
-  color: var(--lime);
-  font-size: 0.95rem;
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 700 1.35rem/1.2 var(--display);
+  color: var(--paper);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marca img {
+  display: block;
   flex: none;
 }
 
-.brand-word em {
-  font-style: normal;
-  color: var(--lime);
-}
-
+/* PIVOTEK: enlace al portafolio de quien hizo la herramienta. */
 .pvk {
   display: flex;
   align-items: center;
   flex: none;
-  height: 22px;
+  height: 26px;
   margin-right: auto;
-  padding-left: 16px;
+  padding-left: 14px;
   border-left: 1px solid var(--line);
 }
 
@@ -207,21 +205,77 @@ ol {
 
 .pvk img {
   display: block;
-  transform: translateY(4px);
-}
-
-.pvk .pvk-iso {
-  display: none !important;
   transform: translateY(2px);
 }
 
-@media (max-width: 459px) {
+.pvk .pvk-iso {
+  display: none;
+}
+
+.menu {
+  display: flex;
+  gap: 1.3rem;
+  font: 0.95rem/1.4 var(--sans);
+}
+
+.menu a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+@media (max-width: 879px) {
+  .menu {
+    display: none;
+  }
+}
+
+@media (max-width: 519px) {
   .pvk .pvk-logo {
-    display: none !important;
+    display: none;
   }
 
   .pvk .pvk-iso {
-    display: block !important;
+    display: block;
+  }
+}
+
+/* Nombre de la herramienta, arriba del título. */
+.herramienta {
+  margin: 0;
+  font: 600 0.95rem/1.3 var(--sans);
+  color: var(--lime);
+}
+
+.herramienta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.herramienta a:hover {
+  text-decoration: underline;
+}
+
+@media print {
+  .oscuro {
+    --paper: #000;
+    --muted: #444;
+    --lime: #000;
+    --amber: #000;
+    --cyan: #000;
+    --line: #bbb;
+    background: none;
+    color: #000;
+  }
+
+  .marca img,
+  .menu,
+  .pvk {
+    display: none;
   }
 }
 
@@ -235,28 +289,36 @@ ol {
 }
 
 .hero h1 {
-  font-size: clamp(1.7rem, 6vw, 2.6rem);
-  letter-spacing: -0.03em;
-  font-weight: 600;
+  font: 700 clamp(1.9rem, 4.6vw, 2.9rem) / 1.12 var(--display);
+  text-wrap: balance;
 }
 
 .lede {
-  max-width: 62ch;
+  max-width: 46rem;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
 .aviso {
   max-width: 72ch;
   padding: 10px 14px;
-  border: 1px solid rgb(255 182 72 / 0.45);
+  border: 1px solid rgb(122 95 16 / 0.45);
   border-radius: var(--radius-sm);
-  background: rgb(255 182 72 / 0.08);
-  color: var(--amber);
+  background: rgb(122 95 16 / 0.08);
+  color: var(--paper);
   font-size: 0.92rem;
 }
 
+.aviso strong {
+  color: var(--amber);
+}
+
 /* ---------- layout ---------- */
+
+main > .oscuro {
+  margin-top: -1px;
+  margin-bottom: 1.5rem;
+}
 
 .layout {
   display: grid;
@@ -292,7 +354,7 @@ ol {
 
 @media (max-width: 400px) {
   .wrap {
-    padding: 0 10px;
+    padding-inline: 10px;
   }
 
   .card {
@@ -335,7 +397,7 @@ input[type='text'] {
   border: 1px solid var(--line-strong);
   background: var(--ink-3);
   color: var(--paper);
-  font: inherit;
+  font-family: var(--sans);
   font-size: 1rem;
 }
 
@@ -376,10 +438,21 @@ fieldset.checks {
   accent-color: var(--lime);
 }
 
+label,
+legend,
+select,
+input,
+.help,
+.btn,
+.barra,
+.tabla {
+  font-family: var(--sans);
+}
+
 /* ---------- result ---------- */
 
 .result {
-  border-color: rgb(207 255 69 / 0.35);
+  border-color: rgb(31 42 68 / 0.35);
   display: grid;
   gap: 12px;
 }
@@ -391,7 +464,6 @@ fieldset.checks {
 .vence {
   font-size: clamp(1.45rem, 6.5vw, 2.3rem);
   font-weight: 600;
-  letter-spacing: -0.02em;
   color: var(--lime);
   line-height: 1.15;
 }
@@ -415,27 +487,27 @@ fieldset.checks {
 }
 
 .callout.warn {
-  border-color: rgb(255 182 72 / 0.5);
-  background: rgb(255 182 72 / 0.07);
+  border-color: rgb(122 95 16 / 0.5);
+  background: rgb(122 95 16 / 0.07);
 }
 
 .callout.brecha {
-  border-color: rgb(255 93 71 / 0.55);
-  background: rgb(255 93 71 / 0.07);
+  border-color: rgb(156 74 60 / 0.55);
+  background: rgb(156 74 60 / 0.07);
 }
 
 .callout.info {
-  border-color: rgb(127 216 255 / 0.45);
-  background: rgb(127 216 255 / 0.06);
+  border-color: rgb(47 95 118 / 0.45);
+  background: rgb(47 95 118 / 0.06);
 }
 
 .callout.supuesto {
   margin-top: 14px;
-  border-color: rgb(255 182 72 / 0.4);
+  border-color: rgb(122 95 16 / 0.4);
 }
 
 .tag {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 0.78em;
   font-weight: 700;
   padding: 1px 5px;
@@ -457,14 +529,14 @@ fieldset.checks {
   display: inline-block;
   margin-left: 6px;
   padding: 0 6px;
-  border-radius: 999px;
-  border: 1px solid rgb(127 216 255 / 0.5);
+  border-radius: 8px;
+  border: 1px solid rgb(47 95 118 / 0.5);
   color: var(--cyan);
   font-size: 0.75rem;
 }
 
 .chip-warn {
-  border-color: rgb(255 182 72 / 0.6);
+  border-color: rgb(122 95 16 / 0.6);
   color: var(--amber);
 }
 
@@ -490,11 +562,11 @@ fieldset.checks {
   justify-content: center;
   min-height: 44px;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--line-strong);
   background: var(--ink-3);
   color: var(--paper);
-  font: inherit;
+  font-family: var(--sans);
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
@@ -573,10 +645,8 @@ details > summary {
 }
 
 .tabla th {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--muted);
 }
 
@@ -607,7 +677,7 @@ details > summary {
 }
 
 .r-vence td {
-  background: rgb(207 255 69 / 0.1);
+  background: rgb(31 42 68 / 0.1);
 }
 
 .r-vence .estado {
@@ -678,9 +748,9 @@ details > summary {
   bottom: 0;
   z-index: 5;
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  background: rgb(17 20 27 / 0.96);
-  border-top: 1px solid rgb(207 255 69 / 0.35);
-  backdrop-filter: blur(6px);
+  background: #f6f1e8;
+  border-top: 1px solid rgb(31 42 68 / 0.35);
+  box-shadow: 0 -4px 16px rgb(31 42 68 / 0.12);
 }
 
 .barra-link {
@@ -690,7 +760,7 @@ details > summary {
   min-height: 28px;
   align-items: center;
   text-decoration: none;
-  font-family: var(--mono);
+  font-family: var(--sans);
 }
 
 .barra-link strong {
@@ -768,6 +838,11 @@ details > summary {
     border-color: #bbb;
     break-inside: avoid-page;
     margin-bottom: 10px;
+  }
+
+  /* El resultado es largo: si no se puede partir, deja en blanco la primera hoja. */
+  .result {
+    break-inside: auto;
   }
 
   details > summary {

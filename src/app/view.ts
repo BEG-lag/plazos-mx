@@ -10,6 +10,7 @@ import { NOTIFICADORES, type Notificador, RESPONSABLES, type Responsable } from 
 import { surtimientosDe, usaNotificador, type Estado } from './estado.ts';
 
 export const REPO_URL = 'https://github.com/BEG-lag/plazos-mx';
+const CC_URL = 'https://concriterio.mx/';
 
 export interface Handlers {
   onChange: (cambio: Partial<Estado>) => void;
@@ -50,12 +51,19 @@ export function renderHeader(root: HTMLElement): void {
     h(
       'div',
       { class: 'wrap top' },
-      h('a', { class: 'brand', href: './', 'aria-label': 'plazos·mx, inicio' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, '§'), h('span', { class: 'brand-word' }, h('em', {}, 'plazos'), '·mx')),
+      h('a', { class: 'marca', href: CC_URL }, h('img', { src: `${BASE}concriterio-claro.svg`, alt: '', width: 33, height: 23 }), h('span', {}, 'Con Criterio')),
       h(
         'a',
         { class: 'pvk', href: 'https://pivotek.mx', title: 'PIVOTEK' },
         h('img', { class: 'pvk-logo', src: `${BASE}pivotek-logotipo-naranja.svg`, alt: 'PIVOTEK', width: 90, height: 34 }),
         h('img', { class: 'pvk-iso', src: `${BASE}pivotek-isotipo-naranja.svg`, alt: 'PIVOTEK', width: 21, height: 24 }),
+      ),
+      h(
+        'nav',
+        { class: 'menu', 'aria-label': 'Con Criterio' },
+        h('a', { href: `${CC_URL}#herramientas` }, 'Herramientas'),
+        h('a', { href: `${CC_URL}#guias` }, 'Guías'),
+        h('a', { href: `${CC_URL}acerca/` }, 'Acerca'),
       ),
       ext(REPO_URL, 'Código', 'btn btn-ghost btn-sm'),
     ),
@@ -76,6 +84,7 @@ function lineaPorValidar(): HTMLElement {
 export function renderHero(root: HTMLElement): void {
   replaceChildren(
     root,
+    h('p', { class: 'herramienta' }, h('a', { href: './' }, 'plazos·mx')),
     h('h1', {}, '¿Cuándo vence tu plazo?'),
     h(
       'p',
@@ -99,9 +108,16 @@ export function renderFooter(root: HTMLElement, revisado: string): void {
         { class: 'small foot-links' },
         ext(`${REPO_URL}/tree/main/data`, 'Calendarios y fuentes'),
         ext(REPO_URL, 'Código (MIT)'),
-        h('span', {}, 'Hecho por Benjamín Esponda García: ', ext('https://pivotek.mx', 'pivotek.mx'), ' · ', ext('https://github.com/BEG-lag', 'GitHub')),
+        h('span', {}, 'Hecho por Benjamín Esponda García. Su portafolio: ', ext('https://pivotek.mx', 'PIVOTEK'), ' · ', ext('https://github.com/BEG-lag', 'GitHub')),
       ),
-      h('p', { class: 'small' }, '¿Eres abogado? Con Criterio trae herramientas de IA para tu práctica: ', ext('https://concriterio.mx', 'concriterio.mx')),
+      h(
+        'p',
+        { class: 'small muted' },
+        'Con Criterio no es una fuente oficial: cada dato dice de dónde sale. Es el nombre comercial de Benjamín Esponda García. ',
+        ext(CC_URL, 'concriterio.mx'),
+        ' · ',
+        ext(`${CC_URL}privacidad/`, 'Aviso de privacidad'),
+      ),
     ),
   );
 }
