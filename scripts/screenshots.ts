@@ -128,7 +128,7 @@ async function demo(): Promise<void> {
   const mp4 = join(OUT, 'demo.mp4');
   const gif = join(OUT, 'demo.gif');
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '28', '-movflags', '+faststart', '-an', mp4]);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', 'fps=12,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4', `${gif}.tmp.gif`]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', 'fps=10,scale=960:-1:flags=lanczos,hqdn3d=3:2:8:8,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', `${gif}.tmp.gif`]);
   renameSync(`${gif}.tmp.gif`, gif);
   console.log('Demostración en assets/demo.mp4 y assets/demo.gif.');
 }
